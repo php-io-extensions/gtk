@@ -102,7 +102,7 @@ $ php --ri gtk
 gtk
 
 gtk support => enabled
-Version => 0.11.2
+Version => 0.11.3
 GTK => 4.24.1 (built 4.24.1)
 GLib => 2.90.1 (built 2.90.1)
 ```

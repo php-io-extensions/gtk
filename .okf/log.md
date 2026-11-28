@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-28
+
+* **Version**: 0.11.3 in `PHP_GTK_VERSION` (`php_gtk.h`), the version test, the README and AGENTS; nothing else changed.
+
 ## 2026-11-27
 
 * `GObject::fromPointer()` (glue, Angel 2026-11-27): the object at another extension's address, boxed with PHP's own reference; a floating reference stays floating. `tests/GObjectTest.php`, with an ext-gstreamer playbin read through `g_object_get_property`. [object model](architecture/object-model.md), [surface](api/surface.md)
