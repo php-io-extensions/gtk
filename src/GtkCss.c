@@ -1,4 +1,13 @@
 #include "runtime.h"
+
+#ifdef GDK_WINDOWING_X11
+#include <gdk/x11/gdkx.h>
+#endif
+
+#ifdef GDK_WINDOWING_WAYLAND
+#include <gdk/wayland/gdkwayland.h>
+#endif
+
 #include "../stubs/GtkCss_arginfo.h"
 
 void phpgtk_register_GtkCss(void)
@@ -13,6 +22,18 @@ void phpgtk_register_GtkCss(void)
 	phpgtk_ce_GdkDisplay = register_class_GdkDisplay(phpgtk_ce_GObject);
 	phpgtk_object_setup(phpgtk_ce_GdkDisplay);
 	phpgtk_map_gtype("GdkDisplay", phpgtk_ce_GdkDisplay);
+
+#ifdef GDK_WINDOWING_X11
+	zend_class_entry *x11 = register_class_GdkX11Display(phpgtk_ce_GdkDisplay);
+	phpgtk_object_setup(x11);
+	phpgtk_map_gtype("GdkX11Display", x11);
+#endif
+
+#ifdef GDK_WINDOWING_WAYLAND
+	zend_class_entry *wayland = register_class_GdkWaylandDisplay(phpgtk_ce_GdkDisplay);
+	phpgtk_object_setup(wayland);
+	phpgtk_map_gtype("GdkWaylandDisplay", wayland);
+#endif
 }
 
 /* ---- GtkCssProvider ---------------------------------------------------- */
@@ -111,3 +132,21 @@ ZEND_FUNCTION(gtk_style_context_remove_provider_for_display)
 
 	gtk_style_context_remove_provider_for_display(GDK_DISPLAY(PHPGTK_PTR(display)), GTK_STYLE_PROVIDER(PHPGTK_PTR(provider)));
 }
+
+#ifdef GDK_WINDOWING_X11
+ZEND_METHOD(GdkX11Display, getXdisplay)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	RETURN_LONG((zend_long) (uintptr_t) gdk_x11_display_get_xdisplay(GDK_X11_DISPLAY(PHPGTK_PTR(Z_OBJ_P(ZEND_THIS)))));
+}
+#endif
+
+#ifdef GDK_WINDOWING_WAYLAND
+ZEND_METHOD(GdkWaylandDisplay, getWlDisplay)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	RETURN_LONG((zend_long) (uintptr_t) gdk_wayland_display_get_wl_display(GDK_WAYLAND_DISPLAY(PHPGTK_PTR(Z_OBJ_P(ZEND_THIS)))));
+}
+#endif

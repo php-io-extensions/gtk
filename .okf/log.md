@@ -1,5 +1,14 @@
 # Log
 
+## 2026-12-11
+
+* **GtkRevealer**: bound `GtkRevealerTransitionType` enum and `GtkRevealer` (`new`, `getChild`, `setChild`, `getRevealChild`, `setRevealChild`, `setTransitionType`, `setTransitionDuration`) 1:1 in `src/GtkControls.c` and `stubs/GtkControls.stub.php`, regenerated `stubs/GtkControls_arginfo.h`, built and installed for Homebrew PHP 8.4 NTS and ZTS via `install-macos.sh`. No version bump.
+
+## 2026-12-10
+
+* `GdkX11Surface::getXid()`, `GdkX11Display::getXdisplay()`, `GdkWaylandSurface::getWlSurface()`, `GdkWaylandDisplay::getWlDisplay()`: `gdk_x11_surface_get_xid`, `gdk_x11_display_get_xdisplay`, `gdk_wayland_surface_get_wl_surface`, `gdk_wayland_display_get_wl_display` (gdkx.h, gdkwayland.h), passed straight through as ints. Each class is declared under `#if defined(GDK_WINDOWING_X11)` or `_WAYLAND` and mapped to its GType. `config.m4` adds `gtk4-x11` and `gtk4-wayland` where pkg-config has them, for the Xlib and wayland-client headers those backends include. `tests/NativeHandleTest.php` checks each backend where GDK opened it. On x86_64 Ubuntu 24.04, GTK 4.14.5, PHP 8.4 NTS and ZTS: under X11 the touched files are 54 passed, 2 skipped; under headless weston the Wayland test passes, and `WindowTest`'s focus test fails because weston gives the window no seat to activate it. [surface](api/surface.md)
+* `GdkMacosSurface::getNativeWindow()`: `gdk_macos_surface_get_native_window` (gdkmacossurface.h, GTK 4.8), the NSWindow's address as an int, passed straight through. The class is declared under `#if defined(GDK_WINDOWING_MACOS)` and mapped to its GType, so a window surface on the Mac boxes as it. `SurfaceTest` builds a block under `GDK_WINDOWING_MACOS` on the Mac only and one under `GDK_WINDOWING_X11` or `_WAYLAND` on Linux only. `tests/NativeHandleTest.php`; with `SurfaceTest`, `LayoutTest` and `WindowTest`, 54 passed on Homebrew PHP 8.4 NTS and ZTS against GTK 4.24.1. [surface](api/surface.md)
+
 ## 2026-11-28
 
 * **Version**: 0.11.3 in `PHP_GTK_VERSION` (`php_gtk.h`), the version test, the README and AGENTS; nothing else changed.

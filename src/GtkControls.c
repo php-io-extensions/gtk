@@ -17,6 +17,7 @@ void phpgtk_register_GtkControls(void)
 	phpgtk_ce_GtkWrapMode = register_class_GtkWrapMode();
 	phpgtk_ce_GtkContentFit = register_class_GtkContentFit();
 	phpgtk_ce_GtkPolicyType = register_class_GtkPolicyType();
+	phpgtk_ce_GtkRevealerTransitionType = register_class_GtkRevealerTransitionType();
 
 /* The parent class, then the interfaces the class implements. */
 #define PHPGTK_WIDGET_CLASS(name, ...) \
@@ -51,6 +52,7 @@ void phpgtk_register_GtkControls(void)
 	PHPGTK_WIDGET_CLASS(GtkScrolledWindow, phpgtk_ce_GtkWidget);
 	PHPGTK_WIDGET_CLASS(GtkPaned, phpgtk_ce_GtkWidget);
 	PHPGTK_WIDGET_CLASS(GtkNotebook, phpgtk_ce_GtkWidget);
+	PHPGTK_WIDGET_CLASS(GtkRevealer, phpgtk_ce_GtkWidget);
 	PHPGTK_WIDGET_CLASS(GtkMenuButton, phpgtk_ce_GtkWidget);
 	PHPGTK_WIDGET_CLASS(GtkScrollbar, phpgtk_ce_GtkWidget);
 	PHPGTK_WIDGET_CLASS(GtkImage, phpgtk_ce_GtkWidget);
@@ -1507,3 +1509,44 @@ PHPGTK_GET_BOOL(GtkNotebook, getShowTabs, GTK_NOTEBOOK, gtk_notebook_get_show_ta
 PHPGTK_SET_BOOL(GtkNotebook, setShowTabs, GTK_NOTEBOOK, gtk_notebook_set_show_tabs)
 PHPGTK_GET_BOOL(GtkNotebook, getScrollable, GTK_NOTEBOOK, gtk_notebook_get_scrollable)
 PHPGTK_SET_BOOL(GtkNotebook, setScrollable, GTK_NOTEBOOK, gtk_notebook_set_scrollable)
+
+/* ---- GtkRevealer ------------------------------------------------------- */
+
+PHPGTK_NEW_PLAIN(GtkRevealer, gtk_revealer_new)
+
+ZEND_METHOD(GtkRevealer, getChild)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	phpgtk_box_gobject(return_value, gtk_revealer_get_child(THIS(GTK_REVEALER)));
+}
+
+ZEND_METHOD(GtkRevealer, setChild)
+{
+	zend_object *child = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(child, phpgtk_ce_GtkWidget)
+	ZEND_PARSE_PARAMETERS_END();
+
+	gtk_revealer_set_child(THIS(GTK_REVEALER), (GtkWidget *) PHPGTK_OPTIONAL_PTR(child));
+}
+
+PHPGTK_GET_BOOL(GtkRevealer, getRevealChild, GTK_REVEALER, gtk_revealer_get_reveal_child)
+PHPGTK_SET_BOOL(GtkRevealer, setRevealChild, GTK_REVEALER, gtk_revealer_set_reveal_child)
+PHPGTK_SET_ENUM(GtkRevealer, setTransitionType, GTK_REVEALER, gtk_revealer_set_transition_type, phpgtk_ce_GtkRevealerTransitionType, GtkRevealerTransitionType)
+
+ZEND_METHOD(GtkRevealer, setTransitionDuration)
+{
+	zend_long duration;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(duration)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!phpgtk_long_in_range(duration, 0, (zend_long) G_MAXUINT, 1)) {
+		RETURN_THROWS();
+	}
+
+	gtk_revealer_set_transition_duration(THIS(GTK_REVEALER), (guint) duration);
+}

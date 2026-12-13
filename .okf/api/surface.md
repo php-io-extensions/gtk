@@ -5,7 +5,7 @@ description: Functions, classes, interfaces, enums and constants ext-gtk binds, 
 resource: stubs/
 tags: [gtk, glib, gio, api]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-11-27T02:30:00Z }
+generated: { by: claude-opus/5.5, at: 2026-12-10T20:30:00Z }
 sources:
   - id: stubs
     resource: stubs/
@@ -71,6 +71,9 @@ Naming, all fixed:
 | `GtkPopover`, `GtkPopoverMenu` | `setPointingTo(?GdkRectangle)`, `getPointingTo(?GdkRectangle &$rect): bool`, has_arrow, popup, popdown, `setParent`/`unparent` (bound on popovers only: GtkWidget keeps no unparent, which leaves container child pointers dangling), signal `closed`; newFromModel, getMenuModel |
 | `GtkCssProvider`, `GdkDisplay` | new, `load_from_string`; get_default, sync; `gtk_style_context_add/remove_provider_for_display(display, GtkStyleProvider, …)`; `GTK_STYLE_PROVIDER_PRIORITY_APPLICATION` |
 | `GdkSurface` | width, height; signal `layout(int width, int height)` |
+| `GdkMacosSurface` | `getNativeWindow(): int`, the address of the surface's NSWindow (GTK 4.8); built only where GDK has its macOS backend, and every window surface on the Mac boxes as it |
+| `GdkX11Surface`, `GdkWaylandSurface` | `getXid(): int`, the X11 window id; `getWlSurface(): int`, the `wl_surface` address; each built where GDK has that backend, and a window surface boxes as the backend's class |
+| `GdkX11Display`, `GdkWaylandDisplay` | `getXdisplay(): int`, the Xlib `Display` address; `getWlDisplay(): int`, the `wl_display` address; built and boxed the same way |
 | `GdkGLContext`, enum `GdkGLAPI` | make_current, clear_current, get_current, `realize(): bool` (GError thrown), use_es, version, `getApi(): int` (flags) |
 | `GtkGLArea` | new, context, make_current, attach_buffers, queue_render, auto_render, depth/stencil buffers, allowed_apis, required_version, `getError(): ?GError`; signal `render(GtkGLArea, GdkGLContext): bool` |
 | `GBytes` | `new(string\|int $data, int $size): ?GBytes` (a string copy up to `$size`; an int is an address, the pointer hand-off; NULL for address 0 with a size), size, data |

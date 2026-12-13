@@ -13,12 +13,16 @@ function stubDeclarations(): array
 
     foreach (glob(__DIR__ . '/../stubs/*.stub.php') as $stub) {
         $class = null;
-        // A block under `#if … defined(__linux__)` is built on Linux only, and one under
-        // `#if GTK_CHECK_VERSION(major, minor, micro)` only against that GTK or newer.
+        // A block under `#if … defined(__linux__)` is built on Linux only, one under
+        // `#if GTK_CHECK_VERSION(major, minor, micro)` only against that GTK or newer, and one under
+        // `#if defined(GDK_WINDOWING_<BACKEND>)` only where GDK has that backend: macOS on the Mac,
+        // X11 and Wayland on Linux.
         $absent = false;
         foreach (file($stub) as $line) {
             if (preg_match('/^#if\b/', $line)) {
                 $absent = (str_contains($line, '__linux__') && PHP_OS_FAMILY !== 'Linux')
+                    || (str_contains($line, 'GDK_WINDOWING_MACOS') && PHP_OS_FAMILY !== 'Darwin')
+                    || (preg_match('/GDK_WINDOWING_(X11|WAYLAND)/', $line) === 1 && PHP_OS_FAMILY !== 'Linux')
                     || (preg_match('/GTK_CHECK_VERSION\((\d+),\s*(\d+),\s*(\d+)\)/', $line, $v) === 1
                         && version_compare(gtk_get_major_version().'.'.gtk_get_minor_version().'.'.gtk_get_micro_version(), "{$v[1]}.{$v[2]}.{$v[3]}", '<'));
             } elseif (preg_match('/^#endif/', $line)) {

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 26f0fa43f03d3feec9f9c86dfbf533a4eee0ccaf */
+ * Stub hash: 594c33c67461ab35982c3461db4c84302e20e80e */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkLabel_new, 0, 1, GtkLabel, 0)
 	ZEND_ARG_TYPE_INFO(0, str, IS_STRING, 1)
@@ -610,6 +610,27 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkNotebook_setScrollable,
 	ZEND_ARG_TYPE_INFO(0, scrollable, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkRevealer_new, 0, 0, GtkRevealer, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_GtkRevealer_getChild arginfo_class_GtkButton_getChild
+
+#define arginfo_class_GtkRevealer_setChild arginfo_class_GtkButton_setChild
+
+#define arginfo_class_GtkRevealer_getRevealChild arginfo_class_GtkLabel_getWrap
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkRevealer_setRevealChild, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, revealChild, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkRevealer_setTransitionType, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, transition, GtkRevealerTransitionType, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkRevealer_setTransitionDuration, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, duration, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(GtkLabel, new);
 ZEND_METHOD(GtkLabel, getText);
 ZEND_METHOD(GtkLabel, setText);
@@ -799,6 +820,13 @@ ZEND_METHOD(GtkNotebook, getShowTabs);
 ZEND_METHOD(GtkNotebook, setShowTabs);
 ZEND_METHOD(GtkNotebook, getScrollable);
 ZEND_METHOD(GtkNotebook, setScrollable);
+ZEND_METHOD(GtkRevealer, new);
+ZEND_METHOD(GtkRevealer, getChild);
+ZEND_METHOD(GtkRevealer, setChild);
+ZEND_METHOD(GtkRevealer, getRevealChild);
+ZEND_METHOD(GtkRevealer, setRevealChild);
+ZEND_METHOD(GtkRevealer, setTransitionType);
+ZEND_METHOD(GtkRevealer, setTransitionDuration);
 
 static const zend_function_entry class_GtkLabel_methods[] = {
 	ZEND_ME(GtkLabel, new, arginfo_class_GtkLabel_new, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
@@ -1096,6 +1124,17 @@ static const zend_function_entry class_GtkNotebook_methods[] = {
 	ZEND_ME(GtkNotebook, setShowTabs, arginfo_class_GtkNotebook_setShowTabs, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkNotebook, getScrollable, arginfo_class_GtkNotebook_getScrollable, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkNotebook, setScrollable, arginfo_class_GtkNotebook_setScrollable, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_GtkRevealer_methods[] = {
+	ZEND_ME(GtkRevealer, new, arginfo_class_GtkRevealer_new, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(GtkRevealer, getChild, arginfo_class_GtkRevealer_getChild, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkRevealer, setChild, arginfo_class_GtkRevealer_setChild, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkRevealer, getRevealChild, arginfo_class_GtkRevealer_getRevealChild, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkRevealer, setRevealChild, arginfo_class_GtkRevealer_setRevealChild, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkRevealer, setTransitionType, arginfo_class_GtkRevealer_setTransitionType, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkRevealer, setTransitionDuration, arginfo_class_GtkRevealer_setTransitionDuration, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -1496,6 +1535,63 @@ static zend_class_entry *register_class_GtkNotebook(zend_class_entry *class_entr
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "GtkNotebook", class_GtkNotebook_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_GtkWidget, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_GtkRevealerTransitionType(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("GtkRevealerTransitionType", IS_LONG, NULL);
+
+	zval enum_case_NONE_value;
+	ZVAL_LONG(&enum_case_NONE_value, 0);
+	zend_enum_add_case_cstr(class_entry, "NONE", &enum_case_NONE_value);
+
+	zval enum_case_CROSSFADE_value;
+	ZVAL_LONG(&enum_case_CROSSFADE_value, 1);
+	zend_enum_add_case_cstr(class_entry, "CROSSFADE", &enum_case_CROSSFADE_value);
+
+	zval enum_case_SLIDE_RIGHT_value;
+	ZVAL_LONG(&enum_case_SLIDE_RIGHT_value, 2);
+	zend_enum_add_case_cstr(class_entry, "SLIDE_RIGHT", &enum_case_SLIDE_RIGHT_value);
+
+	zval enum_case_SLIDE_LEFT_value;
+	ZVAL_LONG(&enum_case_SLIDE_LEFT_value, 3);
+	zend_enum_add_case_cstr(class_entry, "SLIDE_LEFT", &enum_case_SLIDE_LEFT_value);
+
+	zval enum_case_SLIDE_UP_value;
+	ZVAL_LONG(&enum_case_SLIDE_UP_value, 4);
+	zend_enum_add_case_cstr(class_entry, "SLIDE_UP", &enum_case_SLIDE_UP_value);
+
+	zval enum_case_SLIDE_DOWN_value;
+	ZVAL_LONG(&enum_case_SLIDE_DOWN_value, 5);
+	zend_enum_add_case_cstr(class_entry, "SLIDE_DOWN", &enum_case_SLIDE_DOWN_value);
+
+	zval enum_case_SWING_RIGHT_value;
+	ZVAL_LONG(&enum_case_SWING_RIGHT_value, 6);
+	zend_enum_add_case_cstr(class_entry, "SWING_RIGHT", &enum_case_SWING_RIGHT_value);
+
+	zval enum_case_SWING_LEFT_value;
+	ZVAL_LONG(&enum_case_SWING_LEFT_value, 7);
+	zend_enum_add_case_cstr(class_entry, "SWING_LEFT", &enum_case_SWING_LEFT_value);
+
+	zval enum_case_SWING_UP_value;
+	ZVAL_LONG(&enum_case_SWING_UP_value, 8);
+	zend_enum_add_case_cstr(class_entry, "SWING_UP", &enum_case_SWING_UP_value);
+
+	zval enum_case_SWING_DOWN_value;
+	ZVAL_LONG(&enum_case_SWING_DOWN_value, 9);
+	zend_enum_add_case_cstr(class_entry, "SWING_DOWN", &enum_case_SWING_DOWN_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_GtkRevealer(zend_class_entry *class_entry_GtkWidget)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "GtkRevealer", class_GtkRevealer_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_GtkWidget, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

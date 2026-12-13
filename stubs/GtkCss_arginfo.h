@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: a7867201ce9eec5a5722ad867920cfc71f95170f */
+ * Stub hash: 22ee738df006b384a3fcf363536afc2bbab7bc7f */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkCssProvider_new, 0, 0, GtkCssProvider, 0)
 ZEND_END_ARG_INFO()
@@ -22,6 +22,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GdkDisplay_getDmabufFormats
 ZEND_END_ARG_INFO()
 #endif
 
+#if defined(GDK_WINDOWING_X11)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkX11Display_getXdisplay, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+#endif
+
+#if defined(GDK_WINDOWING_WAYLAND)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkWaylandDisplay_getWlDisplay, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+#endif
+
 ZEND_METHOD(GtkCssProvider, new);
 ZEND_METHOD(GtkCssProvider, loadFromString);
 ZEND_METHOD(GdkDisplay, getDefault);
@@ -29,6 +39,12 @@ ZEND_METHOD(GdkDisplay, getClipboard);
 ZEND_METHOD(GdkDisplay, sync);
 #if GTK_CHECK_VERSION(4, 14, 0)
 ZEND_METHOD(GdkDisplay, getDmabufFormats);
+#endif
+#if defined(GDK_WINDOWING_X11)
+ZEND_METHOD(GdkX11Display, getXdisplay);
+#endif
+#if defined(GDK_WINDOWING_WAYLAND)
+ZEND_METHOD(GdkWaylandDisplay, getWlDisplay);
 #endif
 
 static const zend_function_entry class_GtkCssProvider_methods[] = {
@@ -46,6 +62,20 @@ static const zend_function_entry class_GdkDisplay_methods[] = {
 #endif
 	ZEND_FE_END
 };
+
+#if defined(GDK_WINDOWING_X11)
+static const zend_function_entry class_GdkX11Display_methods[] = {
+	ZEND_ME(GdkX11Display, getXdisplay, arginfo_class_GdkX11Display_getXdisplay, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+#endif
+
+#if defined(GDK_WINDOWING_WAYLAND)
+static const zend_function_entry class_GdkWaylandDisplay_methods[] = {
+	ZEND_ME(GdkWaylandDisplay, getWlDisplay, arginfo_class_GdkWaylandDisplay_getWlDisplay, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+#endif
 
 static zend_class_entry *register_class_GtkStyleProvider(void)
 {
@@ -77,3 +107,27 @@ static zend_class_entry *register_class_GdkDisplay(zend_class_entry *class_entry
 
 	return class_entry;
 }
+
+#if defined(GDK_WINDOWING_X11)
+static zend_class_entry *register_class_GdkX11Display(zend_class_entry *class_entry_GdkDisplay)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "GdkX11Display", class_GdkX11Display_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_GdkDisplay, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+#endif
+
+#if defined(GDK_WINDOWING_WAYLAND)
+static zend_class_entry *register_class_GdkWaylandDisplay(zend_class_entry *class_entry_GdkDisplay)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "GdkWaylandDisplay", class_GdkWaylandDisplay_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_GdkDisplay, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+#endif

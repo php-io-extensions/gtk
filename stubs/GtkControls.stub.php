@@ -668,3 +668,37 @@ class GtkNotebook extends GtkWidget
 
     public function setScrollable(bool $scrollable): void {}
 }
+
+enum GtkRevealerTransitionType: int
+{
+    case NONE = 0;
+    case CROSSFADE = 1;
+    case SLIDE_RIGHT = 2;
+    case SLIDE_LEFT = 3;
+    case SLIDE_UP = 4;
+    case SLIDE_DOWN = 5;
+    case SWING_RIGHT = 6;
+    case SWING_LEFT = 7;
+    case SWING_UP = 8;
+    case SWING_DOWN = 9;
+}
+
+/**
+ * @not-serializable
+ */
+class GtkRevealer extends GtkWidget
+{
+    public static function new(): GtkRevealer {}
+
+    public function getChild(): ?GtkWidget {}
+
+    public function setChild(?GtkWidget $child): void {}
+
+    public function getRevealChild(): bool {}
+
+    public function setRevealChild(bool $revealChild): void {}
+
+    public function setTransitionType(GtkRevealerTransitionType $transition): void {}
+
+    public function setTransitionDuration(int $duration): void {}
+}

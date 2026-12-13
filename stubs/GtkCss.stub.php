@@ -34,3 +34,25 @@ class GdkDisplay extends GObject
     public function getDmabufFormats(): GdkDmabufFormats {}
 #endif
 }
+
+#if defined(GDK_WINDOWING_X11)
+/**
+ * @not-serializable
+ */
+class GdkX11Display extends GdkDisplay
+{
+    /** gdk_x11_display_get_xdisplay: the address of the display's Xlib Display. */
+    public function getXdisplay(): int {}
+}
+#endif
+
+#if defined(GDK_WINDOWING_WAYLAND)
+/**
+ * @not-serializable
+ */
+class GdkWaylandDisplay extends GdkDisplay
+{
+    /** gdk_wayland_display_get_wl_display: the address of the display's wl_display. */
+    public function getWlDisplay(): int {}
+}
+#endif
