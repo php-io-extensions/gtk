@@ -2,14 +2,6 @@
 
 /** @generate-class-entries */
 
-enum PangoEllipsizeMode: int
-{
-    case NONE = 0;
-    case START = 1;
-    case MIDDLE = 2;
-    case END = 3;
-}
-
 enum GtkJustification: int
 {
     case LEFT = 0;
@@ -57,7 +49,8 @@ class GtkLabel extends GtkWidget
 
     public function setWrap(bool $wrap): void {}
 
-    public function setEllipsize(PangoEllipsizeMode $mode): void {}
+    /** gtk_label_set_ellipsize(): a PangoEllipsizeMode value, 0 to 3; GTK checks it. */
+    public function setEllipsize(int $mode): void {}
 
     public function getLines(): int {}
 
@@ -389,11 +382,14 @@ class GtkTextView extends GtkWidget
 
     public function setCursorVisible(bool $setting): void {}
 
-    /** gtk_text_view_set_tabs(): the view keeps its own copy. */
-    public function setTabs(PangoTabArray $tabs): void {}
+    /** gtk_text_view_set_tabs(): the address of a PangoTabArray; the view keeps its own copy. */
+    public function setTabs(int $tabs): void {}
 
-    /** gtk_text_view_get_tabs(): a copy of the view's stops; null when it uses the default tabs. */
-    public function getTabs(): ?PangoTabArray {}
+    /**
+     * gtk_text_view_get_tabs(): the address of a copy of the view's stops, the caller's to free with
+     * pango_tab_array_free(); 0 when the view uses the default tabs.
+     */
+    public function getTabs(): int {}
 
     /**
      * gtk_text_view_get_line_yrange(): the line's top y and height, in buffer coordinates, written to $y

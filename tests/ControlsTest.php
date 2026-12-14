@@ -8,7 +8,7 @@ it('round-trips label text, wrap, ellipsize, xalign and justification', function
     $label = GtkLabel::new(null);
     $label->setText('Hello');
     $label->setWrap(true);
-    $label->setEllipsize(PangoEllipsizeMode::END);
+    $label->setEllipsize(3); // PANGO_ELLIPSIZE_END
     $label->setXalign(0.25);
     $label->setJustify(GtkJustification::CENTER);
 

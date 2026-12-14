@@ -72,7 +72,7 @@ it('shows a file in an image at the pixel size it is given', function (): void {
 it('keeps the line limit a wrapping, ellipsizing label is given', function (): void {
     $label = GtkLabel::new('A long explanation that wraps and ends in an ellipsis after its last line.');
     $label->setWrap(true);
-    $label->setEllipsize(PangoEllipsizeMode::END);
+    $label->setEllipsize(3); // PANGO_ELLIPSIZE_END
 
     expect($label->getLines())->toBe(-1);
     $label->setLines(3);

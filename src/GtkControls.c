@@ -12,7 +12,6 @@ static const phpgtk_interface_method phpgtk_GtkEditable_bodies[] = {
 
 void phpgtk_register_GtkControls(void)
 {
-	phpgtk_ce_PangoEllipsizeMode = register_class_PangoEllipsizeMode();
 	phpgtk_ce_GtkJustification = register_class_GtkJustification();
 	phpgtk_ce_GtkWrapMode = register_class_GtkWrapMode();
 	phpgtk_ce_GtkContentFit = register_class_GtkContentFit();
@@ -162,7 +161,16 @@ PHPGTK_GET_STRING(GtkLabel, getText, GTK_LABEL, gtk_label_get_text)
 PHPGTK_SET_STRING(GtkLabel, setText, GTK_LABEL, gtk_label_set_text)
 PHPGTK_GET_BOOL(GtkLabel, getWrap, GTK_LABEL, gtk_label_get_wrap)
 PHPGTK_SET_BOOL(GtkLabel, setWrap, GTK_LABEL, gtk_label_set_wrap)
-PHPGTK_SET_ENUM(GtkLabel, setEllipsize, GTK_LABEL, gtk_label_set_ellipsize, phpgtk_ce_PangoEllipsizeMode, PangoEllipsizeMode)
+ZEND_METHOD(GtkLabel, setEllipsize)
+{
+	zend_long mode;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(mode)
+	ZEND_PARSE_PARAMETERS_END();
+
+	gtk_label_set_ellipsize(THIS(GTK_LABEL), (PangoEllipsizeMode) mode);
+}
 
 ZEND_METHOD(GtkLabel, getLines)
 {
@@ -852,20 +860,20 @@ PHPGTK_SET_ENUM(GtkTextView, setWrapMode, GTK_TEXT_VIEW, gtk_text_view_set_wrap_
 
 ZEND_METHOD(GtkTextView, setTabs)
 {
-	zend_object *tabs;
+	zend_long tabs;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(tabs, phpgtk_ce_PangoTabArray)
+		Z_PARAM_LONG(tabs)
 	ZEND_PARSE_PARAMETERS_END();
 
-	gtk_text_view_set_tabs(THIS(GTK_TEXT_VIEW), (PangoTabArray *) PHPGTK_PTR(tabs));
+	gtk_text_view_set_tabs(THIS(GTK_TEXT_VIEW), (PangoTabArray *) (uintptr_t) tabs);
 }
 
 ZEND_METHOD(GtkTextView, getTabs)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	phpgtk_box_tab_array_full(return_value, gtk_text_view_get_tabs(THIS(GTK_TEXT_VIEW)));
+	RETURN_LONG((zend_long) (uintptr_t) gtk_text_view_get_tabs(THIS(GTK_TEXT_VIEW)));
 }
 
 PHPGTK_GET_BOOL(GtkTextView, getMonospace, GTK_TEXT_VIEW, gtk_text_view_get_monospace)

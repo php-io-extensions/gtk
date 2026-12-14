@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 594c33c67461ab35982c3461db4c84302e20e80e */
+ * Stub hash: 653d3b49c34738d304c26bac4a16d0fa3fbf36f5 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkLabel_new, 0, 1, GtkLabel, 0)
 	ZEND_ARG_TYPE_INFO(0, str, IS_STRING, 1)
@@ -20,7 +20,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkLabel_setWrap, 0, 1, IS
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkLabel_setEllipsize, 0, 1, IS_VOID, 0)
-	ZEND_ARG_OBJ_INFO(0, mode, PangoEllipsizeMode, 0)
+	ZEND_ARG_TYPE_INFO(0, mode, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkLabel_getLines, 0, 0, IS_LONG, 0)
@@ -348,11 +348,10 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_GtkTextView_setCursorVisible arginfo_class_GtkLabel_setUseMarkup
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkTextView_setTabs, 0, 1, IS_VOID, 0)
-	ZEND_ARG_OBJ_INFO(0, tabs, PangoTabArray, 0)
+	ZEND_ARG_TYPE_INFO(0, tabs, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkTextView_getTabs, 0, 0, PangoTabArray, 1)
-ZEND_END_ARG_INFO()
+#define arginfo_class_GtkTextView_getTabs arginfo_class_GtkLabel_getLines
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkTextView_getLineYrange, 0, 3, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, iter, GtkTextIter, 0)
@@ -1137,29 +1136,6 @@ static const zend_function_entry class_GtkRevealer_methods[] = {
 	ZEND_ME(GtkRevealer, setTransitionDuration, arginfo_class_GtkRevealer_setTransitionDuration, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
-
-static zend_class_entry *register_class_PangoEllipsizeMode(void)
-{
-	zend_class_entry *class_entry = zend_register_internal_enum("PangoEllipsizeMode", IS_LONG, NULL);
-
-	zval enum_case_NONE_value;
-	ZVAL_LONG(&enum_case_NONE_value, 0);
-	zend_enum_add_case_cstr(class_entry, "NONE", &enum_case_NONE_value);
-
-	zval enum_case_START_value;
-	ZVAL_LONG(&enum_case_START_value, 1);
-	zend_enum_add_case_cstr(class_entry, "START", &enum_case_START_value);
-
-	zval enum_case_MIDDLE_value;
-	ZVAL_LONG(&enum_case_MIDDLE_value, 2);
-	zend_enum_add_case_cstr(class_entry, "MIDDLE", &enum_case_MIDDLE_value);
-
-	zval enum_case_END_value;
-	ZVAL_LONG(&enum_case_END_value, 3);
-	zend_enum_add_case_cstr(class_entry, "END", &enum_case_END_value);
-
-	return class_entry;
-}
 
 static zend_class_entry *register_class_GtkJustification(void)
 {

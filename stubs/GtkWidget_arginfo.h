@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: a19e8f67b7de4dd909043bdec41c19a6c6b0b80e */
+ * Stub hash: b13579edefe95ff387a95fa4de8fa12a306b287e */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_GraphenePoint___construct, 0, 0, 2)
 	ZEND_ARG_TYPE_INFO(0, x, IS_DOUBLE, 0)
@@ -197,8 +197,7 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkWidget_getDisplay, 0, 0, GdkDisplay, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkWidget_getPangoContext, 0, 0, PangoContext, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_GtkWidget_getPangoContext arginfo_class_GtkWidget_getWidth
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkWidget_getRoot, 0, 0, GtkRoot, 1)
 ZEND_END_ARG_INFO()

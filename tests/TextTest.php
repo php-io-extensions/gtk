@@ -20,17 +20,22 @@ function textLineOffsetIter(GtkTextBuffer $buffer, int $lineNumber, int $charOff
     return $iter;
 }
 
-it('sets a text view\'s tab stops from a tab array', function (): void {
+it('sets a text view\'s tab stops from a tab array ext-pango makes, by address', function (): void {
     $view = GtkTextView::new();
-    $tabs = PangoTabArray::new(1, true);
-    $tabs->setTab(0, PangoTabAlign::LEFT, 32);
-    $view->setTabs($tabs);
-    $view->getTabs()->getTab(0, $alignment, $location);
+    $tabs = pango_tab_array_new(1, true);
+    pango_tab_array_set_tab($tabs, 0, PANGO_TAB_LEFT, 32);
+    $view->setTabs($tabs->pointer());
+    pango_tab_array_free($tabs);
 
-    expect($view->getTabs())->toBeInstanceOf(PangoTabArray::class)
-        ->and($alignment)->toBe(PangoTabAlign::LEFT)
+    $copy = PangoTabArray::fromPointer($view->getTabs());
+    pango_tab_array_get_tab($copy, 0, $alignment, $location);
+    $positionsInPixels = pango_tab_array_get_positions_in_pixels($copy);
+    pango_tab_array_free($copy);
+
+    expect($alignment)->toBe(PANGO_TAB_LEFT)
         ->and($location)->toBe(32)
-        ->and(GtkTextView::new()->getTabs())->toBeNull();
+        ->and($positionsInPixels)->toBeTrue()
+        ->and(GtkTextView::new()->getTabs())->toBe(0);
 });
 
 it('tags lines and ranges of a buffer through its tag table and properties', function (): void {
