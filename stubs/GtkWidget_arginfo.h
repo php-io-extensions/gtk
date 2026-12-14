@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: b13579edefe95ff387a95fa4de8fa12a306b287e */
+ * Stub hash: 53899223b6c00f727df5ccf4e1c828be5f0e7609 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_GraphenePoint___construct, 0, 0, 2)
 	ZEND_ARG_TYPE_INFO(0, x, IS_DOUBLE, 0)
@@ -196,8 +196,6 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkWidget_getDisplay, 0, 0, GdkDisplay, 0)
 ZEND_END_ARG_INFO()
-
-#define arginfo_class_GtkWidget_getPangoContext arginfo_class_GtkWidget_getWidth
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkWidget_getRoot, 0, 0, GtkRoot, 1)
 ZEND_END_ARG_INFO()
@@ -514,7 +512,6 @@ ZEND_METHOD(GtkWidget, computeBounds);
 ZEND_METHOD(GtkWidget, getFirstChild);
 ZEND_METHOD(GtkWidget, getNextSibling);
 ZEND_METHOD(GtkWidget, getDisplay);
-ZEND_METHOD(GtkWidget, getPangoContext);
 ZEND_METHOD(GtkWidget, getRoot);
 ZEND_METHOD(GtkBox, new);
 ZEND_METHOD(GtkBox, append);
@@ -667,7 +664,6 @@ static const zend_function_entry class_GtkWidget_methods[] = {
 	ZEND_ME(GtkWidget, getFirstChild, arginfo_class_GtkWidget_getFirstChild, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkWidget, getNextSibling, arginfo_class_GtkWidget_getNextSibling, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkWidget, getDisplay, arginfo_class_GtkWidget_getDisplay, ZEND_ACC_PUBLIC)
-	ZEND_ME(GtkWidget, getPangoContext, arginfo_class_GtkWidget_getPangoContext, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkWidget, getRoot, arginfo_class_GtkWidget_getRoot, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };

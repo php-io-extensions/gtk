@@ -65,8 +65,6 @@
         "gsettings-key-in-schema-string": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/GSettingsKeyInSchemaTest.php"}
     },
     "typemap": {
-        "GType": ["string"],
-        "PangoContext*": ["int"],
-        "PangoTabArray*": ["int"]
+        "GType": ["string"]
     }
 }

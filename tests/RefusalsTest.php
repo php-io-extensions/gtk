@@ -39,7 +39,7 @@ it('makes the call and answers with GTK\'s own result and log', function (string
 
     expect($run['survived'])->toBeTrue()
         ->and($run['result'])->toBe($result);
-    if ($logged !== null) {
+    if (! is_null($logged)) {
         expect($run['stderr'])->toContain($logged);
     }
 })->with([
@@ -95,7 +95,7 @@ it('makes the call and answers with GTK\'s own result and log', function (string
         'GtkBox::new(GtkOrientation::VERTICAL, 0)->reorderChildAfter(GtkLabel::new("x"), null); return "returned";', 'returned',
         "gtk_box_reorder_child_after: assertion 'gtk_widget_get_parent (child) == (GtkWidget *)box' failed"],
     'box: insert after a sibling from elsewhere' => [
-        '$other = GtkBox::new(GtkOrientation::VERTICAL, 0); $s = GtkLabel::new("s"); $other->append($s); $n = GtkLabel::new("x"); GtkBox::new(GtkOrientation::VERTICAL, 0)->insertChildAfter($n, $s); return $n->getParent() === null;', true,
+        '$other = GtkBox::new(GtkOrientation::VERTICAL, 0); $s = GtkLabel::new("s"); $other->append($s); $n = GtkLabel::new("x"); GtkBox::new(GtkOrientation::VERTICAL, 0)->insertChildAfter($n, $s); return is_null($n->getParent());', true,
         "gtk_box_insert_child_after: assertion 'gtk_widget_get_parent (sibling) == widget' failed"],
     'column view: append a column twice' => [
         '$v = GtkColumnView::new(null); $c = GtkColumnViewColumn::new("a", null); $v->appendColumn($c); $v->appendColumn($c); return "returned";', 'returned',
@@ -122,7 +122,7 @@ it('makes the call and answers with GTK\'s own result and log', function (string
         '$box = GtkBox::new(GtkOrientation::VERTICAL, 0); $l = GtkLabel::new("x"); $box->append($l); GtkGrid::new()->attach($l, 0, 0, 1, 1); return $l->getParent() === $box;', true,
         "gtk_grid_attach: assertion '_gtk_widget_get_parent (child) == NULL' failed"],
     'grid: attach with no width' => [
-        '$g = GtkGrid::new(); $l = GtkLabel::new("x"); $g->attach($l, 0, 0, 0, 1); return $l->getParent() === null;', true,
+        '$g = GtkGrid::new(); $l = GtkLabel::new("x"); $g->attach($l, 0, 0, 0, 1); return is_null($l->getParent());', true,
         "gtk_grid_attach: assertion 'width > 0' failed"],
     'string list: splice past the end' => [
         '$l = GtkStringList::new(["a", "b"]); $l->splice(2, 3, []); $l->splice(5, 0, []); return $l->getNItems();', 2,

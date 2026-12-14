@@ -382,15 +382,6 @@ class GtkTextView extends GtkWidget
 
     public function setCursorVisible(bool $setting): void {}
 
-    /** gtk_text_view_set_tabs(): the address of a PangoTabArray; the view keeps its own copy. */
-    public function setTabs(int $tabs): void {}
-
-    /**
-     * gtk_text_view_get_tabs(): the address of a copy of the view's stops, the caller's to free with
-     * pango_tab_array_free(); 0 when the view uses the default tabs.
-     */
-    public function getTabs(): int {}
-
     /**
      * gtk_text_view_get_line_yrange(): the line's top y and height, in buffer coordinates, written to $y
      * and $height; GTK's estimate (0 and 0 before the view is laid out)

@@ -678,12 +678,6 @@ ZEND_METHOD(GtkWidget, getDisplay)
 	phpgtk_box_gobject(return_value, gtk_widget_get_display(THIS_WIDGET));
 }
 
-ZEND_METHOD(GtkWidget, getPangoContext)
-{
-	ZEND_PARSE_PARAMETERS_NONE();
-
-	RETURN_LONG((zend_long) (uintptr_t) gtk_widget_get_pango_context(THIS_WIDGET));
-}
 
 ZEND_METHOD(GtkWidget, getRoot)
 {
