@@ -1,8 +1,12 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: d28c84cec27e40871130ec6b3768931158e32698 */
+ * Stub hash: dccca4d78c52d0570af122d939e65577f87293f9 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GFile_newForPath, 0, 1, GFile, 0)
 	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GFile_newForUri, 0, 1, GFile, 0)
+	ZEND_ARG_TYPE_INFO(0, uri, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GFile_getPath, 0, 0, IS_STRING, 1)
@@ -137,6 +141,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkFileLauncher_launchFini
 ZEND_END_ARG_INFO()
 
 ZEND_METHOD(GFile, newForPath);
+ZEND_METHOD(GFile, newForUri);
 ZEND_METHOD(GFile, getPath);
 ZEND_METHOD(GListStore, new);
 ZEND_METHOD(GListStore, append);
@@ -179,6 +184,7 @@ ZEND_METHOD(GtkFileLauncher, launchFinish);
 
 static const zend_function_entry class_GFile_methods[] = {
 	ZEND_ME(GFile, newForPath, arginfo_class_GFile_newForPath, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(GFile, newForUri, arginfo_class_GFile_newForUri, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GFile, getPath, arginfo_class_GFile_getPath, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };

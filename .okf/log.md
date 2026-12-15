@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-15
+
+* **Media**: `GtkMediaStream` getVolume / setVolume, hasAudio, isPrepared, isSeeking; `GtkMediaFile::setFile()`; `GFile::newForUri()`; `GtkMediaControls` (new, getMediaStream, setMediaStream), passed straight through. No refusal, no version bump. `tests/VideoTest.php`; with `DialogsTest` and `SurfaceTest` 38 passed, 3 skipped on x86_64 Ubuntu 24.04 (GTK 4.14.5), NTS and ZTS. SUPPORT.md regenerated: 670 / 3798. [video](architecture/video.md), [surface](api/surface.md)
+
 ## 2026-12-11
 
 * **GtkRevealer**: bound `GtkRevealerTransitionType` enum and `GtkRevealer` (`new`, `getChild`, `setChild`, `getRevealChild`, `setRevealChild`, `setTransitionType`, `setTransitionDuration`) 1:1 in `src/GtkControls.c` and `stubs/GtkControls.stub.php`, regenerated `stubs/GtkControls_arginfo.h`, built and installed for Homebrew PHP 8.4 NTS and ZTS via `install-macos.sh`. No version bump.

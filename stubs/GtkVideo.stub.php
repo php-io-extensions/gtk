@@ -42,6 +42,17 @@ class GtkMediaStream extends GObject implements GdkPaintable
     public function setLoop(bool $loop): void {}
 
     public function hasVideo(): bool {}
+
+    public function hasAudio(): bool {}
+
+    public function isPrepared(): bool {}
+
+    public function isSeeking(): bool {}
+
+    /** 0.0 to 1.0 */
+    public function getVolume(): float {}
+
+    public function setVolume(float $volume): void {}
 }
 
 /**
@@ -58,6 +69,8 @@ class GtkMediaFile extends GtkMediaStream
     public static function newForFilename(string $filename): GtkMediaFile {}
 
     public function setFilename(?string $filename): void {}
+
+    public function setFile(?GFile $file): void {}
 
     public function clear(): void {}
 }
@@ -78,4 +91,16 @@ class GtkVideo extends GtkWidget
     public function setAutoplay(bool $autoplay): void {}
 
     public function setLoop(bool $loop): void {}
+}
+
+/**
+ * @not-serializable
+ */
+class GtkMediaControls extends GtkWidget
+{
+    public static function new(?GtkMediaStream $stream): GtkMediaControls {}
+
+    public function getMediaStream(): ?GtkMediaStream {}
+
+    public function setMediaStream(?GtkMediaStream $stream): void {}
 }

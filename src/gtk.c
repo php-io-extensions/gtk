@@ -128,6 +128,7 @@ zend_class_entry *phpgtk_ce_GtkScrollInfo;
 zend_class_entry *phpgtk_ce_GtkMediaStream;
 zend_class_entry *phpgtk_ce_GtkMediaFile;
 zend_class_entry *phpgtk_ce_GtkVideo;
+zend_class_entry *phpgtk_ce_GtkMediaControls;
 zend_class_entry *phpgtk_ce_GtkPopoverMenuBar;
 zend_class_entry *phpgtk_ce_GtkPopover;
 zend_class_entry *phpgtk_ce_GtkPositionType;

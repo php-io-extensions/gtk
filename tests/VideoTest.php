@@ -73,7 +73,10 @@ it('plays a clip to the end and flags a missing file', function (): void {
         ->and($media->hasVideo())->toBeTrue()
         ->and($media->getError())->toBeNull()
         ->and($video->getMediaStream())->toBe($media)
-        ->and($video->getAutoplay())->toBeFalse();
+        ->and($video->getAutoplay())->toBeFalse()
+        ->and($media->isPrepared())->toBeTrue()
+        ->and($media->isSeeking())->toBeFalse()
+        ->and($media->hasAudio())->toBeFalse();
 
     $bad = GtkMediaFile::newForFilename('/nope/clip.mp4');
     iterateFor(0.3);
@@ -86,8 +89,10 @@ it('answers stream state without a backend', function (): void {
     $media = GtkMediaFile::newForFilename(__DIR__.'/fixtures/clip.mp4');
     $media->setMuted(true);
     $media->setLoop(true);
+    $media->setVolume(0.25);
 
     expect($media)->toBeInstanceOf(GtkMediaStream::class)
+        ->and($media->getVolume())->toBe(0.25)
         ->and($media->getMuted())->toBeTrue()
         ->and($media->getLoop())->toBeTrue()
         ->and($media->getPlaying())->toBeFalse()
@@ -96,4 +101,27 @@ it('answers stream state without a backend', function (): void {
     $media->clear();
     $media->setFilename(null);
     expect($media->getEnded())->toBeFalse();
+});
+
+it('opens a uri with g_file_new_for_uri and gtk_media_file_set_file', function (): void {
+    $file = GFile::newForUri('file://'.__DIR__.'/fixtures/clip.mp4');
+    $media = GtkMediaFile::new();
+    $media->setFile($file);
+    $until = microtime(true) + 5.0;
+    while (!$media->isPrepared() && microtime(true) < $until) { iterateFor(0.05); }
+
+    expect($file->getPath())->toBe(__DIR__.'/fixtures/clip.mp4')
+        ->and($media->getError())->toBeNull()
+        ->and($media->getDuration())->toBeGreaterThan(900_000);
+})->skip(fn (): bool => mediaBackendMissing(), 'no GTK media backend on this machine');
+
+it('controls a stream with gtk_media_controls_new and gtk_media_controls_set_media_stream', function (): void {
+    $media = GtkMediaFile::newForFilename(__DIR__.'/fixtures/clip.mp4');
+    $controls = GtkMediaControls::new($media);
+
+    expect($controls)->toBeInstanceOf(GtkWidget::class)
+        ->and($controls->getMediaStream())->toBe($media);
+
+    $controls->setMediaStream(null);
+    expect($controls->getMediaStream())->toBeNull();
 });

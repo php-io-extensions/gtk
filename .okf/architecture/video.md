@@ -5,7 +5,7 @@ description: GtkVideo over GtkMediaFile; GTK loads a media backend module (GStre
 resource: src/GtkVideo.c
 tags: [gtk, video, gstreamer]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-10-17T18:30:00Z }
+generated: { by: claude-opus/5.5, at: 2026-12-15T08:30:00Z }
 sources:
   - id: video
     resource: src/GtkVideo.c
@@ -20,7 +20,11 @@ sources:
 
 # Overview
 
-`GtkMediaFile::newForFilename(path)` asks GTK for its media-file implementation: GTK loads the module under `lib/gtk-4.0/4.0.0/media` on first use and instantiates its subclass (`GtkGstMediaFile` with `libgtk-4-media-gstreamer`); without a module it instantiates `GtkNoMediaFile`, which reports an error and plays nothing. Both box as `GtkMediaFile`. `GtkVideo::new()` + `setMediaStream` shows it; `play`/`pause`, `seek` (µs), `duration`, `ended`, `loop`, `muted`, `has_video` are the stream's. `get_error()` returns the stream's GError as a `GError` object without throwing: a missing file, or no backend.[^video]
+`GtkMediaFile::newForFilename(path)` asks GTK for its media-file implementation: GTK loads the module under `lib/gtk-4.0/4.0.0/media` on first use and instantiates its subclass (`GtkGstMediaFile` with `libgtk-4-media-gstreamer`); without a module it instantiates `GtkNoMediaFile`, which reports an error and plays nothing. Both box as `GtkMediaFile`. `GtkVideo::new()` + `setMediaStream` shows it; `play`/`pause`, `seek` (µs), `duration`, `ended`, `loop`, `muted`, `has_video` are the stream's. `get_error()` returns the stream's GError as a `GError` object without throwing: a missing file, or no backend.[^video] `GtkMediaControls` is GTK's row of controls alone, over any stream.
+
+Measured on GTK 4.14 and 4.18 with the GStreamer backend: the backend makes its player when a file is set, so a volume or mute set on a `GtkMediaFile` before that is a GStreamer critical. GTK's controls set the volume of a muted stream to 0. A stream that ended answers a timestamp of 0.
+
+`GtkMediaControls::new()` has no refusal: before `gtk_init` it is a SIGSEGV (GTK 4.24, macOS, both PHP builds). A check there needs a site of its own in `bindings.json`.
 
 Backend check: `GtkMediaFile::new()` (`gtk_media_file_new()`) builds the backend's default media file; `typeName()` is `GtkNoMediaFile` without a backend. There is no other probe function. Both constructors need GTK initialised: `gtk_init` registers the `gtk-media-file` extension point, and the lookup traps before that, so both refuse with `GtkException` first (sites `gtk-initialized`, `gtk-initialized-media-file`).
 

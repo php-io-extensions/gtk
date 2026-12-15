@@ -12,6 +12,8 @@ class GFile extends GObject
 {
     public static function newForPath(string $path): GFile {}
 
+    public static function newForUri(string $uri): GFile {}
+
     /** The local path, or null when the file has none (a remote URI). */
     public function getPath(): ?string {}
 }

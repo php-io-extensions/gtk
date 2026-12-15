@@ -100,6 +100,17 @@ ZEND_METHOD(GFile, newForPath)
 	phpgtk_box_gobject_full(return_value, g_file_new_for_path(ZSTR_VAL(path)));
 }
 
+ZEND_METHOD(GFile, newForUri)
+{
+	zend_string *uri;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_PATH_STR(uri)
+	ZEND_PARSE_PARAMETERS_END();
+
+	phpgtk_box_gobject_full(return_value, g_file_new_for_uri(ZSTR_VAL(uri)));
+}
+
 ZEND_METHOD(GFile, getPath)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
