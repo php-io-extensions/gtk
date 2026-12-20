@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: f00dfecb2500198ceed29e101681b4503aaff335 */
+ * Stub hash: d4ce08aa2bba916a2c633e12ce91b863fb5e2c56 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkLabel_new, 0, 1, GtkLabel, 0)
 	ZEND_ARG_TYPE_INFO(0, str, IS_STRING, 1)
@@ -391,17 +391,17 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkStringList_append, 0, 1
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkStringList_remove, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkStringList_splice, 0, 3, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, nRemovals, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
+	ZEND_ARG_TYPE_MASK(0, nRemovals, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 	ZEND_ARG_TYPE_INFO(0, additions, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkStringList_getString, 0, 1, IS_STRING, 1)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkStringObject_getString arginfo_class_GtkLabel_getText
@@ -410,7 +410,8 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkDropDown_newFromStrings,
 	ZEND_ARG_TYPE_INFO(0, strings, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_GtkDropDown_getSelected arginfo_class_GtkLabel_getLines
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_GtkDropDown_getSelected, 0, 0, MAY_BE_LONG|MAY_BE_DOUBLE)
+ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkDropDown_setSelected arginfo_class_GtkStringList_remove
 
@@ -522,7 +523,9 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkPaned_getPosition arginfo_class_GtkLabel_getLines
 
-#define arginfo_class_GtkPaned_setPosition arginfo_class_GtkStringList_remove
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkPaned_setPosition, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
+ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkPaned_getResizeStartChild arginfo_class_GtkLabel_getWrap
 
@@ -621,7 +624,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkRevealer_setTransitionT
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkRevealer_setTransitionDuration, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, duration, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, duration, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_METHOD(GtkLabel, new);

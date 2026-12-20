@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: fe7fbc0beda65c9f400ac882d904cbd78db0f386 */
+ * Stub hash: a0599ab1f24bfa9ea417b18df797eb386b503680 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkMediaStream_play, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
@@ -19,12 +19,12 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkMediaStream_getError, 0,
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkMediaStream_seek, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, timestamp, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, timestamp, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkMediaStream_isSeekable arginfo_class_GtkMediaStream_getPlaying
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkMediaStream_getTimestamp, 0, 0, IS_LONG, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_GtkMediaStream_getTimestamp, 0, 0, MAY_BE_LONG|MAY_BE_DOUBLE)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkMediaStream_getDuration arginfo_class_GtkMediaStream_getTimestamp

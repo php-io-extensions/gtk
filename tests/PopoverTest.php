@@ -31,7 +31,7 @@ it('pops a menu up over a widget at a point, and down, reporting closed', functi
     $menu->popup();
     $shown = iterateUntil(fn (): bool => $menu->getMapped(), 3000);
     $menu->popdown();
-    iterateUntil(fn (): bool => $closed > 0, 3000);
+    iterateUntil(function () use (&$closed): bool { return $closed > 0; }, 3000);
     $set = $menu->getPointingTo($pointing);
     $menu->unparent();
 

@@ -159,7 +159,8 @@ it('refuses a PHP class implementing a native interface its objects do not hold'
 })->with([
     'GAction' => ['class Foo implements GAction {}', 'GAction'],
     'GListModel' => ['class Foo implements GListModel {}', 'GListModel'],
-    'GtkSelectionModel' => ['class Foo implements GtkSelectionModel {}', 'GtkSelectionModel'],
+    // GtkSelectionModel extends GListModel; PHP 8.6 runs the inherited interface's handler first, so it names GListModel
+    'GtkSelectionModel' => ['class Foo implements GtkSelectionModel {}', PHP_VERSION_ID >= 80600 ? 'GListModel' : 'GtkSelectionModel'],
     'GdkPaintable' => ['class Foo implements GdkPaintable {}', 'GdkPaintable'],
     'GtkStyleProvider' => ['class Foo implements GtkStyleProvider {}', 'GtkStyleProvider'],
     'GtkNative' => ['class Foo implements GtkNative {}', 'GtkNative'],

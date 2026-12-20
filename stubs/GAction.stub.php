@@ -74,13 +74,13 @@ interface GActionGroup
 /** GListModel: a list of GObjects, implemented by GtkStringList and GtkSingleSelection. */
 interface GListModel
 {
-    public function getNItems(): int;
+    public function getNItems(): int|float;
 
-    public function getItem(int $position): ?GObject;
+    public function getItem(int|float $position): ?GObject;
 
-    public function getObject(int $position): ?GObject;
+    public function getObject(int|float $position): ?GObject;
 
-    public function itemsChanged(int $position, int $removed, int $added): void;
+    public function itemsChanged(int|float $position, int|float $removed, int|float $added): void;
 }
 
 /**

@@ -160,7 +160,7 @@ ZEND_METHOD(GSettings, getUint)
 		RETURN_THROWS();
 	}
 
-	RETURN_LONG(g_settings_get_uint(THIS_SETTINGS, ZSTR_VAL(key)));
+	PHPGTK_RETURN_GUINT(g_settings_get_uint(THIS_SETTINGS, ZSTR_VAL(key)));
 }
 
 ZEND_METHOD(GSettings, getDouble)

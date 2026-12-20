@@ -20,5 +20,6 @@ final class GDateTime
 
     public function getDayOfMonth(): int {}
 
-    public function toUnix(): int {}
+    /** Seconds since 1970; a float where a 32-bit PHP int cannot hold them (from 2038). */
+    public function toUnix(): int|float {}
 }

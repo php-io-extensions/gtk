@@ -22,16 +22,16 @@ class GtkMediaStream extends GObject implements GdkPaintable
     /** gtk_media_stream_get_error(): the GError as an exception object, not thrown; null while the stream is fine */
     public function getError(): ?GError {}
 
-    /** gtk_media_stream_seek(); timestamp in microseconds */
-    public function seek(int $timestamp): void {}
+    /** gtk_media_stream_seek(); timestamp in microseconds, a float past what a 32-bit PHP int holds */
+    public function seek(int|float $timestamp): void {}
 
     public function isSeekable(): bool {}
 
-    /** microseconds */
-    public function getTimestamp(): int {}
+    /** microseconds; a float past what a 32-bit PHP int holds (35 minutes) */
+    public function getTimestamp(): int|float {}
 
-    /** microseconds; 0 until known */
-    public function getDuration(): int {}
+    /** microseconds, 0 until known; a float past what a 32-bit PHP int holds (35 minutes) */
+    public function getDuration(): int|float {}
 
     public function getMuted(): bool {}
 

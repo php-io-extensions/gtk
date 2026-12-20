@@ -4,12 +4,17 @@ declare(strict_types=1);
 
 beforeEach(fn () => testApplication());
 
-/** A square PNG of $side pixels in the temp dir. */
+/** A black square PNG of $side pixels in the temp dir, 8-bit RGB, written with zlib alone (no ext-gd). */
 function squarePng(int $side): string
 {
     $file = sys_get_temp_dir()."/phpgtk-square-{$side}.png";
-    $image = imagecreatetruecolor($side, $side);
-    imagepng($image, $file);
+    $chunk = fn (string $type, string $data): string => pack('N', strlen($data)).$type.$data.pack('N', crc32($type.$data));
+    // Each row is filter type 0 followed by $side black RGB pixels
+    $rows = str_repeat("\0".str_repeat("\0\0\0", $side), $side);
+    file_put_contents($file, "\x89PNG\r\n\x1a\n"
+        .$chunk('IHDR', pack('NNCCCCC', $side, $side, 8, 2, 0, 0, 0))
+        .$chunk('IDAT', gzcompress($rows))
+        .$chunk('IEND', ''));
 
     return $file;
 }

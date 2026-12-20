@@ -6,12 +6,12 @@ it('boxes a macOS window surface as GdkMacosSurface and gives the address of its
     $window = GtkApplicationWindow::new(testApplication());
     $window->setDefaultSize(200, 100);
     $window->present();
-    iterateFor(0.3);
+    iterateUntil(fn (): bool => $window->getRealized());
     $surface = $window->getSurface();
 
     expect($surface)->toBeInstanceOf(GdkMacosSurface::class)
         ->and($surface)->toBeInstanceOf(GdkSurface::class)
-        ->and($surface->getNativeWindow())->toBeGreaterThan(0)
+        ->and($surface->getNativeWindow())->toBeInt()->not->toBe(0)
         ->and($surface->getNativeWindow())->toBe($surface->getNativeWindow());
 
     $window->destroy();
@@ -27,12 +27,12 @@ it('boxes an X11 display and window surface by their backend and gives the Displ
     }
 
     $window->present();
-    iterateFor(0.3);
+    iterateUntil(fn (): bool => $window->getRealized());
     $surface = $window->getSurface();
 
-    expect($display->getXdisplay())->toBeGreaterThan(0)
+    expect($display->getXdisplay())->toBeInt()->not->toBe(0)
         ->and($surface)->toBeInstanceOf(GdkX11Surface::class)
-        ->and($surface->getXid())->toBeGreaterThan(0)
+        ->and($surface->getXid())->toBeInt()->not->toBe(0)
         ->and($surface->getXid())->toBe($surface->getXid())
         ->and($window->getDisplay())->toBe($display);
 
@@ -49,12 +49,12 @@ it('boxes a Wayland display and window surface by their backend and gives their 
     }
 
     $window->present();
-    iterateFor(0.3);
+    iterateUntil(fn (): bool => $window->getRealized());
     $surface = $window->getSurface();
 
-    expect($display->getWlDisplay())->toBeGreaterThan(0)
+    expect($display->getWlDisplay())->toBeInt()->not->toBe(0)
         ->and($surface)->toBeInstanceOf(GdkWaylandSurface::class)
-        ->and($surface->getWlSurface())->toBeGreaterThan(0)
+        ->and($surface->getWlSurface())->toBeInt()->not->toBe(0)
         ->and($surface->getWlSurface())->not->toBe($display->getWlDisplay());
 
     $window->destroy();

@@ -167,10 +167,14 @@ final class GdkDmabufFormats
 
     public function getNFormats(): int {}
 
-    /** @return array{int, int} [fourcc, modifier]; a modifier past PHP_INT_MAX reads as its two's-complement bits. */
+    /**
+     * @return array{int|float, int|string} [fourcc, modifier]; a modifier past PHP_INT_MAX reads as its two's-complement bits
+     * where a PHP int is 64 bits, and as its decimal digits where it is 32.
+     */
     public function getFormat(int $idx): array {}
 
-    public function contains(int $fourcc, int $modifier): bool {}
+    /** The modifier: an int by its bits, or its decimal digits. */
+    public function contains(int|float $fourcc, int|string $modifier): bool {}
 }
 #endif
 
@@ -187,26 +191,26 @@ final class GdkDmabufTextureBuilder extends GObject
 
     public function setDisplay(GdkDisplay $display): void {}
 
-    public function setWidth(int $width): void {}
+    public function setWidth(int|float $width): void {}
 
-    public function setHeight(int $height): void {}
+    public function setHeight(int|float $height): void {}
 
     /** A DRM fourcc, e.g. DRM_FORMAT_ABGR8888 (0x34324241): bytes R, G, B, A in memory. */
-    public function setFourcc(int $fourcc): void {}
+    public function setFourcc(int|float $fourcc): void {}
 
-    /** A DRM format modifier; DRM_FORMAT_MOD_LINEAR is 0. */
-    public function setModifier(int $modifier): void {}
+    /** A DRM format modifier, an int by its bits or its decimal digits; DRM_FORMAT_MOD_LINEAR is 0. */
+    public function setModifier(int|string $modifier): void {}
 
     public function setPremultiplied(bool $premultiplied): void {}
 
-    public function setNPlanes(int $n_planes): void {}
+    public function setNPlanes(int|float $n_planes): void {}
 
     /** The fd is borrowed: it must stay open while textures built here live. */
-    public function setFd(int $plane, int $fd): void {}
+    public function setFd(int|float $plane, int $fd): void {}
 
-    public function setStride(int $plane, int $stride): void {}
+    public function setStride(int|float $plane, int|float $stride): void {}
 
-    public function setOffset(int $plane, int $offset): void {}
+    public function setOffset(int|float $plane, int|float $offset): void {}
 
     public function setUpdateTexture(?GdkTexture $texture): void {}
 

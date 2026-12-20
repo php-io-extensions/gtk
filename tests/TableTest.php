@@ -30,9 +30,10 @@ it('builds a two-column table over a string list and reports selection', functio
     $window = GtkApplicationWindow::new(testApplication());
     $window->setChild($view);
     $window->present();
-    iterateFor(0.3);
+    iterateUntil(function () use (&$bound): bool {
+        return in_array([0, 0], $bound, true) && in_array([1, 1], $bound, true);
+    });
     $selection->setSelected(1);
-    iterateFor(0.1);
 
     expect($selected)->toBe([1])
         ->and($selection->getSelectedItem()->getString())->toBe('1')
@@ -120,8 +121,14 @@ it('unselects all with gtk_selection_model_unselect_all', function (): void {
     $selection = singleSelection();
     $selection->setSelected(1);
 
-    expect($selection->unselectAll())->toBeTrue()
-        ->and($selection->getSelected())->toBe(GTK_INVALID_LIST_POSITION);
+    // GTK 4.18 and later (measured 4.18.6, 4.24.1) unselect; GTK 4.14 (4.14.5) answers false and keeps the item
+    if (gtk_get_minor_version() >= 18) {
+        expect($selection->unselectAll())->toBeTrue()
+            ->and($selection->getSelected())->toBe(GTK_INVALID_LIST_POSITION);
+    } else {
+        expect($selection->unselectAll())->toBeFalse()
+            ->and($selection->getSelected())->toBe(1);
+    }
 });
 
 it('emits selection-changed with gtk_selection_model_selection_changed', function (): void {

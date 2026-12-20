@@ -155,7 +155,7 @@ ZEND_METHOD(GdkButtonEvent, getButton)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gdk_button_event_get_button(THIS_EVENT));
+	PHPGTK_RETURN_GUINT(gdk_button_event_get_button(THIS_EVENT));
 }
 
 ZEND_METHOD(GdkTouchEvent, getEmulatingPointer)
@@ -300,20 +300,20 @@ ZEND_METHOD(GtkGesture, setState)
 
 ZEND_METHOD(GtkGestureSingle, setButton)
 {
-	zend_long button;
+	guint button;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(button)
+		PHPGTK_PARAM_GUINT(button)
 	ZEND_PARSE_PARAMETERS_END();
 
-	gtk_gesture_single_set_button(THIS(GTK_GESTURE_SINGLE), (guint) button);
+	gtk_gesture_single_set_button(THIS(GTK_GESTURE_SINGLE), button);
 }
 
 ZEND_METHOD(GtkGestureSingle, getButton)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_gesture_single_get_button(THIS(GTK_GESTURE_SINGLE)));
+	PHPGTK_RETURN_GUINT(gtk_gesture_single_get_button(THIS(GTK_GESTURE_SINGLE)));
 }
 
 ZEND_METHOD(GtkGestureSingle, setTouchOnly)
@@ -338,31 +338,31 @@ ZEND_METHOD(GtkGestureSingle, getCurrentButton)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_gesture_single_get_current_button(THIS(GTK_GESTURE_SINGLE)));
+	PHPGTK_RETURN_GUINT(gtk_gesture_single_get_current_button(THIS(GTK_GESTURE_SINGLE)));
 }
 
 /* ---- keyval functions (declared in gtk.stub.php) ------------------------- */
 
 ZEND_FUNCTION(gdk_keyval_to_unicode)
 {
-	zend_long keyval;
+	guint keyval;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(keyval)
+		PHPGTK_PARAM_GUINT(keyval)
 	ZEND_PARSE_PARAMETERS_END();
 
-	RETURN_LONG((zend_long) gdk_keyval_to_unicode((guint) keyval));
+	RETURN_LONG((zend_long) gdk_keyval_to_unicode(keyval));
 }
 
 ZEND_FUNCTION(gdk_keyval_to_lower)
 {
-	zend_long keyval;
+	guint keyval;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(keyval)
+		PHPGTK_PARAM_GUINT(keyval)
 	ZEND_PARSE_PARAMETERS_END();
 
-	RETURN_LONG((zend_long) gdk_keyval_to_lower((guint) keyval));
+	PHPGTK_RETURN_GUINT(gdk_keyval_to_lower(keyval));
 }
 
 /* ---- shortcuts ---------------------------------------------------------- */

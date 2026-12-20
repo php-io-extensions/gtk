@@ -103,7 +103,7 @@ void phpgtk_object_setup(zend_class_entry *ce)
 
 	if (!handlers_ready) {
 		memcpy(&phpgtk_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-		phpgtk_handlers.offset = XtOffsetOf(phpgtk_object, std);
+		phpgtk_handlers.offset = offsetof(phpgtk_object, std);
 		phpgtk_handlers.free_obj = phpgtk_free_object;
 		phpgtk_handlers.clone_obj = NULL;
 		phpgtk_handlers.compare = zend_objects_not_comparable;
@@ -548,14 +548,97 @@ bool phpgtk_is_detailed_action(const char *detailed)
 	return valid;
 }
 
-bool phpgtk_long_in_range(zend_long value, zend_long min, zend_long max, uint32_t arg_num)
+bool phpgtk_long_in_range(gint64 value, gint64 min, gint64 max, uint32_t arg_num)
 {
 	if (value < min || value > max) {
-		zend_argument_value_error(arg_num, "must be between " ZEND_LONG_FMT " and " ZEND_LONG_FMT, min, max);
+		zend_argument_value_error(arg_num, "must be between %" G_GINT64_FORMAT " and %" G_GINT64_FORMAT, min, max);
 		return false;
 	}
 
 	return true;
+}
+
+bool phpgtk_guint_wide(const zval *zv)
+{
+#if SIZEOF_ZEND_LONG == 4
+	if (Z_TYPE_P(zv) == IS_DOUBLE) {
+		double d = Z_DVAL_P(zv);
+		return d > ZEND_LONG_MAX && d <= G_MAXUINT && trunc(d) == d;
+	}
+#endif
+	return false;
+}
+
+bool phpgtk_guint_arg(zval *arg, uint32_t arg_num, guint *dest)
+{
+	if (phpgtk_guint_wide(arg)) {
+		*dest = (guint) Z_DVAL_P(arg);
+		return true;
+	}
+	if (Z_TYPE_P(arg) == IS_DOUBLE) {
+		double d = Z_DVAL_P(arg);
+		if ((d < 0 || d > G_MAXUINT) && isfinite(d) && trunc(d) == d) {
+			/* Report the range without narrowing an overflowing PHP literal. */
+			return phpgtk_long_in_range(d < 0 ? -1 : (gint64) G_MAXUINT + 1, 0, G_MAXUINT, arg_num);
+		}
+	}
+	zend_long number;
+	if (!zend_parse_arg_long(arg, &number, NULL, false, arg_num)
+			|| !phpgtk_long_in_range(number, 0, G_MAXUINT, arg_num)) {
+		return false;
+	}
+	*dest = (guint) number;
+	return true;
+}
+
+void phpgtk_guint_to_zval(zval *rv, guint number)
+{
+#if SIZEOF_ZEND_LONG == 4
+	if (number > ZEND_LONG_MAX) {
+		ZVAL_DOUBLE(rv, (double) number);
+		return;
+	}
+#endif
+	ZVAL_LONG(rv, (zend_long) number);
+}
+
+void phpgtk_int64_to_zval(zval *rv, gint64 number)
+{
+	if (number < ZEND_LONG_MIN || number > ZEND_LONG_MAX) {
+		ZVAL_DOUBLE(rv, (double) number);
+		return;
+	}
+	ZVAL_LONG(rv, (zend_long) number);
+}
+
+void phpgtk_uint64_to_zval(zval *rv, guint64 number)
+{
+#if SIZEOF_ZEND_LONG > 4
+	ZVAL_LONG(rv, (zend_long) number);
+#else
+	if (number > (guint64) ZEND_LONG_MAX) {
+		ZVAL_STR(rv, zend_strpprintf(0, "%" G_GUINT64_FORMAT, number));
+		return;
+	}
+	ZVAL_LONG(rv, (zend_long) number);
+#endif
+}
+
+gint64 phpgtk_int64_arg(const zval *number)
+{
+	double d;
+
+	if (Z_TYPE_P(number) == IS_LONG) {
+		return (gint64) Z_LVAL_P(number);
+	}
+	/* 2^63 is the first double past G_MAXINT64 and -2^63 is G_MININT64 exactly; a NaN fails both comparisons. */
+	d = Z_DVAL_P(number);
+	return d >= -9223372036854775808.0 && d < 9223372036854775808.0 ? (gint64) d : 0;
+}
+
+guint64 phpgtk_uint64_arg(const zend_string *str, zend_long lval)
+{
+	return str != NULL ? g_ascii_strtoull(ZSTR_VAL(str), NULL, 10) : (guint64) (gint64) lval;
 }
 
 zend_long phpgtk_enum_value(zend_object *obj_or_null, zend_long fallback)
@@ -648,11 +731,11 @@ void phpgtk_gvalue_to_zval(zval *rv, const GValue *value)
 		case G_TYPE_CHAR:    ZVAL_LONG(rv, g_value_get_schar(value)); return;
 		case G_TYPE_UCHAR:   ZVAL_LONG(rv, g_value_get_uchar(value)); return;
 		case G_TYPE_INT:     ZVAL_LONG(rv, g_value_get_int(value)); return;
-		case G_TYPE_UINT:    ZVAL_LONG(rv, (zend_long) g_value_get_uint(value)); return;
+		case G_TYPE_UINT:    phpgtk_guint_to_zval(rv, g_value_get_uint(value)); return;
 		case G_TYPE_LONG:    ZVAL_LONG(rv, g_value_get_long(value)); return;
 		case G_TYPE_ULONG:   ZVAL_LONG(rv, (zend_long) g_value_get_ulong(value)); return;
-		case G_TYPE_INT64:   ZVAL_LONG(rv, g_value_get_int64(value)); return;
-		case G_TYPE_UINT64:  ZVAL_LONG(rv, (zend_long) g_value_get_uint64(value)); return;
+		case G_TYPE_INT64:   phpgtk_int64_to_zval(rv, g_value_get_int64(value)); return;
+		case G_TYPE_UINT64:  phpgtk_uint64_to_zval(rv, g_value_get_uint64(value)); return;
 		case G_TYPE_FLOAT:   ZVAL_DOUBLE(rv, g_value_get_float(value)); return;
 		case G_TYPE_DOUBLE:  ZVAL_DOUBLE(rv, g_value_get_double(value)); return;
 		case G_TYPE_ENUM:    ZVAL_LONG(rv, g_value_get_enum(value)); return;
@@ -737,6 +820,16 @@ bool phpgtk_zval_to_gvalue(GValue *value, zval *zv)
 		case G_TYPE_ULONG: case G_TYPE_INT64: case G_TYPE_UINT64: case G_TYPE_ENUM: case G_TYPE_FLAGS:
 			if (Z_TYPE_P(zv) == IS_LONG) {
 				number = Z_LVAL_P(zv);
+			} else if (G_TYPE_FUNDAMENTAL(type) == G_TYPE_UINT && phpgtk_guint_wide(zv)) {
+				g_value_set_uint(value, (guint) Z_DVAL_P(zv));
+				return true;
+			} else if (Z_TYPE_P(zv) == IS_DOUBLE && G_TYPE_FUNDAMENTAL(type) == G_TYPE_INT64) {
+				/* Past what a 32-bit PHP int holds, a gint64 is a float and a guint64 its decimal digits */
+				g_value_set_int64(value, phpgtk_int64_arg(zv));
+				return true;
+			} else if (Z_TYPE_P(zv) == IS_STRING && G_TYPE_FUNDAMENTAL(type) == G_TYPE_UINT64) {
+				g_value_set_uint64(value, phpgtk_uint64_arg(Z_STR_P(zv), 0));
+				return true;
 			} else if (Z_TYPE_P(zv) == IS_OBJECT && (Z_OBJCE_P(zv)->ce_flags & ZEND_ACC_ENUM) && Z_OBJCE_P(zv)->enum_backing_type == IS_LONG) {
 				number = Z_LVAL_P(zend_enum_fetch_case_value(Z_OBJ_P(zv)));
 			} else {

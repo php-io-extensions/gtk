@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15]
-        php: ['8.4', '8.5']
+        php: ['8.4', '8.5', '8.6']
         ts: [nts, zts]
 
     steps:
@@ -23,16 +23,20 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          tools: none
+          tools: composer
         env:
           phpts: ${{ matrix.ts == 'zts' && 'ts' || 'nts' }}
 
       - name: Install GTK (Linux)
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            pkg-config libgtk-4-dev
+          sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${sources[@]}" update
+          packages=$(php -r '
+            $apt = json_decode(file_get_contents("composer.json"), true)["extra"]["venusian"]["system"]["apt"];
+            echo implode(" ", [...$apt["build"], ...$apt["test"]]);
+          ')
+          sudo apt-get "${sources[@]}" install -y --no-install-recommends pkg-config $packages
 
       - name: Install GTK (macOS)
         if: runner.os == 'macOS'
@@ -48,3 +52,14 @@ jobs:
         run: |
           php -n -d extension="$PWD/modules/gtk.so" -r 'exit(extension_loaded("gtk") ? 0 : 1);'
           php -n -d extension="$PWD/modules/gtk.so" --ri gtk
+
+      # The suite opens windows: an X server of its own on Linux, the runner's session on macOS.
+      # Its child PHPs load gtk from ini as an installed package has it, so the scan path adds an ini for this build.
+      - name: Test
+        run: |
+          composer install --no-interaction --no-progress
+          mkdir -p "$RUNNER_TEMP/gtk-ini"
+          echo "extension=$PWD/modules/gtk.so" > "$RUNNER_TEMP/gtk-ini/30-gtk.ini"
+          export PHP_INI_SCAN_DIR=":$RUNNER_TEMP/gtk-ini" PHPGTK_PROBE_EXT="$PWD/modules/gtk.so" XDEBUG_MODE=off
+          if [ "$RUNNER_OS" = Linux ]; then DISPLAY_RUN="xvfb-run -a"; else DISPLAY_RUN=""; fi
+          $DISPLAY_RUN php -d memory_limit=128M vendor/bin/pest --ci

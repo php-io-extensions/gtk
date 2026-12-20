@@ -72,17 +72,14 @@ PHPGTK_AREA_BOOL(getHasStencilBuffer, setHasStencilBuffer, gtk_gl_area_get_has_s
 
 ZEND_METHOD(GtkGLArea, setAllowedApis)
 {
-	zend_long apis;
+	guint apis;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(apis)
+		PHPGTK_PARAM_GUINT(apis)
 	ZEND_PARSE_PARAMETERS_END();
 	PHPGTK_REQUIRE_MAIN_THREAD();
 
 	/* GdkGLAPI is an unsigned flags type: GTK stores any value of it. */
-	if (!phpgtk_long_in_range(apis, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 	gtk_gl_area_set_allowed_apis(THIS_AREA, (GdkGLAPI) apis);
 }
 
@@ -90,7 +87,7 @@ ZEND_METHOD(GtkGLArea, getAllowedApis)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_gl_area_get_allowed_apis(THIS_AREA));
+	PHPGTK_RETURN_GUINT(gtk_gl_area_get_allowed_apis(THIS_AREA));
 }
 
 ZEND_METHOD(GtkGLArea, setRequiredVersion)

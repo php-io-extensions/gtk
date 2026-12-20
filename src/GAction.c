@@ -480,41 +480,41 @@ ZEND_METHOD(GListModel, getNItems)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) g_list_model_get_n_items(THIS_LIST));
+	PHPGTK_RETURN_GUINT(g_list_model_get_n_items(THIS_LIST));
 }
 
 ZEND_METHOD(GListModel, getItem)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
 	/* (transfer full): PHP's reference replaces the one the call returned. */
-	phpgtk_box_gobject_full(return_value, g_list_model_get_item(THIS_LIST, (guint) position));
+	phpgtk_box_gobject_full(return_value, g_list_model_get_item(THIS_LIST, position));
 }
 
 ZEND_METHOD(GListModel, getObject)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
-	phpgtk_box_gobject_full(return_value, g_list_model_get_object(THIS_LIST, (guint) position));
+	phpgtk_box_gobject_full(return_value, g_list_model_get_object(THIS_LIST, position));
 }
 
 ZEND_METHOD(GListModel, itemsChanged)
 {
-	zend_long position, removed, added;
+	guint position, removed, added;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_LONG(position)
-		Z_PARAM_LONG(removed)
-		Z_PARAM_LONG(added)
+		PHPGTK_PARAM_GUINT(position)
+		PHPGTK_PARAM_GUINT(removed)
+		PHPGTK_PARAM_GUINT(added)
 	ZEND_PARSE_PARAMETERS_END();
 
-	g_list_model_items_changed(THIS_LIST, (guint) position, (guint) removed, (guint) added);
+	g_list_model_items_changed(THIS_LIST, position, removed, added);
 }

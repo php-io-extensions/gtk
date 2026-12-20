@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 695f94d9787547c34ebddeda891cd3c30c7fb196 */
+ * Stub hash: 73fcd6dddb2de5f2d3354980ef985c7b87f35d9c */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkGLArea_new, 0, 0, GtkGLArea, 0)
 ZEND_END_ARG_INFO()
@@ -34,10 +34,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkGLArea_setHasStencilBuf
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkGLArea_setAllowedApis, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, apis, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, apis, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkGLArea_getAllowedApis, 0, 0, IS_LONG, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_GtkGLArea_getAllowedApis, 0, 0, MAY_BE_LONG|MAY_BE_DOUBLE)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkGLArea_setRequiredVersion, 0, 2, IS_VOID, 0)

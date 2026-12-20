@@ -86,8 +86,8 @@ it('calls back once from launch, and launchFinish throws the launch\'s GError', 
     $launcher->launch(null, $cancellable, function (GtkUriLauncher $source, GAsyncResult $result) use (&$results): void {
         $results[] = [$source, $result];
     });
-    iterateUntil(fn (): bool => $results !== [], 3000);
-    iterateFor(0.1);
+    iterateUntil(function () use (&$results): bool { return $results !== []; }, 3000);
+    drainContext();
 
     expect($results)->toHaveCount(1)
         ->and($results[0][0])->toBe($launcher)

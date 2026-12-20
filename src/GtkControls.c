@@ -988,61 +988,52 @@ PHPGTK_SET_STRING(GtkStringList, append, GTK_STRING_LIST, gtk_string_list_append
 
 ZEND_METHOD(GtkStringList, remove)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
 	/* A position is a guint; GTK judges it against the list. */
-	if (!phpgtk_long_in_range(position, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	gtk_string_list_remove(THIS(GTK_STRING_LIST), (guint) position);
+	gtk_string_list_remove(THIS(GTK_STRING_LIST), position);
 }
 
 ZEND_METHOD(GtkStringList, splice)
 {
-	zend_long position;
-	zend_long n_removals;
+	guint position;
+	guint n_removals;
 	HashTable *additions;
 	const char **array;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_LONG(position)
-		Z_PARAM_LONG(n_removals)
+		PHPGTK_PARAM_GUINT(position)
+		PHPGTK_PARAM_GUINT(n_removals)
 		Z_PARAM_ARRAY_HT(additions)
 	ZEND_PARSE_PARAMETERS_END();
 
 	/* Both are guints; GTK judges them against the list (a critical when position + n_removals passes its end). */
-	if (!phpgtk_long_in_range(position, 0, (zend_long) G_MAXUINT, 1) || !phpgtk_long_in_range(n_removals, 0, (zend_long) G_MAXUINT, 2)) {
-		RETURN_THROWS();
-	}
 
 	array = phpgtk_string_array(additions, 3);
 	if (array == NULL) {
 		RETURN_THROWS();
 	}
 
-	gtk_string_list_splice(THIS(GTK_STRING_LIST), (guint) position, (guint) n_removals, array);
+	gtk_string_list_splice(THIS(GTK_STRING_LIST), position, n_removals, array);
 	efree(array);
 }
 
 ZEND_METHOD(GtkStringList, getString)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
 	/* A position is a guint; GTK answers one past the list with NULL. */
-	if (!phpgtk_long_in_range(position, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	phpgtk_return_string(return_value, gtk_string_list_get_string(THIS(GTK_STRING_LIST), (guint) position));
+	phpgtk_return_string(return_value, gtk_string_list_get_string(THIS(GTK_STRING_LIST), position));
 }
 
 /* ---- GtkStringObject --------------------------------------------------- */
@@ -1075,22 +1066,19 @@ ZEND_METHOD(GtkDropDown, getSelected)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_drop_down_get_selected(THIS(GTK_DROP_DOWN)));
+	PHPGTK_RETURN_GUINT(gtk_drop_down_get_selected(THIS(GTK_DROP_DOWN)));
 }
 
 ZEND_METHOD(GtkDropDown, setSelected)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!phpgtk_long_in_range(position, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	gtk_drop_down_set_selected(THIS(GTK_DROP_DOWN), (guint) position);
+	gtk_drop_down_set_selected(THIS(GTK_DROP_DOWN), position);
 }
 
 ZEND_METHOD(GtkDropDown, getSelectedItem)
@@ -1529,15 +1517,12 @@ PHPGTK_SET_ENUM(GtkRevealer, setTransitionType, GTK_REVEALER, gtk_revealer_set_t
 
 ZEND_METHOD(GtkRevealer, setTransitionDuration)
 {
-	zend_long duration;
+	guint duration;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(duration)
+		PHPGTK_PARAM_GUINT(duration)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!phpgtk_long_in_range(duration, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	gtk_revealer_set_transition_duration(THIS(GTK_REVEALER), (guint) duration);
+	gtk_revealer_set_transition_duration(THIS(GTK_REVEALER), duration);
 }

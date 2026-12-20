@@ -985,45 +985,39 @@ ZEND_METHOD(GtkGrid, getRowSpacing)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG(gtk_grid_get_row_spacing(THIS_GRID));
+	PHPGTK_RETURN_GUINT(gtk_grid_get_row_spacing(THIS_GRID));
 }
 
 ZEND_METHOD(GtkGrid, setRowSpacing)
 {
-	zend_long spacing;
+	guint spacing;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(spacing)
+		PHPGTK_PARAM_GUINT(spacing)
 	ZEND_PARSE_PARAMETERS_END();
 
 	/* A spacing is a guint; GTK judges one past G_MAXINT16 (a critical). */
-	if (!phpgtk_long_in_range(spacing, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	gtk_grid_set_row_spacing(THIS_GRID, (guint) spacing);
+	gtk_grid_set_row_spacing(THIS_GRID, spacing);
 }
 
 ZEND_METHOD(GtkGrid, getColumnSpacing)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG(gtk_grid_get_column_spacing(THIS_GRID));
+	PHPGTK_RETURN_GUINT(gtk_grid_get_column_spacing(THIS_GRID));
 }
 
 ZEND_METHOD(GtkGrid, setColumnSpacing)
 {
-	zend_long spacing;
+	guint spacing;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(spacing)
+		PHPGTK_PARAM_GUINT(spacing)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!phpgtk_long_in_range(spacing, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	gtk_grid_set_column_spacing(THIS_GRID, (guint) spacing);
+	gtk_grid_set_column_spacing(THIS_GRID, spacing);
 }
 
 /* ---- GtkFixed ---------------------------------------------------------- */
@@ -1276,18 +1270,15 @@ ZEND_METHOD(GtkFlowBox, setHomogeneous)
 ZEND_METHOD(GtkFlowBox, getter) \
 { \
 	ZEND_PARSE_PARAMETERS_NONE(); \
-	RETURN_LONG((zend_long) get_call(THIS_FLOW_BOX)); \
+	PHPGTK_RETURN_GUINT(get_call(THIS_FLOW_BOX)); \
 } \
 ZEND_METHOD(GtkFlowBox, setter) \
 { \
-	zend_long value; \
+	guint value; \
 	ZEND_PARSE_PARAMETERS_START(1, 1) \
-		Z_PARAM_LONG(value) \
+		PHPGTK_PARAM_GUINT(value) \
 	ZEND_PARSE_PARAMETERS_END(); \
-	if (!phpgtk_long_in_range(value, 0, (zend_long) G_MAXUINT, 1)) { \
-		RETURN_THROWS(); \
-	} \
-	set_call(THIS_FLOW_BOX, (guint) value); \
+	set_call(THIS_FLOW_BOX, value); \
 }
 
 PHPGTK_FLOW_BOX_UINT_PROPERTY(getRowSpacing, setRowSpacing, gtk_flow_box_get_row_spacing, gtk_flow_box_set_row_spacing)

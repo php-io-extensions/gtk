@@ -85,8 +85,8 @@ it('refuses a flow box count, spacing or position outside the C range of its typ
 
     expect(fn () => $flow->setRowSpacing(-1))->toThrow(ValueError::class)
         ->and(fn () => $flow->setMaxChildrenPerLine(4294967296))->toThrow(ValueError::class)
-        ->and(fn () => $flow->insert(GtkLabel::new('x'), 2147483648))->toThrow(ValueError::class)
-        ->and(fn () => $flow->getChildAtIndex(2147483648))->toThrow(ValueError::class);
+        ->and(fn () => $flow->insert(GtkLabel::new('x'), 2147483648))->toThrow(SIGNED_INT_OVERFLOW)
+        ->and(fn () => $flow->getChildAtIndex(2147483648))->toThrow(SIGNED_INT_OVERFLOW);
 });
 
 it('wraps the children of a flow box onto a second line when its width is short', function (): void {
@@ -100,8 +100,13 @@ it('wraps the children of a flow box onto a second line when its width is short'
     }
 
     $width = $flow->measure(GtkOrientation::HORIZONTAL, -1);
-    expect($width['natural'])->toBeGreaterThanOrEqual(400)
-        ->and($width['minimum'])->toBeLessThan(400);
+    expect($width['minimum'])->toBeLessThan(400);
+    // GTK 4.18 and later (measured 4.18.6, 4.24.1) want all four on one line; GTK 4.14 (4.14.5) wants its minimum
+    if (gtk_get_minor_version() >= 18) {
+        expect($width['natural'])->toBeGreaterThanOrEqual(400);
+    } else {
+        expect($width['natural'])->toBe($width['minimum']);
+    }
 
     $oneLine = $flow->measure(GtkOrientation::VERTICAL, 1000)['natural'];
     $twoLines = $flow->measure(GtkOrientation::VERTICAL, 250)['natural'];

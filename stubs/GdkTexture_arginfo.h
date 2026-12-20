@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 6d9fd89d6dac75de7b3a2dfb7d5e1a72458eb16c */
+ * Stub hash: 707b7b4e735747e950ee892a210b329c0959d118 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GdkPaintable_getCurrentImage, 0, 0, GdkPaintable, 0)
 ZEND_END_ARG_INFO()
@@ -127,8 +127,8 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufFormats_getFormat
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufFormats_contains, 0, 2, _IS_BOOL, 0)
-	ZEND_ARG_TYPE_INFO(0, fourcc, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, modifier, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, fourcc, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
+	ZEND_ARG_TYPE_MASK(0, modifier, MAY_BE_LONG|MAY_BE_STRING, NULL)
 ZEND_END_ARG_INFO()
 #endif
 
@@ -141,19 +141,19 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_se
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_setWidth, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, width, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, width, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_setHeight, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, height, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, height, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_setFourcc, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, fourcc, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, fourcc, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_setModifier, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, modifier, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, modifier, MAY_BE_LONG|MAY_BE_STRING, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_setPremultiplied, 0, 1, IS_VOID, 0)
@@ -161,22 +161,22 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_se
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_setNPlanes, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, n_planes, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, n_planes, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_setFd, 0, 2, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, plane, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, plane, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 	ZEND_ARG_TYPE_INFO(0, fd, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_setStride, 0, 2, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, plane, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, stride, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, plane, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
+	ZEND_ARG_TYPE_MASK(0, stride, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_setOffset, 0, 2, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, plane, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, offset, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, plane, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
+	ZEND_ARG_TYPE_MASK(0, offset, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkDmabufTextureBuilder_setUpdateTexture, 0, 1, IS_VOID, 0)

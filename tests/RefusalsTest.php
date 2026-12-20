@@ -4,30 +4,26 @@ declare(strict_types=1);
 
 beforeEach(fn () => testApplication());
 
-/*
- * A PHP value with no form in the native parameter's C type is refused, as ValueError: the
- * conversion would truncate it.
- */
-it('refuses values with no form in the native C type', function (Closure $call): void {
-    expect($call)->toThrow(ValueError::class);
+it('refuses values with no form in the native C type', function (Closure $call, string $error = ValueError::class): void {
+    expect($call)->toThrow($error);
 })->with([
     'string list: remove past guint' => [fn () => GtkStringList::new(['a', 'b'])->remove(4_294_967_296)],
     'drop-down: selected past guint' => [fn () => GtkDropDown::newFromStrings(['a'])->setSelected(4_294_967_296)],
     'single selection: selected past guint' => [fn () => GtkSingleSelection::new(GtkStringList::new(['a']))->setSelected(4_294_967_296)],
     'grid: negative row spacing' => [fn () => GtkGrid::new()->setRowSpacing(-1)],
-    'grid: column out of int range' => [fn () => GtkGrid::new()->attach(GtkLabel::new('x'), 4_294_967_296, 0, 1, 1)],
-    'date: month out of int range' => [fn () => GDateTime::newLocal(2026, 4_294_967_297, 2, 0, 0, 0.0)],
+    'grid: column out of int range' => [fn () => GtkGrid::new()->attach(GtkLabel::new('x'), 4_294_967_296, 0, 1, 1), SIGNED_INT_OVERFLOW],
+    'date: month out of int range' => [fn () => GDateTime::newLocal(2026, 4_294_967_297, 2, 0, 0, 0.0), SIGNED_INT_OVERFLOW],
     'string list: get past guint' => [fn () => GtkStringList::new(['a', 'b'])->getString(4_294_967_296)],
     'string list: negative get' => [fn () => GtkStringList::new(['a', 'b'])->getString(-1)],
     'string list: splice past guint' => [fn () => GtkStringList::new(['a'])->splice(0, 4_294_967_296, [])],
-    'margin out of int range' => [fn () => GtkLabel::new('x')->setMarginStart(4_294_967_296)],
+    'margin out of int range' => [fn () => GtkLabel::new('x')->setMarginStart(4_294_967_296), SIGNED_INT_OVERFLOW],
     'grid: negative column spacing' => [fn () => GtkGrid::new()->setColumnSpacing(-1)],
-    'menu: insert out of int range' => [fn () => GMenu::new()->insert(4_294_967_296, 'x', null)],
+    'menu: insert out of int range' => [fn () => GMenu::new()->insert(4_294_967_296, 'x', null), SIGNED_INT_OVERFLOW],
     'source: negative id' => [fn () => g_source_remove(-1)],
-    'text buffer: setText len out of int range' => [fn () => GtkTextView::new()->getBuffer()->setText('ab', 4_294_967_296)],
-    'entry buffer: setText nChars out of int range' => [fn () => GtkEntry::new()->getBuffer()->setText('ab', -4_294_967_296)],
+    'text buffer: setText len out of int range' => [fn () => GtkTextView::new()->getBuffer()->setText('ab', 4_294_967_296), SIGNED_INT_OVERFLOW],
+    'entry buffer: setText nChars out of int range' => [fn () => GtkEntry::new()->getBuffer()->setText('ab', -4_294_967_296), SIGNED_INT_OVERFLOW],
     'bytes: negative size' => [fn () => GBytes::new(0, -1)],
-    'region: index out of int range' => [fn () => CairoRegion::create()->getRectangle(4_294_967_296)],
+    'region: index out of int range' => [fn () => CairoRegion::create()->getRectangle(4_294_967_296), SIGNED_INT_OVERFLOW],
 ]);
 
 /*

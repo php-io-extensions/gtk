@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 00b687557bfaa6b66a3456c93aed390aa76332d8 */
+ * Stub hash: 91c4572a62eb2b6c6f7de41fac562b770b75858f */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GAction_nameIsValid, 0, 1, _IS_BOOL, 0)
 	ZEND_ARG_TYPE_INFO(0, actionName, IS_STRING, 0)
@@ -89,19 +89,19 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GActionGroup_actionStateCh
 	ZEND_ARG_OBJ_INFO(0, state, GVariant, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GListModel_getNItems, 0, 0, IS_LONG, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_GListModel_getNItems, 0, 0, MAY_BE_LONG|MAY_BE_DOUBLE)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GListModel_getItem, 0, 1, GObject, 1)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_GListModel_getObject arginfo_class_GListModel_getItem
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GListModel_itemsChanged, 0, 3, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, removed, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, added, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
+	ZEND_ARG_TYPE_MASK(0, removed, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
+	ZEND_ARG_TYPE_MASK(0, added, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GSimpleAction_new, 0, 2, GSimpleAction, 0)

@@ -16,7 +16,7 @@ it('builds and reads typed variants', function (): void {
 });
 
 it('refuses an int with no int32 form, and construction outside the factories', function (): void {
-    expect(fn () => GVariant::newInt32(2 ** 40))->toThrow(ValueError::class)
+    expect(fn () => GVariant::newInt32(2 ** 40))->toThrow(SIGNED_INT_OVERFLOW)
         ->and(fn () => new GVariant())->toThrow(Error::class);
 });
 
@@ -39,6 +39,7 @@ it('answers reads of the wrong type and invalid input as GLib does: a critical a
         ->and($run['stderr'])->toContain("g_variant_get_int32: assertion 'g_variant_is_of_type (value, G_VARIANT_TYPE_INT32)' failed")
         ->and($run['stderr'])->toContain("g_variant_get_double: assertion 'g_variant_is_of_type (value, G_VARIANT_TYPE_DOUBLE)' failed")
         ->and($run['stderr'])->toContain('g_variant_get_string: assertion')
-        ->and($run['stderr'])->toContain('g_variant_new_string(): requires valid UTF-8')
+        // GLib 2.84 and later word it as a message, GLib 2.80 as an assertion
+        ->and($run['stderr'])->toMatch("/g_variant_new_string\\(\\): requires valid UTF-8|g_variant_new_string: assertion 'g_utf8_validate \\(string, -1, NULL\\)' failed/")
         ->and($run['stderr'])->toContain("g_variant_type_checked_: assertion 'g_variant_type_string_is_valid (type_string)' failed");
 });

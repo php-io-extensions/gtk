@@ -5,7 +5,7 @@ description: Functions, classes, interfaces, enums and constants ext-gtk binds, 
 resource: stubs/
 tags: [gtk, glib, gio, api]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-12-10T20:30:00Z }
+generated: { by: Codex, at: 2026-12-20T20:35:00Z }
 sources:
   - id: stubs
     resource: stubs/
@@ -30,6 +30,7 @@ Naming, all fixed:
 * Other out-params = by-reference PHP params in native position; a gboolean result is returned.
 * Callback + user_data + GDestroyNotify = one PHP callable param.
 * No defaults the native call lacks. Where PHP's static-method inheritance forces one (`GtkApplicationWindow::new(?GtkApplication $application = null)`, `GtkLinkButton::newWithLabel(string $uri, ?string $label = null)`), the stub says so.
+* A `guint`, `guint32` or `unsigned int` in 0..4294967295 uses a PHP int wherever it fits. On 32-bit PHP, values above 2147483647 use exact whole floats. This includes `GTK_INVALID_LIST_POSITION` (4294967295). A signed `gint64` outside the PHP int range uses a float. A `guint64` beyond the 32-bit PHP int range uses decimal digits on that platform.
 * A native NULL is `null`; the stub return is nullable.
 
 # Schema
@@ -38,9 +39,9 @@ Naming, all fixed:
 |---|---|
 | `gtk_init()`, `gtk_init_check()`, `gtk_is_initialized()`, `gtk_get_{major,minor,micro}_version()` | same |
 | `g_set_prgname()`, `g_get_prgname()` | same; set it before GTK starts: GTK names the X11 `WM_CLASS` after it |
-| `g_timeout_add(int $interval, callable $function): int`, `g_idle_add(callable): int` | `g_timeout_add_full`, `g_idle_add_full` (default priorities); callable returns bool = keep |
-| `g_unix_fd_add(int $fd, GIOCondition\|int, callable(int $fd, int $condition): bool): int` | `g_unix_fd_add_full` |
-| `g_source_remove(int): bool` | same (a guint; GLib criticals an unknown id) |
+| `g_timeout_add(int\|float $interval, callable $function): int\|float`, `g_idle_add(callable): int\|float` | `g_timeout_add_full`, `g_idle_add_full` (default priorities); callable returns bool = keep |
+| `g_unix_fd_add(int $fd, GIOCondition\|int, callable(int $fd, int $condition): bool): int\|float` | `g_unix_fd_add_full` |
+| `g_source_remove(int\|float): bool` | same (a guint; GLib criticals an unknown id) |
 | `g_signal_connect(GObject, string, callable): int` | `g_signal_connect_closure`; GLib parses the name (a critical and 0 for an unknown one); the handler gets the signal's params, instance first |
 | `g_signal_emit_by_name(GObject, string, mixed ...$params): mixed` | `g_signal_emitv` with the signal's own parameter types, each value of its GType's kind (bool, int or int-backed enum within the C type, float, ?string, GObjects of the type, GVariant, GParamSpec, a GtkTextIter / GBytes / address for boxed types, an address for pointers); count checked (ArgumentCountError), other kinds a TypeError; returns the signal's value |
 | `g_signal_handler_disconnect`, `g_signal_handler_is_connected` | same |

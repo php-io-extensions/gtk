@@ -107,16 +107,16 @@ ZEND_FUNCTION(gtk_style_context_add_provider_for_display)
 {
 	zend_object *display;
 	zend_object *provider;
-	zend_long priority;
+	guint priority;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(display, phpgtk_ce_GdkDisplay)
 		Z_PARAM_OBJ_OF_CLASS(provider, phpgtk_ce_GObject)
-		Z_PARAM_LONG(priority)
+		PHPGTK_PARAM_GUINT(priority)
 	ZEND_PARSE_PARAMETERS_END();
 	PHPGTK_REQUIRE_MAIN_THREAD();
 
-	gtk_style_context_add_provider_for_display(GDK_DISPLAY(PHPGTK_PTR(display)), GTK_STYLE_PROVIDER(PHPGTK_PTR(provider)), (guint) priority);
+	gtk_style_context_add_provider_for_display(GDK_DISPLAY(PHPGTK_PTR(display)), GTK_STYLE_PROVIDER(PHPGTK_PTR(provider)), priority);
 }
 
 ZEND_FUNCTION(gtk_style_context_remove_provider_for_display)
@@ -138,7 +138,10 @@ ZEND_METHOD(GdkX11Display, getXdisplay)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
+	/* Deprecated in GTK 4.18, still in its headers. */
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	RETURN_LONG((zend_long) (uintptr_t) gdk_x11_display_get_xdisplay(GDK_X11_DISPLAY(PHPGTK_PTR(Z_OBJ_P(ZEND_THIS)))));
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 #endif
 

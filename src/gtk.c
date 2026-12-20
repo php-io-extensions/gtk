@@ -222,26 +222,22 @@ bool phpgtk_require_callable(zval *callable, uint32_t arg_num)
 
 ZEND_FUNCTION(g_timeout_add)
 {
-	zend_long interval;
+	guint interval;
 	zval *function;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_LONG(interval)
+		PHPGTK_PARAM_GUINT(interval)
 		Z_PARAM_ZVAL(function)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (interval < 0 || interval > G_MAXUINT) {
-		zend_argument_value_error(1, "must be between 0 and %u", G_MAXUINT);
-		RETURN_THROWS();
-	}
 	if (!phpgtk_require_callable(function, 2)) {
 		RETURN_THROWS();
 	}
 
 	phpgtk_callout *callout = phpgtk_callout_new(function);
-	callout->source_id = g_timeout_add_full(G_PRIORITY_DEFAULT, (guint) interval, phpgtk_source_func, callout, phpgtk_source_destroy);
+	callout->source_id = g_timeout_add_full(G_PRIORITY_DEFAULT, interval, phpgtk_source_func, callout, phpgtk_source_destroy);
 
-	RETURN_LONG((zend_long) callout->source_id);
+	PHPGTK_RETURN_GUINT(callout->source_id);
 }
 
 ZEND_FUNCTION(g_idle_add)
@@ -259,7 +255,7 @@ ZEND_FUNCTION(g_idle_add)
 	phpgtk_callout *callout = phpgtk_callout_new(function);
 	callout->source_id = g_idle_add_full(G_PRIORITY_DEFAULT_IDLE, phpgtk_source_func, callout, phpgtk_source_destroy);
 
-	RETURN_LONG((zend_long) callout->source_id);
+	PHPGTK_RETURN_GUINT(callout->source_id);
 }
 
 ZEND_FUNCTION(g_unix_fd_add)
@@ -295,23 +291,20 @@ ZEND_FUNCTION(g_unix_fd_add)
 		RETURN_LONG(0);
 	}
 
-	RETURN_LONG((zend_long) callout->source_id);
+	PHPGTK_RETURN_GUINT(callout->source_id);
 }
 
 ZEND_FUNCTION(g_source_remove)
 {
-	zend_long tag;
+	guint tag;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(tag)
+		PHPGTK_PARAM_GUINT(tag)
 	ZEND_PARSE_PARAMETERS_END();
 
 	/* A source id is a guint; GLib judges an id it does not know (a critical and false). */
-	if (!phpgtk_long_in_range(tag, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	RETURN_BOOL(g_source_remove((guint) tag));
+	RETURN_BOOL(g_source_remove(tag));
 }
 
 /* ---- signals ---------------------------------------------------------- */
@@ -398,8 +391,14 @@ static bool phpgtk_long_fits(GType type, zend_long value, uint32_t arg_num, cons
 		case G_TYPE_CHAR: min = G_MININT8; max = G_MAXINT8; break;
 		case G_TYPE_UCHAR: min = 0; max = G_MAXUINT8; break;
 		case G_TYPE_INT: case G_TYPE_ENUM: min = G_MININT; max = G_MAXINT; break;
+#if SIZEOF_ZEND_LONG > 4
 		case G_TYPE_UINT: case G_TYPE_FLAGS: min = 0; max = G_MAXUINT; break;
 		case G_TYPE_ULONG: case G_TYPE_UINT64: min = 0; break;
+#else
+		case G_TYPE_UINT: min = 0; break;
+		case G_TYPE_FLAGS: case G_TYPE_ULONG: return true;
+		case G_TYPE_UINT64: min = 0; break;
+#endif
 		default: return true;
 	}
 
@@ -438,6 +437,12 @@ static bool phpgtk_signal_param(GValue *value, GType type, zval *param, uint32_t
 				ZVAL_LONG(&as_long, case_value);
 				phpgtk_zval_to_gvalue(value, &as_long);
 				return true;
+			}
+			/* Past what a 32-bit PHP int holds, a gint64 comes as a float and a guint64 as its decimal digits */
+			if ((G_TYPE_FUNDAMENTAL(type) == G_TYPE_UINT && phpgtk_guint_wide(param))
+					|| (Z_TYPE_P(param) == IS_DOUBLE && G_TYPE_FUNDAMENTAL(type) == G_TYPE_INT64)
+					|| (Z_TYPE_P(param) == IS_STRING && G_TYPE_FUNDAMENTAL(type) == G_TYPE_UINT64)) {
+				break;
 			}
 			if (Z_TYPE_P(param) != IS_LONG) {
 				zend_argument_type_error(arg_num, "must be of type int for %s, %s given", subject, zend_zval_value_name(param));

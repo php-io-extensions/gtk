@@ -65,6 +65,13 @@
         "gsettings-key-in-schema-string": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/GSettingsKeyInSchemaTest.php"}
     },
     "typemap": {
-        "GType": ["string"]
+        "GType": ["string"],
+        "gint64": ["float"],
+        "guint64": ["string"],
+        "guint": ["float"],
+        "guint32": ["float"],
+        "unsigned int": ["float"],
+        "int": ["float"],
+        "GdkGLAPI": ["float"]
     }
 }

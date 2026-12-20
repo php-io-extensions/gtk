@@ -79,7 +79,7 @@ typedef struct {
 
 static zend_always_inline phpgtk_object *phpgtk_object_from(zend_object *obj)
 {
-	return (phpgtk_object *) ((char *) obj - XtOffsetOf(phpgtk_object, std));
+	return (phpgtk_object *) ((char *) obj - offsetof(phpgtk_object, std));
 }
 
 #define PHPGTK_PTR(zobj) (phpgtk_object_from(zobj)->ptr)
@@ -356,7 +356,35 @@ void phpgtk_callouts_detach_all(void);
 bool phpgtk_callout_foreign(const phpgtk_callout *callout);
 
 /* A zend_long argument that must fit a native range; refused with ValueError otherwise. */
-bool phpgtk_long_in_range(zend_long value, zend_long min, zend_long max, uint32_t arg_num);
+bool phpgtk_long_in_range(gint64 value, gint64 min, gint64 max, uint32_t arg_num);
+/* A guint (guint32, unsigned int) crosses as an int where a PHP int holds it. Where a PHP int is 32 bits, the guints
+ * past PHP_INT_MAX cross as whole floats, the form PHP's own integer overflow gives them (4294967295 is 4294967295.0
+ * there). A negative int or a whole float outside 0..4294967295 is refused with ValueError on every architecture;
+ * any other float is converted as PHP converts one for an int parameter (TypeError under strict_types). */
+bool phpgtk_guint_arg(zval *arg, uint32_t arg_num, guint *dest);
+#define PHPGTK_PARAM_GUINT(dest) \
+	Z_PARAM_PROLOGUE(0, 0); \
+	if (UNEXPECTED(!phpgtk_guint_arg(_arg, _i, &(dest)))) { \
+		_expected_type = Z_EXPECTED_LONG; \
+		_error_code = EG(exception) ? ZPP_ERROR_FAILURE : ZPP_ERROR_WRONG_ARG; \
+		break; \
+	}
+
+void phpgtk_guint_to_zval(zval *rv, guint number);
+#define PHPGTK_RETURN_GUINT(number) do { phpgtk_guint_to_zval(return_value, (number)); return; } while (0)
+/* Whether a zval is a whole float past what a PHP int holds: only where a PHP int is 32 bits is that a guint's form. */
+bool phpgtk_guint_wide(const zval *zv);
+
+/* Where a PHP int cannot hold a 64-bit value (only a 32-bit PHP, whose int holds 35 minutes of microseconds and seconds
+ * since 1970 until 2038), a gint64 crosses as a float, as PHP's own integer overflow gives, and a guint64 as its decimal
+ * digits. Where a PHP int is 64 bits, both are ints, a guint64 by its bits. */
+void phpgtk_int64_to_zval(zval *rv, gint64 number);
+void phpgtk_uint64_to_zval(zval *rv, guint64 number);
+/* A gint64 argument given as an int or a float; a float converts as PHP's (int) does: toward zero, 0 outside gint64 or NaN. */
+gint64 phpgtk_int64_arg(const zval *number);
+/* A guint64 argument given as an int (by its bits) or as decimal digits, read by g_ascii_strtoull as PHP's (int) reads a
+ * string: the leading digits, clamped to the type, 0 for none. */
+guint64 phpgtk_uint64_arg(const zend_string *str, zend_long lval);
 
 
 /* On macOS the GDK backend calls AppKit, which dies off the process main thread (an uncaught

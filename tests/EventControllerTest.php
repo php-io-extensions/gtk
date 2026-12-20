@@ -206,9 +206,7 @@ it('picks the innermost widget at a point, a disabled one only when asked', func
     $window->setChild($box);
     $window->setDefaultSize(200, 100);
     $window->present();
-    for ($waited = 0; $button->getWidth() === 0 && $waited < 60; $waited++) {
-        iterateFor(0.05);
-    }
+    iterateUntil(fn (): bool => $button->getWidth() > 0, 3000);
     $button->computePoint($window, new GraphenePoint(5.0, 5.0), $inside);
     $picked = $window->pick($inside->x, $inside->y, GTK_PICK_DEFAULT);
     $button->setSensitive(false);

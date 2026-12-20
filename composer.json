@@ -22,7 +22,7 @@
         "php": ">=8.4"
     },
     "require-dev": {
-        "pestphp/pest": "^4.0"
+        "pestphp/pest": "^5.0"
     },
     "config": {
         "allow-plugins": {
@@ -31,7 +31,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.11.x-dev"
+            "dev-main": "0.12.x-dev"
         },
         "venusian": {
             "system": {
@@ -41,6 +41,16 @@
                     ],
                     "recommends": [
                         "libgtk-4-media-gstreamer"
+                    ],
+                    "test": [
+                        "xvfb",
+                        "xauth",
+                        "libglib2.0-bin",
+                        "libgtk-4-media-gstreamer",
+                        "gstreamer1.0-plugins-base",
+                        "gstreamer1.0-plugins-good",
+                        "gstreamer1.0-plugins-bad",
+                        "gstreamer1.0-libav"
                     ]
                 },
                 "brew": {

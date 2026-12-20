@@ -22,7 +22,7 @@ it('carries GDK\'s values for the memory formats', function (): void {
     expect(array_map(fn (GdkMemoryFormat $f): int => $f->value, GdkMemoryFormat::cases()))->toBe([0, 1, 2, 3, 4, 5, 6, 7, 8, 28, 29, 30, 31, 32]);
 });
 
-/** Whether $stderr holds one of GDK's wordings of a critical (GTK 4.18 and 4.24 word several differently). */
+/** Whether $stderr holds one of GDK's wordings of a critical (GTK 4.14, 4.18 and 4.24 word several differently). */
 function gdkCriticalLogged(string $stderr, array $criticals): bool
 {
     foreach ($criticals as $critical) {
@@ -42,6 +42,7 @@ it('hands GDK bytes that do not hold the image, which it answers with a critical
         ->and(gdkCriticalLogged($run['stderr'], $criticals))->toBeTrue();
 })->with([
     'too few bytes' => ["GdkMemoryTexture::new(3, 2, GdkMemoryFormat::R8G8B8A8, GBytes::new(str_repeat('x', 23), 23), 12)", [
+        "gdk_memory_texture_new: assertion 'g_bytes_get_size (bytes) >= stride * (height - 1) + width * gdk_memory_format_bytes_per_pixel (format)' failed",
         "gdk_memory_texture_new: assertion 'g_bytes_get_size (bytes) >= gdk_memory_format_min_buffer_size (format, stride, width, height)' failed",
         "gdk_memory_texture_new: assertion 'g_bytes_get_size (bytes) >= layout.size' failed",
     ]],
@@ -50,6 +51,7 @@ it('hands GDK bytes that do not hold the image, which it answers with a critical
         "assertion 'stride for plane 0 is 11 bytes, but image width 3 requires a stride of 12 bytes' failed",
     ]],
     'three-byte pixels' => ["GdkMemoryTexture::new(3, 1, GdkMemoryFormat::B8G8R8, GBytes::new(str_repeat('x', 8), 8), 9)", [
+        "gdk_memory_texture_new: assertion 'g_bytes_get_size (bytes) >= stride * (height - 1) + width * gdk_memory_format_bytes_per_pixel (format)' failed",
         "gdk_memory_texture_new: assertion 'g_bytes_get_size (bytes) >= gdk_memory_format_min_buffer_size (format, stride, width, height)' failed",
         "gdk_memory_texture_new: assertion 'g_bytes_get_size (bytes) >= layout.size' failed",
     ]],
@@ -63,12 +65,12 @@ it('hands GDK bytes that do not hold the image, which it answers with a critical
     ]],
 ]);
 
-it('refuses what has no native form: sizes outside int, a negative stride', function (Closure $new, string $message): void {
+it('refuses what has no native form: sizes outside int, a negative stride', function (Closure $new, string $message, string $error = ValueError::class): void {
     gtk_init();
 
-    expect($new)->toThrow(ValueError::class, $message);
+    expect($new)->toThrow($error, $message);
 })->with([
-    'a width past int' => [fn () => GdkMemoryTexture::new(2 ** 31, 1, GdkMemoryFormat::R8G8B8A8, gbytes(''), 0), 'Argument #1 ($width) must be between -2147483648 and 2147483647'],
+    'a width past int' => [fn () => GdkMemoryTexture::new(2 ** 31, 1, GdkMemoryFormat::R8G8B8A8, gbytes(''), 0), PHP_INT_SIZE === 4 ? 'must be of type int' : 'Argument #1 ($width) must be between -2147483648 and 2147483647', SIGNED_INT_OVERFLOW],
     'a negative stride' => [fn () => GdkMemoryTexture::new(1, 1, GdkMemoryFormat::R8G8B8A8, gbytes('xxxx'), -1), 'Argument #5 ($stride) must be between 0 and '.PHP_INT_MAX],
 ]);
 
@@ -169,8 +171,8 @@ it('refuses a builder width or height with no int form, which the conversion wou
     gtk_init();
     $builder = GdkMemoryTextureBuilder::new();
 
-    expect(fn () => $builder->setWidth(2 ** 31))->toThrow(ValueError::class, 'GdkMemoryTextureBuilder::setWidth(): Argument #1 ($width) must be between -2147483648 and 2147483647')
-        ->and(fn () => $builder->setHeight(-(2 ** 31) - 1))->toThrow(ValueError::class, 'GdkMemoryTextureBuilder::setHeight(): Argument #1 ($height) must be between -2147483648 and 2147483647');
+    expect(fn () => $builder->setWidth(2 ** 31))->toThrow(SIGNED_INT_OVERFLOW, PHP_INT_SIZE === 4 ? 'must be of type int' : 'GdkMemoryTextureBuilder::setWidth(): Argument #1 ($width) must be between -2147483648 and 2147483647')
+        ->and(fn () => $builder->setHeight(-(2 ** 31) - 1))->toThrow(SIGNED_INT_OVERFLOW, PHP_INT_SIZE === 4 ? 'must be of type int' : 'GdkMemoryTextureBuilder::setHeight(): Argument #1 ($height) must be between -2147483648 and 2147483647');
 })->skip(gtk_get_minor_version() < 16, 'needs GTK 4.16');
 
 it('answers null from a builder with nothing set', function () {

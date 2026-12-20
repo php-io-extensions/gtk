@@ -67,7 +67,7 @@ it('closes through close-request and leaves the application', function (): void 
         ->and(testApplication()->getWindows())->toContain($window);
 
     $window->close();
-    iterateFor(0.05);
+    iterateUntil(fn (): bool => ! in_array($window, testApplication()->getWindows(), true));
     expect($requests)->toBe(2)
         ->and(testApplication()->getWindows())->not->toContain($window);
 });

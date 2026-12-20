@@ -51,7 +51,8 @@ it('registers with a GCancellable, as g_application_register takes one', functio
         $app = GtkApplication::new('com.projectsaturnstudios.GtkRegisterCancellable', GApplicationFlags::NON_UNIQUE);
         var_dump($app->register(GCancellable::new()), $app->getIsRegistered());
         PHP;
-    $out = shell_exec(escapeshellarg(PHP_BINARY).' -r '.escapeshellarg($code).' 2>&1');
+    // stdout alone: what register() and getIsRegistered() answer, without what EGL logs on stderr
+    $out = shell_exec(escapeshellarg(PHP_BINARY).' -r '.escapeshellarg($code).' 2>/dev/null');
 
     expect($out)->toBe("bool(true)\nbool(true)\n");
 });

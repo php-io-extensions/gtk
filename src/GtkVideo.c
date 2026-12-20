@@ -71,13 +71,13 @@ ZEND_METHOD(GtkMediaStream, getError)
 
 ZEND_METHOD(GtkMediaStream, seek)
 {
-	zend_long timestamp;
+	zval *timestamp;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(timestamp)
+		Z_PARAM_NUMBER(timestamp)
 	ZEND_PARSE_PARAMETERS_END();
 
-	gtk_media_stream_seek(THIS(GTK_MEDIA_STREAM), (gint64) timestamp);
+	gtk_media_stream_seek(THIS(GTK_MEDIA_STREAM), phpgtk_int64_arg(timestamp));
 }
 
 PHPGTK_MEDIA_GET_BOOL(GtkMediaStream, isSeekable, GTK_MEDIA_STREAM, gtk_media_stream_is_seekable)
@@ -86,14 +86,14 @@ ZEND_METHOD(GtkMediaStream, getTimestamp)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_media_stream_get_timestamp(THIS(GTK_MEDIA_STREAM)));
+	phpgtk_int64_to_zval(return_value, gtk_media_stream_get_timestamp(THIS(GTK_MEDIA_STREAM)));
 }
 
 ZEND_METHOD(GtkMediaStream, getDuration)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_media_stream_get_duration(THIS(GTK_MEDIA_STREAM)));
+	phpgtk_int64_to_zval(return_value, gtk_media_stream_get_duration(THIS(GTK_MEDIA_STREAM)));
 }
 
 PHPGTK_MEDIA_GET_BOOL(GtkMediaStream, getMuted, GTK_MEDIA_STREAM, gtk_media_stream_get_muted)

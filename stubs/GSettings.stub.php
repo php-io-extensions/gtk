@@ -46,7 +46,7 @@ class GSettings extends GObject
 
     public function getInt(string $key): int {}
 
-    public function getUint(string $key): int {}
+    public function getUint(string $key): int|float {}
 
     public function getDouble(string $key): float {}
 

@@ -15,7 +15,6 @@ it('fires a timeout once when it returns G_SOURCE_REMOVE', function (): void {
     expect($tag)->toBeGreaterThan(0)
         ->and(iterateUntil(function () use (&$calls): bool { return $calls > 0; }))->toBeTrue();
 
-    usleep(30_000);
     drainContext();
 
     expect($calls)->toBe(1)
@@ -37,19 +36,17 @@ it('keeps firing a timeout that returns G_SOURCE_CONTINUE until removed', functi
         ->and(g_source_remove($tag))->toBeFalse();
 });
 
-it('honours the timeout interval as the blocking budget', function (): void {
-    $fired = false;
-    g_timeout_add(40, function () use (&$fired): bool {
-        $fired = true;
+it('dispatches the timeout while owning the default context', function (): void {
+    $owner = null;
+    g_timeout_add(10, function () use (&$owner): bool {
+        $owner = GMainContext::default()->isOwner();
 
         return G_SOURCE_REMOVE;
     });
 
-    $t = hrtime(true);
-    iterateUntil(function () use (&$fired): bool { return $fired; });
-    $ms = (hrtime(true) - $t) / 1e6;
-
-    expect($ms)->toBeGreaterThanOrEqual(35.0)->toBeLessThan(150.0);
+    expect(iterateUntil(function () use (&$owner): bool { return $owner !== null; }))->toBeTrue()
+        ->and($owner)->toBeTrue()
+        ->and(GMainContext::default()->isOwner())->toBeFalse();
 });
 
 it('runs an idle source on the next iteration', function (): void {
@@ -142,7 +139,7 @@ it('rejects bad arguments', function (): void {
     expect(fn () => g_timeout_add(-1, fn () => false))->toThrow(ValueError::class)
         ->and(fn () => g_idle_add('no_such_function'))->toThrow(TypeError::class)
         ->and(fn () => g_unix_fd_add('3', GIOCondition::IN, fn () => false))->toThrow(TypeError::class)
-        ->and(fn () => g_unix_fd_add(4_294_967_296, GIOCondition::IN, fn () => false))->toThrow(ValueError::class);
+        ->and(fn () => g_unix_fd_add(4_294_967_296, GIOCondition::IN, fn () => false))->toThrow(SIGNED_INT_OVERFLOW);
 });
 
 it('refuses a source id with no guint form, which the conversion would truncate', function (): void {

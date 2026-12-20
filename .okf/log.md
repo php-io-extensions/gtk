@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-20
+
+* GTK 0.12.0 preserves the full unsigned 32-bit range across [methods](api/surface.md) and [GValues](architecture/callouts.md). The [Pest 5 suite](runbooks/build.md) checks dispatch and widget state independently of machine speed. Linux CI installs the APT test dependencies, including the media backend.
+
 ## 2026-12-15
 
 * **Media**: `GtkMediaStream` getVolume / setVolume, hasAudio, isPrepared, isSeeking; `GtkMediaFile::setFile()`; `GFile::newForUri()`; `GtkMediaControls` (new, getMediaStream, setMediaStream), passed straight through. No refusal, no version bump. `tests/VideoTest.php`; with `DialogsTest` and `SurfaceTest` 38 passed, 3 skipped on x86_64 Ubuntu 24.04 (GTK 4.14.5), NTS and ZTS. SUPPORT.md regenerated: 670 / 3798. [video](architecture/video.md), [surface](api/surface.md)

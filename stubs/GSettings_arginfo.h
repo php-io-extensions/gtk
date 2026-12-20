@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 5411141b4cfa4813dab40d6b3ac85dbf3e1993eb */
+ * Stub hash: fb4b3c751a5e23cd684b2fee27f53af7821f85d0 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_GSettingsSchemaSource___construct, 0, 0, 0)
 ZEND_END_ARG_INFO()
@@ -30,7 +30,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GSettings_getInt, 0, 1, IS
 	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_GSettings_getUint arginfo_class_GSettings_getInt
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_GSettings_getUint, 0, 1, MAY_BE_LONG|MAY_BE_DOUBLE)
+	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GSettings_getDouble, 0, 1, IS_DOUBLE, 0)
 	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 0)

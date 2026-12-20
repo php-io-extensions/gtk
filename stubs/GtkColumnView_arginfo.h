@@ -1,26 +1,26 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: cd58a028f8f14baea0491398843f1e3722cc3b1a */
+ * Stub hash: cb7b73677388123c7745e2a3120ebd797d4e2c56 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkSelectionModel_isSelected, 0, 1, _IS_BOOL, 0)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkSelectionModel_selectItem, 0, 2, _IS_BOOL, 0)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 	ZEND_ARG_TYPE_INFO(0, unselectRest, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkSelectionModel_unselectItem arginfo_class_GtkSelectionModel_isSelected
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkSelectionModel_selectRange, 0, 3, _IS_BOOL, 0)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, nItems, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
+	ZEND_ARG_TYPE_MASK(0, nItems, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 	ZEND_ARG_TYPE_INFO(0, unselectRest, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkSelectionModel_unselectRange, 0, 2, _IS_BOOL, 0)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, nItems, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
+	ZEND_ARG_TYPE_MASK(0, nItems, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkSelectionModel_selectAll, 0, 0, _IS_BOOL, 0)
@@ -29,14 +29,14 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_GtkSelectionModel_unselectAll arginfo_class_GtkSelectionModel_selectAll
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkSelectionModel_selectionChanged, 0, 2, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, nItems, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
+	ZEND_ARG_TYPE_MASK(0, nItems, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkSignalListItemFactory_new, 0, 0, GtkSignalListItemFactory, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkListItem_getPosition, 0, 0, IS_LONG, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_GtkListItem_getPosition, 0, 0, MAY_BE_LONG|MAY_BE_DOUBLE)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkListItem_getItem, 0, 0, GObject, 1)
@@ -88,13 +88,13 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_GtkGridView_getMinColumns arginfo_class_GtkListItem_getPosition
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkGridView_setMinColumns, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, minColumns, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, minColumns, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkGridView_getMaxColumns arginfo_class_GtkListItem_getPosition
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkGridView_setMaxColumns, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, maxColumns, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, maxColumns, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkGridView_setSingleClickActivate arginfo_class_GtkListView_setSingleClickActivate
@@ -127,7 +127,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkColumnView_setShowColum
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkColumnView_scrollTo, 0, 4, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, pos, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, pos, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 	ZEND_ARG_OBJ_INFO(0, column, GtkColumnViewColumn, 1)
 	ZEND_ARG_TYPE_INFO(0, flags, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, scroll, GtkScrollInfo, 1)
@@ -141,7 +141,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkTreeListModel_new, 0, 4,
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkTreeListModel_getRow, 0, 1, GtkTreeListRow, 1)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkTreeListModel_getChildRow arginfo_class_GtkTreeListModel_getRow
@@ -203,7 +203,7 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_GtkSingleSelection_getSelected arginfo_class_GtkListItem_getPosition
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkSingleSelection_setSelected, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, position, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, position, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkSingleSelection_getSelectedItem arginfo_class_GtkListItem_getItem

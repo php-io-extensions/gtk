@@ -33,10 +33,10 @@ class GtkGLArea extends GtkWidget
     public function setHasStencilBuffer(bool $hasStencilBuffer): void {}
 
     /** GdkGLAPI flags, as an int */
-    public function setAllowedApis(int $apis): void {}
+    public function setAllowedApis(int|float $apis): void {}
 
     /** GdkGLAPI flags, as an int */
-    public function getAllowedApis(): int {}
+    public function getAllowedApis(): int|float {}
 
     /** gtk_gl_area_set_required_version() */
     public function setRequiredVersion(int $major, int $minor): void {}

@@ -59,11 +59,19 @@ function g_get_prgname(): ?string {}
  */
 const GTK_STYLE_PROVIDER_PRIORITY_APPLICATION = UNKNOWN;
 
+#if SIZEOF_ZEND_LONG == 4
+/**
+ * @var float
+ * @cvalue GTK_INVALID_LIST_POSITION
+ */
+const GTK_INVALID_LIST_POSITION = UNKNOWN;
+#else
 /**
  * @var int
  * @cvalue GTK_INVALID_LIST_POSITION
  */
 const GTK_INVALID_LIST_POSITION = UNKNOWN;
+#endif
 
 /**
  * GtkListScrollFlags (GTK 4.12).
@@ -85,26 +93,26 @@ const GTK_LIST_SCROLL_FOCUS = UNKNOWN;
  */
 const GTK_LIST_SCROLL_SELECT = UNKNOWN;
 
-function gtk_style_context_add_provider_for_display(GdkDisplay $display, GtkStyleProvider $provider, int $priority): void {}
+function gtk_style_context_add_provider_for_display(GdkDisplay $display, GtkStyleProvider $provider, int|float $priority): void {}
 
 function gtk_style_context_remove_provider_for_display(GdkDisplay $display, GtkStyleProvider $provider): void {}
 
 /**
  * @param callable $function called as $function(): bool; true keeps the source, false removes it
  */
-function g_timeout_add(int $interval, callable $function): int {}
+function g_timeout_add(int|float $interval, callable $function): int|float {}
 
 /**
  * @param callable $function called as $function(): bool; true keeps the source, false removes it
  */
-function g_idle_add(callable $function): int {}
+function g_idle_add(callable $function): int|float {}
 
 /**
  * @param callable $function called as $function(int $fd, int $condition): bool; true keeps the source
  */
-function g_unix_fd_add(int $fd, GIOCondition|int $condition, callable $function): int {}
+function g_unix_fd_add(int $fd, GIOCondition|int $condition, callable $function): int|float {}
 
-function g_source_remove(int $tag): bool {}
+function g_source_remove(int|float $tag): bool {}
 
 /**
  * @param callable $c_handler called with the signal's parameters, instance first
@@ -152,9 +160,9 @@ function g_object_set_property(GObject $instance, string $property, mixed $value
  */
 function g_object_new_with_properties(string $object_type, array $names, mixed $values): ?GObject {}
 
-function gdk_keyval_to_unicode(int $keyval): int {}
+function gdk_keyval_to_unicode(int|float $keyval): int {}
 
-function gdk_keyval_to_lower(int $keyval): int {}
+function gdk_keyval_to_lower(int|float $keyval): int|float {}
 
 /**
  * @var int

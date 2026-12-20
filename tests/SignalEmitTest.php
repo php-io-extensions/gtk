@@ -6,7 +6,7 @@ beforeEach(fn () => testApplication());
 
 enum SignalEmitTooWide: int
 {
-    case HUGE = 2 ** 40;
+    case HUGE = PHP_INT_SIZE === 8 ? 2 ** 40 : PHP_INT_MAX;
 }
 
 enum SignalEmitPure
@@ -68,8 +68,10 @@ it('refuses what it cannot pass', function (Closure $call, string $error, ?strin
     'wrong scalar type' => [fn () => g_signal_emit_by_name(GtkScale::newWithRange(GtkOrientation::HORIZONTAL, 0.0, 1.0, 0.5), 'change-value', 'one', 0.5), TypeError::class],
     'a string for a GParamSpec' => [fn () => g_signal_emit_by_name(GtkEntry::new(), 'notify::visibility', 'visibility'), TypeError::class, 'must be a GParam value for signal notify::visibility'],
     'a string for a boxed GtkTextIter' => [fn () => g_signal_emit_by_name(GtkTextView::new()->getBuffer(), 'insert-text', 'nope', 'x', 1), TypeError::class, 'must be a GtkTextIter value for signal insert-text in g_signal_emit_by_name(), string given'],
-    'enum case past the parameter\'s C type' => [fn () => g_signal_emit_by_name(GtkScale::newWithRange(GtkOrientation::HORIZONTAL, 0.0, 1.0, 0.5), 'move-slider', SignalEmitTooWide::HUGE), ValueError::class, 'does not fit the GtkScrollType of signal move-slider'],
-    'int past the parameter\'s C type' => [fn () => g_signal_emit_by_name(GtkLabel::new(''), 'query-tooltip', 2 ** 40, 0, false, null), ValueError::class, 'does not fit the gint of signal query-tooltip'],
+    ...(PHP_INT_SIZE === 8 ? [
+        'enum case past the parameter\'s C type' => [fn () => g_signal_emit_by_name(GtkScale::newWithRange(GtkOrientation::HORIZONTAL, 0.0, 1.0, 0.5), 'move-slider', SignalEmitTooWide::HUGE), ValueError::class, 'does not fit the GtkScrollType of signal move-slider'],
+    ] : []),
+    'int past the parameter\'s C type' => [fn () => g_signal_emit_by_name(GtkLabel::new(''), 'query-tooltip', 2 ** 40, 0, false, null), SIGNED_INT_OVERFLOW, PHP_INT_SIZE === 4 ? 'must be of type int' : 'does not fit the gint of signal query-tooltip'],
 ]);
 
 it('passes a GtkTextIter to a boxed parameter and hands it to the handler as a GtkTextIter', function (): void {

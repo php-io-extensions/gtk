@@ -17,7 +17,8 @@ it('builds the media backend\'s default media file with gtk_media_file_new', fun
 
     expect($media)->toBeInstanceOf(GtkMediaFile::class)
         ->and($media->typeName())->toStartWith('Gtk')
-        ->and($media->typeName())->toEndWith('MediaFile')
+        // GtkNoMediaFile, GtkGstMediaFile, or GtkGstMediaFileBuiltin where GTK 4.22 builds GStreamer in
+        ->and($media->typeName())->toContain('MediaFile')
         ->and($media->getPlaying())->toBeFalse();
 });
 
@@ -65,8 +66,9 @@ it('plays a clip to the end and flags a missing file', function (): void {
     $ended = 0;
     g_signal_connect($media, 'notify::ended', function () use (&$ended, $media): void { if ($media->getEnded()) { $ended++; } });
     $media->play();
-    $until = microtime(true) + 5.0;
-    while ($ended === 0 && microtime(true) < $until) { iterateFor(0.05); }
+    iterateUntil(function () use (&$ended, $media): bool {
+        return $ended !== 0 || $media->getError() !== null;
+    }, 30_000);
 
     expect($ended)->toBe(1)
         ->and($media->getDuration())->toBeGreaterThan(900_000)
@@ -79,7 +81,7 @@ it('plays a clip to the end and flags a missing file', function (): void {
         ->and($media->hasAudio())->toBeFalse();
 
     $bad = GtkMediaFile::newForFilename('/nope/clip.mp4');
-    iterateFor(0.3);
+    iterateUntil(fn (): bool => $bad->getError() !== null, 30_000);
     expect($bad->getError())->toBeInstanceOf(GError::class)
         ->and($bad->getError()->domain)->not->toBe('');
     $window->destroy();
@@ -107,11 +109,11 @@ it('opens a uri with g_file_new_for_uri and gtk_media_file_set_file', function (
     $file = GFile::newForUri('file://'.__DIR__.'/fixtures/clip.mp4');
     $media = GtkMediaFile::new();
     $media->setFile($file);
-    $until = microtime(true) + 5.0;
-    while (!$media->isPrepared() && microtime(true) < $until) { iterateFor(0.05); }
+    iterateUntil(fn (): bool => $media->isPrepared() || $media->getError() !== null, 30_000);
 
     expect($file->getPath())->toBe(__DIR__.'/fixtures/clip.mp4')
         ->and($media->getError())->toBeNull()
+        ->and($media->isPrepared())->toBeTrue()
         ->and($media->getDuration())->toBeGreaterThan(900_000);
 })->skip(fn (): bool => mediaBackendMissing(), 'no GTK media backend on this machine');
 

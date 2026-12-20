@@ -5,21 +5,21 @@
 /** GtkSelectionModel: a GListModel with selected items, implemented by GtkSingleSelection. */
 interface GtkSelectionModel extends GListModel
 {
-    public function isSelected(int $position): bool;
+    public function isSelected(int|float $position): bool;
 
-    public function selectItem(int $position, bool $unselectRest): bool;
+    public function selectItem(int|float $position, bool $unselectRest): bool;
 
-    public function unselectItem(int $position): bool;
+    public function unselectItem(int|float $position): bool;
 
-    public function selectRange(int $position, int $nItems, bool $unselectRest): bool;
+    public function selectRange(int|float $position, int|float $nItems, bool $unselectRest): bool;
 
-    public function unselectRange(int $position, int $nItems): bool;
+    public function unselectRange(int|float $position, int|float $nItems): bool;
 
     public function selectAll(): bool;
 
     public function unselectAll(): bool;
 
-    public function selectionChanged(int $position, int $nItems): void;
+    public function selectionChanged(int|float $position, int|float $nItems): void;
 }
 
 /**
@@ -46,7 +46,7 @@ class GtkSignalListItemFactory extends GtkListItemFactory
  */
 class GtkListItem extends GObject
 {
-    public function getPosition(): int {}
+    public function getPosition(): int|float {}
 
     public function getItem(): ?GObject {}
 
@@ -94,13 +94,13 @@ class GtkGridView extends GtkWidget
 {
     public static function new(?GtkSelectionModel $model, ?GtkListItemFactory $factory): GtkGridView {}
 
-    public function getMinColumns(): int {}
+    public function getMinColumns(): int|float {}
 
-    public function setMinColumns(int $minColumns): void {}
+    public function setMinColumns(int|float $minColumns): void {}
 
-    public function getMaxColumns(): int {}
+    public function getMaxColumns(): int|float {}
 
-    public function setMaxColumns(int $maxColumns): void {}
+    public function setMaxColumns(int|float $maxColumns): void {}
 
     public function setSingleClickActivate(bool $singleClickActivate): void {}
 
@@ -127,7 +127,7 @@ class GtkColumnView extends GtkWidget
     public function setShowColumnSeparators(bool $showColumnSeparators): void {}
 
     /** GTK 4.12. $flags: GTK_LIST_SCROLL_* combined with |. */
-    public function scrollTo(int $pos, ?GtkColumnViewColumn $column, int $flags, ?GtkScrollInfo $scroll): void {}
+    public function scrollTo(int|float $pos, ?GtkColumnViewColumn $column, int $flags, ?GtkScrollInfo $scroll): void {}
 }
 
 /**
@@ -145,10 +145,10 @@ class GtkTreeListModel extends GObject implements GListModel
     public static function new(GListModel $root, bool $passthrough, bool $autoexpand, callable $createFunc): GtkTreeListModel {}
 
     /** The row at a position of the flattened list; null past the end */
-    public function getRow(int $position): ?GtkTreeListRow {}
+    public function getRow(int|float $position): ?GtkTreeListRow {}
 
     /** The row of the root model's item at $position; null past the end */
-    public function getChildRow(int $position): ?GtkTreeListRow {}
+    public function getChildRow(int|float $position): ?GtkTreeListRow {}
 }
 
 /**
@@ -166,14 +166,14 @@ class GtkTreeListRow extends GObject
 
     public function isExpandable(): bool {}
 
-    public function getDepth(): int {}
+    public function getDepth(): int|float {}
 
-    public function getPosition(): int {}
+    public function getPosition(): int|float {}
 
     public function getParent(): ?GtkTreeListRow {}
 
     /** null when the row is collapsed or has no such child */
-    public function getChildRow(int $position): ?GtkTreeListRow {}
+    public function getChildRow(int|float $position): ?GtkTreeListRow {}
 }
 
 /**
@@ -224,9 +224,9 @@ class GtkSingleSelection extends GObject implements GtkSelectionModel
     public static function new(?GListModel $model): GtkSingleSelection {}
 
     /** GTK_INVALID_LIST_POSITION when nothing is selected */
-    public function getSelected(): int {}
+    public function getSelected(): int|float {}
 
-    public function setSelected(int $position): void {}
+    public function setSelected(int|float $position): void {}
 
     public function getSelectedItem(): ?GObject {}
 

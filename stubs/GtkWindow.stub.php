@@ -90,7 +90,7 @@ class GtkApplicationWindow extends GtkWindow implements GActionGroup, GActionMap
 
     public function setShowMenubar(bool $showMenubar): void {}
 
-    public function getId(): int {}
+    public function getId(): int|float {}
 }
 
 /**

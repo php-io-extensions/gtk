@@ -517,23 +517,26 @@ ZEND_METHOD(GdkDmabufFormats, getFormat)
 	gdk_dmabuf_formats_get_format(THIS_DMABUF_FORMATS, (gsize) idx, &fourcc, &modifier);
 
 	array_init_size(return_value, 2);
-	add_next_index_long(return_value, (zend_long) fourcc);
-	add_next_index_long(return_value, (zend_long) modifier);
+	zval fourcc_zv;
+	phpgtk_guint_to_zval(&fourcc_zv, fourcc);
+	add_next_index_zval(return_value, &fourcc_zv);
+	zval modifier_zv;
+	phpgtk_uint64_to_zval(&modifier_zv, modifier);
+	add_next_index_zval(return_value, &modifier_zv);
 }
 
 ZEND_METHOD(GdkDmabufFormats, contains)
 {
-	zend_long fourcc, modifier;
+	guint fourcc;
+	zend_string *modifier_str;
+	zend_long modifier_long;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_LONG(fourcc)
-		Z_PARAM_LONG(modifier)
+		PHPGTK_PARAM_GUINT(fourcc)
+		Z_PARAM_STR_OR_LONG(modifier_str, modifier_long)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!phpgtk_long_in_range(fourcc, 0, (zend_long) G_MAXUINT32, 1)) {
-		RETURN_THROWS();
-	}
-	RETURN_BOOL(gdk_dmabuf_formats_contains(THIS_DMABUF_FORMATS, (guint32) fourcc, (guint64) modifier));
+	RETURN_BOOL(gdk_dmabuf_formats_contains(THIS_DMABUF_FORMATS, fourcc, phpgtk_uint64_arg(modifier_str, modifier_long)));
 }
 
 #endif
@@ -541,12 +544,6 @@ ZEND_METHOD(GdkDmabufFormats, contains)
 #if GTK_CHECK_VERSION(4, 14, 0) && defined(__linux__)
 
 #define THIS_DMABUF_BUILDER GDK_DMABUF_TEXTURE_BUILDER(PHPGTK_PTR(Z_OBJ_P(ZEND_THIS)))
-
-/* A plane is an unsigned int: one outside it has no native form, and GDK judges the rest (its setters document plane < 4). */
-static bool phpgtk_dmabuf_plane(zend_long plane)
-{
-	return phpgtk_long_in_range(plane, 0, (zend_long) G_MAXUINT, 1);
-}
 
 ZEND_METHOD(GdkDmabufTextureBuilder, new)
 {
@@ -578,17 +575,14 @@ ZEND_METHOD(GdkDmabufTextureBuilder, setDisplay)
 #define PHPGTK_DMABUF_UINT_SETTER(method, setter) \
 ZEND_METHOD(GdkDmabufTextureBuilder, method) \
 { \
-	zend_long value; \
+	guint value; \
 \
 	ZEND_PARSE_PARAMETERS_START(1, 1) \
-		Z_PARAM_LONG(value) \
+		PHPGTK_PARAM_GUINT(value) \
 	ZEND_PARSE_PARAMETERS_END(); \
 	PHPGTK_REQUIRE_MAIN_THREAD(); \
 \
-	if (!phpgtk_long_in_range(value, 0, (zend_long) G_MAXUINT, 1)) { \
-		RETURN_THROWS(); \
-	} \
-	setter(THIS_DMABUF_BUILDER, (guint) value); \
+	setter(THIS_DMABUF_BUILDER, value); \
 }
 
 PHPGTK_DMABUF_UINT_SETTER(setWidth, gdk_dmabuf_texture_builder_set_width)
@@ -598,15 +592,16 @@ PHPGTK_DMABUF_UINT_SETTER(setNPlanes, gdk_dmabuf_texture_builder_set_n_planes)
 
 ZEND_METHOD(GdkDmabufTextureBuilder, setModifier)
 {
-	zend_long modifier;
+	zend_string *modifier_str;
+	zend_long modifier_long;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(modifier)
+		Z_PARAM_STR_OR_LONG(modifier_str, modifier_long)
 	ZEND_PARSE_PARAMETERS_END();
 	PHPGTK_REQUIRE_MAIN_THREAD();
 
-	/* A modifier is a guint64: a negative PHP int is its two's-complement bits (DRM_FORMAT_MOD_INVALID is -1). */
-	gdk_dmabuf_texture_builder_set_modifier(THIS_DMABUF_BUILDER, (guint64) modifier);
+	/* A negative PHP int is its two's-complement bits (DRM_FORMAT_MOD_INVALID is -1); a string is its decimal digits */
+	gdk_dmabuf_texture_builder_set_modifier(THIS_DMABUF_BUILDER, phpgtk_uint64_arg(modifier_str, modifier_long));
 }
 
 ZEND_METHOD(GdkDmabufTextureBuilder, setPremultiplied)
@@ -624,20 +619,14 @@ ZEND_METHOD(GdkDmabufTextureBuilder, setPremultiplied)
 #define PHPGTK_DMABUF_PLANE_SETTER(method, setter, type) \
 ZEND_METHOD(GdkDmabufTextureBuilder, method) \
 { \
-	zend_long plane, value; \
+	guint plane, value; \
 \
 	ZEND_PARSE_PARAMETERS_START(2, 2) \
-		Z_PARAM_LONG(plane) \
-		Z_PARAM_LONG(value) \
+		PHPGTK_PARAM_GUINT(plane) \
+		PHPGTK_PARAM_GUINT(value) \
 	ZEND_PARSE_PARAMETERS_END(); \
 	PHPGTK_REQUIRE_MAIN_THREAD(); \
 \
-	if (!phpgtk_dmabuf_plane(plane)) { \
-		RETURN_THROWS(); \
-	} \
-	if (!phpgtk_long_in_range(value, 0, (zend_long) G_MAXUINT, 2)) { \
-		RETURN_THROWS(); \
-	} \
 	setter(THIS_DMABUF_BUILDER, (unsigned int) plane, (type) value); \
 }
 
@@ -646,17 +635,15 @@ PHPGTK_DMABUF_PLANE_SETTER(setOffset, gdk_dmabuf_texture_builder_set_offset, uns
 
 ZEND_METHOD(GdkDmabufTextureBuilder, setFd)
 {
-	zend_long plane, fd;
+	guint plane;
+	zend_long fd;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_LONG(plane)
+		PHPGTK_PARAM_GUINT(plane)
 		Z_PARAM_LONG(fd)
 	ZEND_PARSE_PARAMETERS_END();
 	PHPGTK_REQUIRE_MAIN_THREAD();
 
-	if (!phpgtk_dmabuf_plane(plane)) {
-		RETURN_THROWS();
-	}
 	/* An fd is an int, borrowed as it is (-1 is GTK's own "unset") and judged by build(). */
 	if (!phpgtk_long_in_range(fd, G_MININT, G_MAXINT, 2)) {
 		RETURN_THROWS();

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 8ffdbc2f198b4c39265b11942c4d395271c8c243 */
+ * Stub hash: bf84f02f93981857348aad0e8d34a4c37ff588f4 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GdkEvent_getEventType, 0, 0, GdkEventType, 0)
 ZEND_END_ARG_INFO()
@@ -15,7 +15,8 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkEvent_getModifierState, 0, 0, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_GdkButtonEvent_getButton arginfo_class_GdkEvent_getModifierState
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_GdkButtonEvent_getButton, 0, 0, MAY_BE_LONG|MAY_BE_DOUBLE)
+ZEND_END_ARG_INFO()
 
 #define arginfo_class_GdkTouchEvent_getEmulatingPointer arginfo_class_GdkEvent_getPointerEmulated
 
@@ -88,12 +89,12 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkGesture_setState, 0, 1,
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkGestureSingle_setButton, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, button, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, button, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_GtkGestureSingle_getButton arginfo_class_GdkEvent_getModifierState
+#define arginfo_class_GtkGestureSingle_getButton arginfo_class_GdkButtonEvent_getButton
 
-#define arginfo_class_GtkGestureSingle_getCurrentButton arginfo_class_GdkEvent_getModifierState
+#define arginfo_class_GtkGestureSingle_getCurrentButton arginfo_class_GdkButtonEvent_getButton
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkGestureSingle_setTouchOnly, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, touchOnly, _IS_BOOL, 0)

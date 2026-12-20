@@ -86,63 +86,63 @@ void phpgtk_register_GtkColumnView(void)
 
 ZEND_METHOD(GtkSelectionModel, isSelected)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
-	RETURN_BOOL(gtk_selection_model_is_selected(THIS_SELECTION_MODEL, (guint) position));
+	RETURN_BOOL(gtk_selection_model_is_selected(THIS_SELECTION_MODEL, position));
 }
 
 ZEND_METHOD(GtkSelectionModel, selectItem)
 {
-	zend_long position;
+	guint position;
 	bool unselect_rest;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 		Z_PARAM_BOOL(unselect_rest)
 	ZEND_PARSE_PARAMETERS_END();
 
-	RETURN_BOOL(gtk_selection_model_select_item(THIS_SELECTION_MODEL, (guint) position, unselect_rest));
+	RETURN_BOOL(gtk_selection_model_select_item(THIS_SELECTION_MODEL, position, unselect_rest));
 }
 
 ZEND_METHOD(GtkSelectionModel, unselectItem)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
-	RETURN_BOOL(gtk_selection_model_unselect_item(THIS_SELECTION_MODEL, (guint) position));
+	RETURN_BOOL(gtk_selection_model_unselect_item(THIS_SELECTION_MODEL, position));
 }
 
 ZEND_METHOD(GtkSelectionModel, selectRange)
 {
-	zend_long position, n_items;
+	guint position, n_items;
 	bool unselect_rest;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_LONG(position)
-		Z_PARAM_LONG(n_items)
+		PHPGTK_PARAM_GUINT(position)
+		PHPGTK_PARAM_GUINT(n_items)
 		Z_PARAM_BOOL(unselect_rest)
 	ZEND_PARSE_PARAMETERS_END();
 
-	RETURN_BOOL(gtk_selection_model_select_range(THIS_SELECTION_MODEL, (guint) position, (guint) n_items, unselect_rest));
+	RETURN_BOOL(gtk_selection_model_select_range(THIS_SELECTION_MODEL, position, n_items, unselect_rest));
 }
 
 ZEND_METHOD(GtkSelectionModel, unselectRange)
 {
-	zend_long position, n_items;
+	guint position, n_items;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_LONG(position)
-		Z_PARAM_LONG(n_items)
+		PHPGTK_PARAM_GUINT(position)
+		PHPGTK_PARAM_GUINT(n_items)
 	ZEND_PARSE_PARAMETERS_END();
 
-	RETURN_BOOL(gtk_selection_model_unselect_range(THIS_SELECTION_MODEL, (guint) position, (guint) n_items));
+	RETURN_BOOL(gtk_selection_model_unselect_range(THIS_SELECTION_MODEL, position, n_items));
 }
 
 ZEND_METHOD(GtkSelectionModel, selectAll)
@@ -161,14 +161,14 @@ ZEND_METHOD(GtkSelectionModel, unselectAll)
 
 ZEND_METHOD(GtkSelectionModel, selectionChanged)
 {
-	zend_long position, n_items;
+	guint position, n_items;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_LONG(position)
-		Z_PARAM_LONG(n_items)
+		PHPGTK_PARAM_GUINT(position)
+		PHPGTK_PARAM_GUINT(n_items)
 	ZEND_PARSE_PARAMETERS_END();
 
-	gtk_selection_model_selection_changed(THIS_SELECTION_MODEL, (guint) position, (guint) n_items);
+	gtk_selection_model_selection_changed(THIS_SELECTION_MODEL, position, n_items);
 }
 
 /* The model arguments GTK asserts on: refused here with the interface named. */
@@ -208,7 +208,7 @@ ZEND_METHOD(GtkListItem, getPosition)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_list_item_get_position(THIS(GTK_LIST_ITEM)));
+	PHPGTK_RETURN_GUINT(gtk_list_item_get_position(THIS(GTK_LIST_ITEM)));
 }
 
 ZEND_METHOD(GtkListItem, getItem)
@@ -378,36 +378,36 @@ ZEND_METHOD(GtkGridView, getMinColumns)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_grid_view_get_min_columns(THIS(GTK_GRID_VIEW)));
+	PHPGTK_RETURN_GUINT(gtk_grid_view_get_min_columns(THIS(GTK_GRID_VIEW)));
 }
 
 ZEND_METHOD(GtkGridView, setMinColumns)
 {
-	zend_long columns;
+	guint columns;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(columns)
+		PHPGTK_PARAM_GUINT(columns)
 	ZEND_PARSE_PARAMETERS_END();
 
-	gtk_grid_view_set_min_columns(THIS(GTK_GRID_VIEW), (guint) columns);
+	gtk_grid_view_set_min_columns(THIS(GTK_GRID_VIEW), columns);
 }
 
 ZEND_METHOD(GtkGridView, getMaxColumns)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_grid_view_get_max_columns(THIS(GTK_GRID_VIEW)));
+	PHPGTK_RETURN_GUINT(gtk_grid_view_get_max_columns(THIS(GTK_GRID_VIEW)));
 }
 
 ZEND_METHOD(GtkGridView, setMaxColumns)
 {
-	zend_long columns;
+	guint columns;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(columns)
+		PHPGTK_PARAM_GUINT(columns)
 	ZEND_PARSE_PARAMETERS_END();
 
-	gtk_grid_view_set_max_columns(THIS(GTK_GRID_VIEW), (guint) columns);
+	gtk_grid_view_set_max_columns(THIS(GTK_GRID_VIEW), columns);
 }
 
 ZEND_METHOD(GtkGridView, setSingleClickActivate)
@@ -496,23 +496,21 @@ ZEND_METHOD(GtkColumnView, setShowColumnSeparators)
 
 ZEND_METHOD(GtkColumnView, scrollTo)
 {
-	zend_long pos, flags;
+	guint pos;
+	zend_long flags;
 	zend_object *column = NULL;
 	zend_object *scroll = NULL;
 
 	ZEND_PARSE_PARAMETERS_START(4, 4)
-		Z_PARAM_LONG(pos)
+		PHPGTK_PARAM_GUINT(pos)
 		Z_PARAM_OBJ_OF_CLASS_OR_NULL(column, phpgtk_ce_GtkColumnViewColumn)
 		Z_PARAM_LONG(flags)
 		Z_PARAM_OBJ_OF_CLASS_OR_NULL(scroll, phpgtk_ce_GtkScrollInfo)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!phpgtk_long_in_range(pos, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
 	/* The scroll argument is (transfer full); the view gets its own reference. */
-	gtk_column_view_scroll_to(THIS(GTK_COLUMN_VIEW), (guint) pos, (GtkColumnViewColumn *) PHPGTK_OPTIONAL_PTR(column),
+	gtk_column_view_scroll_to(THIS(GTK_COLUMN_VIEW), pos, (GtkColumnViewColumn *) PHPGTK_OPTIONAL_PTR(column),
 		(GtkListScrollFlags) flags, scroll != NULL ? gtk_scroll_info_ref((GtkScrollInfo *) PHPGTK_PTR(scroll)) : NULL);
 }
 
@@ -575,32 +573,26 @@ ZEND_METHOD(GtkTreeListModel, new)
 
 ZEND_METHOD(GtkTreeListModel, getRow)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!phpgtk_long_in_range(position, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	phpgtk_box_gobject_full(return_value, gtk_tree_list_model_get_row(THIS(GTK_TREE_LIST_MODEL), (guint) position));
+	phpgtk_box_gobject_full(return_value, gtk_tree_list_model_get_row(THIS(GTK_TREE_LIST_MODEL), position));
 }
 
 ZEND_METHOD(GtkTreeListModel, getChildRow)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!phpgtk_long_in_range(position, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	phpgtk_box_gobject_full(return_value, gtk_tree_list_model_get_child_row(THIS(GTK_TREE_LIST_MODEL), (guint) position));
+	phpgtk_box_gobject_full(return_value, gtk_tree_list_model_get_child_row(THIS(GTK_TREE_LIST_MODEL), position));
 }
 
 /* ---- GtkTreeListRow ---------------------------------------------------- */
@@ -641,14 +633,14 @@ ZEND_METHOD(GtkTreeListRow, getDepth)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_tree_list_row_get_depth(THIS(GTK_TREE_LIST_ROW)));
+	PHPGTK_RETURN_GUINT(gtk_tree_list_row_get_depth(THIS(GTK_TREE_LIST_ROW)));
 }
 
 ZEND_METHOD(GtkTreeListRow, getPosition)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_tree_list_row_get_position(THIS(GTK_TREE_LIST_ROW)));
+	PHPGTK_RETURN_GUINT(gtk_tree_list_row_get_position(THIS(GTK_TREE_LIST_ROW)));
 }
 
 ZEND_METHOD(GtkTreeListRow, getParent)
@@ -660,17 +652,14 @@ ZEND_METHOD(GtkTreeListRow, getParent)
 
 ZEND_METHOD(GtkTreeListRow, getChildRow)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!phpgtk_long_in_range(position, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	phpgtk_box_gobject_full(return_value, gtk_tree_list_row_get_child_row(THIS(GTK_TREE_LIST_ROW), (guint) position));
+	phpgtk_box_gobject_full(return_value, gtk_tree_list_row_get_child_row(THIS(GTK_TREE_LIST_ROW), position));
 }
 
 /* ---- GtkTreeExpander --------------------------------------------------- */
@@ -796,22 +785,19 @@ ZEND_METHOD(GtkSingleSelection, getSelected)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_single_selection_get_selected(THIS(GTK_SINGLE_SELECTION)));
+	PHPGTK_RETURN_GUINT(gtk_single_selection_get_selected(THIS(GTK_SINGLE_SELECTION)));
 }
 
 ZEND_METHOD(GtkSingleSelection, setSelected)
 {
-	zend_long position;
+	guint position;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_LONG(position)
+		PHPGTK_PARAM_GUINT(position)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!phpgtk_long_in_range(position, 0, (zend_long) G_MAXUINT, 1)) {
-		RETURN_THROWS();
-	}
 
-	gtk_single_selection_set_selected(THIS(GTK_SINGLE_SELECTION), (guint) position);
+	gtk_single_selection_set_selected(THIS(GTK_SINGLE_SELECTION), position);
 }
 
 ZEND_METHOD(GtkSingleSelection, getSelectedItem)

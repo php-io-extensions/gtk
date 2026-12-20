@@ -426,7 +426,7 @@ class GtkStringList extends GObject implements GListModel
 
     public function append(string $string): void {}
 
-    public function remove(int $position): void {}
+    public function remove(int|float $position): void {}
 
     /**
      * gtk_string_list_splice(): remove $nRemovals items at $position and insert $additions there,
@@ -434,9 +434,9 @@ class GtkStringList extends GObject implements GListModel
      *
      * @param string[] $additions
      */
-    public function splice(int $position, int $nRemovals, array $additions): void {}
+    public function splice(int|float $position, int|float $nRemovals, array $additions): void {}
 
-    public function getString(int $position): ?string {}
+    public function getString(int|float $position): ?string {}
 }
 
 /**
@@ -460,9 +460,9 @@ class GtkDropDown extends GtkWidget
     public static function newFromStrings(array $strings): GtkDropDown {}
 
     /** GTK_INVALID_LIST_POSITION when nothing is selected */
-    public function getSelected(): int {}
+    public function getSelected(): int|float {}
 
-    public function setSelected(int $position): void {}
+    public function setSelected(int|float $position): void {}
 
     public function getSelectedItem(): ?GObject {}
 
@@ -687,5 +687,5 @@ class GtkRevealer extends GtkWidget
 
     public function setTransitionType(GtkRevealerTransitionType $transition): void {}
 
-    public function setTransitionDuration(int $duration): void {}
+    public function setTransitionDuration(int|float $duration): void {}
 }

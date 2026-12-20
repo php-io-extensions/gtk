@@ -67,9 +67,9 @@ it('writes the iter at a line or line offset to $iter and answers GTK\'s gboolea
         ->and([$lastLine, $last->getLine()])->toBe([true, 1])
         ->and([$atOffset, $offset->getOffset()])->toBe([true, 6])
         ->and([$pastLine, $lineEnd->getLine(), $lineEnd->getLineOffset()])->toBe([false, 0, 3])
-        ->and(fn () => $buffer->getIterAtLine($x, 4_294_967_296))->toThrow(ValueError::class, 'Argument #2 ($lineNumber) must be between -2147483648 and 2147483647')
+        ->and(fn () => $buffer->getIterAtLine($x, 4_294_967_296))->toThrow(SIGNED_INT_OVERFLOW, PHP_INT_SIZE === 4 ? 'must be of type int' : 'Argument #2 ($lineNumber) must be between -2147483648 and 2147483647')
         ->and(fn () => $buffer->getIterAtLineOffset($x, 0, -1))->toThrow(ValueError::class, 'Argument #3 ($charOffset) must be greater than or equal to 0')
-        ->and(fn () => $buffer->getIterAtLineOffset($x, 0, 4_294_967_296))->toThrow(ValueError::class, 'Argument #3 ($charOffset) must be between -2147483648 and 2147483647');
+        ->and(fn () => $buffer->getIterAtLineOffset($x, 0, 4_294_967_296))->toThrow(SIGNED_INT_OVERFLOW, PHP_INT_SIZE === 4 ? 'must be of type int' : 'Argument #3 ($charOffset) must be between -2147483648 and 2147483647');
 });
 
 it('hands GTK tags and iters from elsewhere, which it answers with criticals, changing nothing', function (): void {
@@ -216,7 +216,7 @@ it('hands GLib property values out of the property\'s range, which it warns abou
 it('refuses property values with no form in the property\'s C type', function (): void {
     $tag = GtkTextTag::new(null);
 
-    expect(fn () => g_object_set_property($tag, 'left-margin', 2 ** 40))->toThrow(ValueError::class, 'property left-margin')
+    expect(fn () => g_object_set_property($tag, 'left-margin', 2 ** 40))->toThrow(SIGNED_INT_OVERFLOW, PHP_INT_SIZE === 4 ? 'must be of type int' : 'property left-margin')
         ->and(fn () => g_object_set_property($tag, 'foreground', 3))->toThrow(TypeError::class, 'property foreground')
         ->and(fn () => g_object_set_property($tag, 'tabs', 'x'))->toThrow(TypeError::class, 'property tabs')
         ->and(g_object_get_property($tag, 'left-margin'))->toBe(0);

@@ -304,13 +304,13 @@ class GtkGrid extends GtkWidget
 
     public function getChildAt(int $column, int $row): ?GtkWidget {}
 
-    public function getRowSpacing(): int {}
+    public function getRowSpacing(): int|float {}
 
-    public function setRowSpacing(int $spacing): void {}
+    public function setRowSpacing(int|float $spacing): void {}
 
-    public function getColumnSpacing(): int {}
+    public function getColumnSpacing(): int|float {}
 
-    public function setColumnSpacing(int $spacing): void {}
+    public function setColumnSpacing(int|float $spacing): void {}
 }
 
 /**
@@ -380,21 +380,21 @@ class GtkFlowBox extends GtkWidget
 
     public function setHomogeneous(bool $homogeneous): void {}
 
-    public function getRowSpacing(): int {}
+    public function getRowSpacing(): int|float {}
 
-    public function setRowSpacing(int $spacing): void {}
+    public function setRowSpacing(int|float $spacing): void {}
 
-    public function getColumnSpacing(): int {}
+    public function getColumnSpacing(): int|float {}
 
-    public function setColumnSpacing(int $spacing): void {}
+    public function setColumnSpacing(int|float $spacing): void {}
 
-    public function getMinChildrenPerLine(): int {}
+    public function getMinChildrenPerLine(): int|float {}
 
-    public function setMinChildrenPerLine(int $nChildren): void {}
+    public function setMinChildrenPerLine(int|float $nChildren): void {}
 
-    public function getMaxChildrenPerLine(): int {}
+    public function getMaxChildrenPerLine(): int|float {}
 
-    public function setMaxChildrenPerLine(int $nChildren): void {}
+    public function setMaxChildrenPerLine(int|float $nChildren): void {}
 
     public function getSelectionMode(): GtkSelectionMode {}
 

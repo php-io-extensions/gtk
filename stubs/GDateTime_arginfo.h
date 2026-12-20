@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 668a9d360de1733bfe464c5cd12856ceecc7cd3e */
+ * Stub hash: 338a0305870dc3cd98e5119f787ff8dfdbfb5dcd */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_GDateTime___construct, 0, 0, 0)
 ZEND_END_ARG_INFO()
@@ -20,7 +20,8 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_GDateTime_getDayOfMonth arginfo_class_GDateTime_getYear
 
-#define arginfo_class_GDateTime_toUnix arginfo_class_GDateTime_getYear
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_GDateTime_toUnix, 0, 0, MAY_BE_LONG|MAY_BE_DOUBLE)
+ZEND_END_ARG_INFO()
 
 ZEND_METHOD(GDateTime, __construct);
 ZEND_METHOD(GDateTime, newLocal);

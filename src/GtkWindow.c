@@ -305,7 +305,7 @@ ZEND_METHOD(GtkApplicationWindow, getId)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) gtk_application_window_get_id(GTK_APPLICATION_WINDOW(PHPGTK_PTR(Z_OBJ_P(ZEND_THIS)))));
+	PHPGTK_RETURN_GUINT(gtk_application_window_get_id(GTK_APPLICATION_WINDOW(PHPGTK_PTR(Z_OBJ_P(ZEND_THIS)))));
 }
 
 /* ---- GtkAboutDialog ---------------------------------------------------- */

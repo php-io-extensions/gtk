@@ -69,5 +69,5 @@ ZEND_METHOD(GDateTime, toUnix)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	RETURN_LONG((zend_long) g_date_time_to_unix(THIS_DATE_TIME));
+	phpgtk_int64_to_zval(return_value, g_date_time_to_unix(THIS_DATE_TIME));
 }

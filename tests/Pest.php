@@ -6,6 +6,9 @@ if (! extension_loaded('gtk')) {
     throw new RuntimeException('The gtk extension is not loaded; run pest with -d extension=/path/to/gtk.so');
 }
 
+// On 32-bit PHP, an out-of-range signed gint literal is already a float at the strict call site.
+const SIGNED_INT_OVERFLOW = PHP_INT_SIZE === 4 ? TypeError::class : ValueError::class;
+
 /** Run every dispatch the default context has ready, without blocking. */
 function drainContext(): void
 {
@@ -35,16 +38,6 @@ function iterateUntil(callable $done, int $limitMs = 2000): bool
     }
 
     return $done();
-}
-
-/** Iterate the default context for $seconds. */
-function iterateFor(float $seconds): void
-{
-    $until = microtime(true) + $seconds;
-    while (microtime(true) < $until) {
-        g_timeout_add(10, fn (): bool => G_SOURCE_REMOVE);
-        GMainContext::default()->iteration(true);
-    }
 }
 
 /** Signal numbers a child process dies by (SIGBUS is 10 on macOS, 7 on Linux). */
@@ -180,8 +173,9 @@ function gtkChild(string $code, ?string $siteOff = null, bool $gmalloc = false, 
 function settingsChild(string $code, ?string $siteOff = null): array
 {
     static $dir = null;
+    static $compileFailure = null;
 
-    if ($dir === null) {
+    if (is_null($dir)) {
         $dir = sys_get_temp_dir().'/gtk-settings-'.getmypid();
         mkdir($dir);
         copy(__DIR__.'/fixtures/settings/org.phpgtk.test.gschema.xml', $dir.'/org.phpgtk.test.gschema.xml');
@@ -191,8 +185,11 @@ function settingsChild(string $code, ?string $siteOff = null): array
             rmdir($dir);
         });
         if ($status !== 0) {
-            test()->markTestSkipped('glib-compile-schemas failed: '.implode(' ', $output));
+            $compileFailure = 'glib-compile-schemas failed: '.implode(' ', $output);
         }
+    }
+    if (! is_null($compileFailure)) {
+        test()->markTestSkipped($compileFailure);
     }
 
     putenv('GSETTINGS_SCHEMA_DIR='.$dir);

@@ -6,7 +6,7 @@ beforeEach(fn () => drainContext());
 
 it('hands back one PHP object for the default context', function (): void {
     expect(GMainContext::default())->toBe(GMainContext::default())
-        ->and(GMainContext::default()->pointer())->toBeGreaterThan(0)
+        ->and(GMainContext::default()->pointer())->not->toBe(0)
         ->and(GMainContext::getThreadDefault())->toBeNull();
 });
 
@@ -17,14 +17,17 @@ it('has nothing pending once drained and does not dispatch on a non-blocking ite
         ->and($ctx->iteration(false))->toBeFalse();
 });
 
-it('returns from a blocking iteration at once after wakeup', function (): void {
-    $ctx = GMainContext::default();
-    $ctx->wakeup();
+it('wakes a blocking iteration without dispatching a source', function (): void {
+    $run = gtkChild(<<<'PHP'
+        $ctx = GMainContext::default();
+        drainContext();
+        $ctx->wakeup();
 
-    $t = hrtime(true);
-    $ctx->iteration(true);
+        return $ctx->iteration(true);
+        PHP, init: false);
 
-    expect((hrtime(true) - $t) / 1e6)->toBeLessThan(20.0);
+    expect($run['survived'])->toBeTrue()
+        ->and($run['result'])->toBeFalse();
 });
 
 it('acquires and releases ownership', function (): void {

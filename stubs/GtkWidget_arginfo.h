@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 53899223b6c00f727df5ccf4e1c828be5f0e7609 */
+ * Stub hash: f45f8879aa28e1af43d2b5acdee05094c1635160 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_GraphenePoint___construct, 0, 0, 2)
 	ZEND_ARG_TYPE_INFO(0, x, IS_DOUBLE, 0)
@@ -274,13 +274,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkGrid_getChildAt, 0, 2, G
 	ZEND_ARG_TYPE_INFO(0, row, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_GtkGrid_getRowSpacing arginfo_class_GtkWidget_getWidth
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_GtkGrid_getRowSpacing, 0, 0, MAY_BE_LONG|MAY_BE_DOUBLE)
+ZEND_END_ARG_INFO()
 
-#define arginfo_class_GtkGrid_setRowSpacing arginfo_class_GtkBox_setSpacing
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkGrid_setRowSpacing, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_MASK(0, spacing, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
+ZEND_END_ARG_INFO()
 
-#define arginfo_class_GtkGrid_getColumnSpacing arginfo_class_GtkWidget_getWidth
+#define arginfo_class_GtkGrid_getColumnSpacing arginfo_class_GtkGrid_getRowSpacing
 
-#define arginfo_class_GtkGrid_setColumnSpacing arginfo_class_GtkBox_setSpacing
+#define arginfo_class_GtkGrid_setColumnSpacing arginfo_class_GtkGrid_setRowSpacing
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkFixed_new, 0, 0, GtkFixed, 0)
 ZEND_END_ARG_INFO()
@@ -354,21 +357,21 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkFlowBox_setHomogeneous arginfo_class_GtkBox_setHomogeneous
 
-#define arginfo_class_GtkFlowBox_getRowSpacing arginfo_class_GtkWidget_getWidth
+#define arginfo_class_GtkFlowBox_getRowSpacing arginfo_class_GtkGrid_getRowSpacing
 
-#define arginfo_class_GtkFlowBox_setRowSpacing arginfo_class_GtkBox_setSpacing
+#define arginfo_class_GtkFlowBox_setRowSpacing arginfo_class_GtkGrid_setRowSpacing
 
-#define arginfo_class_GtkFlowBox_getColumnSpacing arginfo_class_GtkWidget_getWidth
+#define arginfo_class_GtkFlowBox_getColumnSpacing arginfo_class_GtkGrid_getRowSpacing
 
-#define arginfo_class_GtkFlowBox_setColumnSpacing arginfo_class_GtkBox_setSpacing
+#define arginfo_class_GtkFlowBox_setColumnSpacing arginfo_class_GtkGrid_setRowSpacing
 
-#define arginfo_class_GtkFlowBox_getMinChildrenPerLine arginfo_class_GtkWidget_getWidth
+#define arginfo_class_GtkFlowBox_getMinChildrenPerLine arginfo_class_GtkGrid_getRowSpacing
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkFlowBox_setMinChildrenPerLine, 0, 1, IS_VOID, 0)
-	ZEND_ARG_TYPE_INFO(0, nChildren, IS_LONG, 0)
+	ZEND_ARG_TYPE_MASK(0, nChildren, MAY_BE_LONG|MAY_BE_DOUBLE, NULL)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_GtkFlowBox_getMaxChildrenPerLine arginfo_class_GtkWidget_getWidth
+#define arginfo_class_GtkFlowBox_getMaxChildrenPerLine arginfo_class_GtkGrid_getRowSpacing
 
 #define arginfo_class_GtkFlowBox_setMaxChildrenPerLine arginfo_class_GtkFlowBox_setMinChildrenPerLine
 

@@ -66,17 +66,38 @@ it('hands GDK a plane past the four it keeps, which it answers with a critical',
         ->and($run['stderr'])->toContain('gdk_dmabuf_texture_builder_set_fd: assertion');
 });
 
-it('builds over no descriptor as GDK does: null', function (): void {
-    expect(dmabufBuilderWithoutFd()->build(null))->toBeNull();
+/*
+ * GTK 4.22 (measured 4.22.4) makes the texture over no descriptor and leaves the import for later;
+ * GTK 4.14 and 4.18 (measured 4.14.5, 4.18.6) answer null.
+ */
+it('builds over no descriptor as GDK does', function (): void {
+    $texture = dmabufBuilderWithoutFd()->build(null);
+
+    if (gtk_get_minor_version() >= 22) {
+        expect($texture)->toBeInstanceOf(GdkTexture::class)
+            ->and([$texture->getWidth(), $texture->getHeight()])->toBe([32, 16]);
+    } else {
+        expect($texture)->toBeNull();
+    }
 });
 
-it('lets go of a destroy callback when the import makes no texture', function (): void {
-    $called = false;
+it('calls a destroy callback when GDK releases the texture it made, and lets go of it when it makes none', function (): void {
+    $called = 0;
     $builder = dmabufBuilderWithoutFd();
 
-    expect($builder->build(function () use (&$called): void {
-        $called = true;
-    }))->toBeNull()
-        ->and($called)->toBeFalse()
-        ->and(fn () => $builder->build('no such function'))->toThrow(TypeError::class, 'must be a valid callback or null');
+    $texture = $builder->build(function () use (&$called): void {
+        $called++;
+    });
+    expect($called)->toBe(0);
+
+    if (gtk_get_minor_version() >= 22) {
+        expect($texture)->toBeInstanceOf(GdkTexture::class);
+        $texture = null;
+        drainContext();
+        expect($called)->toBe(1);
+    } else {
+        expect($texture)->toBeNull();
+    }
+
+    expect(fn () => $builder->build('no such function'))->toThrow(TypeError::class, 'must be a valid callback or null');
 });

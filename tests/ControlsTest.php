@@ -27,10 +27,10 @@ it('clicks a button into PHP and relabels it', function (): void {
     $window = GtkWindow::new();
     $window->setChild($button);
     $window->present();
-    iterateFor(0.1);
+    iterateUntil(fn (): bool => $button->getRealized());
 
     expect($button->activate())->toBeTrue();
-    iterateFor(0.4);
+    iterateUntil(function () use (&$clicks): bool { return $clicks !== 0; });
 
     expect($clicks)->toBe(1)->and($button->getLabel())->toBe('Run');
     $window->destroy();
@@ -150,7 +150,7 @@ it('draws a drop-down\'s selected item through its factory, and takes a list fac
     $window = GtkWindow::new();
     $window->setChild($drop);
     $window->present();
-    iterateFor(0.1);
+    iterateUntil(function () use (&$bound): bool { return $bound !== []; });
     $shown = $bound;
     $drop->setListFactory(null);
     $drop->setFactory(null);
@@ -368,4 +368,13 @@ it('hands malformed Pango markup to GTK, which warns and keeps the label\'s text
 
     expect($run['result'])->toBe(['kept', true])
         ->and($run['stderr'])->toContain("Failed to set text 'Read <a href=\"https://example.com/\">the docs' from markup due to error parsing markup");
+});
+
+it('preserves Unix seconds past 2038', function (): void {
+    $date = GDateTime::newLocal(2040, 1, 2, 12, 0, 0.0);
+    $seconds = $date->toUnix();
+
+    expect(gettype($seconds))->toBe(PHP_INT_SIZE === 4 ? 'double' : 'integer')
+        ->and($seconds)->toBeGreaterThan(2_147_483_647)
+        ->and(GDateTime::newLocal(2040, 1, 2, 12, 0, 1.0)->toUnix() - $seconds)->toEqual(1);
 });

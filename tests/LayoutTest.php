@@ -111,11 +111,11 @@ it('exposes a window surface that reports its size and layout', function (): voi
     $window->setDefaultSize(200, 100);
     $layouts = [];
     $window->present();
-    iterateFor(0.3);
+    iterateUntil(fn (): bool => $window->getWidth() > 0);
     $surface = $window->getSurface();
     g_signal_connect($surface, 'layout', function (GdkSurface $s, int $w, int $h) use (&$layouts): void { $layouts[] = [$w, $h]; });
     $window->setDefaultSize(260, 120);
-    iterateFor(0.3);
+    iterateUntil(function () use (&$layouts): bool { return $layouts !== []; });
 
     expect($surface)->toBeInstanceOf(GdkSurface::class)
         ->and($surface->getWidth())->toBeGreaterThan(0)
@@ -133,7 +133,7 @@ it('exposes a window surface that reports its size and layout', function (): voi
     $provider->loadFromString('.tk-bounds-probe { padding: 10px; }');
     gtk_style_context_add_provider_for_display(GdkDisplay::getDefault(), $provider, GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
     $window->setChild($padded);
-    iterateFor(0.3);
+    iterateUntil(fn (): bool => $padded->getWidth() > 0);
     $computed = $padded->computeBounds($padded, $bounds);
     $strangers = $padded->computeBounds(GtkLabel::new('elsewhere'), $none);
     expect($computed)->toBeTrue()

@@ -76,7 +76,10 @@ ZEND_METHOD(GdkX11Surface, getXid)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
+	/* Deprecated in GTK 4.18, still in its headers. */
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	RETURN_LONG((zend_long) gdk_x11_surface_get_xid(GDK_X11_SURFACE(PHPGTK_PTR(Z_OBJ_P(ZEND_THIS)))));
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 #endif
 

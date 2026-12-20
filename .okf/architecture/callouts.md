@@ -5,7 +5,7 @@ description: Sources, signal handlers, async callbacks and destroy notifies that
 resource: src/runtime.c
 tags: [gtk, glib, callbacks, lifetime, glue]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-10-17T18:30:00Z }
+generated: { by: Codex, at: 2026-12-20T20:35:00Z }
 sources:
   - id: runtime
     resource: src/runtime.c
@@ -24,6 +24,8 @@ Trampolines forward only. Sources (`g_timeout_add`, `g_idle_add`, `g_unix_fd_add
 Off-thread: every trampoline asks `phpgtk_callout_foreign` first. A dispatch or release on a thread other than the record's owner is dropped (site `callout-owner-thread`: it would run PHP on another thread's engine).
 
 GValue → PHP: objects and interfaces boxed, GdkEvent as its class, GParamSpec, GtkTextIter (a copy holding its buffer) and GBytes as objects, GVariant boxed, enums and flags as ints, pointers and other boxed types as addresses. PHP → GValue (`phpgtk_zval_to_gvalue`, for handler returns, emit parameters and `g_object_set_property`): written only when the value is of the GType's kind; otherwise the GValue keeps its default. Parameters are checked first by `phpgtk_signal_param`, which raises the TypeError naming the GType.
+
+`G_TYPE_UINT` properties, signal arguments and source IDs use the same unsigned conversion as direct calls. A 32-bit PHP callback can receive an exact whole float for the upper half of the guint range.[^runtime]
 
 Invocation holds the record and a copy of the callable, so a callable may remove its own source or disconnect its own handler. Skipped while a PHP exception is pending; a throwing source callable removes its source and the exception surfaces when the PHP call that iterated returns.
 

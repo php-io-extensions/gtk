@@ -88,7 +88,7 @@ class GdkEvent
  */
 class GdkButtonEvent extends GdkEvent
 {
-    public function getButton(): int {}
+    public function getButton(): int|float {}
 }
 
 /**
@@ -222,12 +222,12 @@ class GtkGesture extends GtkEventController
 class GtkGestureSingle extends GtkGesture
 {
     /** 0 listens to every button. */
-    public function setButton(int $button): void {}
+    public function setButton(int|float $button): void {}
 
-    public function getButton(): int {}
+    public function getButton(): int|float {}
 
     /** The button of the sequence in progress, 0 outside one. */
-    public function getCurrentButton(): int {}
+    public function getCurrentButton(): int|float {}
 
     public function setTouchOnly(bool $touchOnly): void {}
 

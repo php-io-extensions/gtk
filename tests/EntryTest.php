@@ -55,7 +55,7 @@ it('limits an entry to its max length, truncating longer text, and clamps the li
 
     $entry->setMaxLength(0);
     expect($entry->getMaxLength())->toBe(0)
-        ->and(fn () => $entry->setMaxLength(PHP_INT_MAX))->toThrow(ValueError::class);
+        ->and(fn () => $entry->setMaxLength(2 ** 31))->toThrow(SIGNED_INT_OVERFLOW);
 });
 
 it('makes an entry editable or read-only through GtkEditable', function (): void {
