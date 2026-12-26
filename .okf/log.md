@@ -1,5 +1,15 @@
 # Log
 
+## 2026-12-26
+
+* The suite loads ext-gtk and nothing else. `GLAreaTest` reads the current context through `GdkGLContext::getCurrent()` where it called ext-opengl; the two `TextureTest` tests that took an address from ext-fb and the `GObjectTest` test that took an object from ext-gstreamer are gone, their calls covered by the tests beside them. On macOS GTK 4.24.2: 413 passed with only ext-gtk loaded.
+* `WindowTest`'s focus test asserts GTK's contract in both window states: the window's focus widget is the entry's `GtkText` either way, and `has-focus` follows `is-active`.
+* CI is one job per system: nine Linux jobs, each release (Trixie, Noble, Resolute) on each CPU (x86, Arm64, 32-bit ARM) in the release's own container with the PHPs its users install, and three macOS jobs on the runners `RUNNER_MACOS_15`, `RUNNER_MACOS_26` and `RUNNER_MACOS_27` name. Each job builds every PHP once, keeps the modules while the sources stand, and runs the suite under a time limit. On Linux `NativeHandleTest` runs again on GDK's Wayland backend under a headless compositor. The first PHP of each job is also built with `--enable-gtk-probes` and runs `tests/Probes`. A tag starts no suite.
+
+## 2026-12-24
+
+* **0.12.1**: `GtkCustomLayout::new` (three trampolines, the measure out-parameters by reference), `GtkLayoutManager::layoutChanged`, `GtkWidget` getRequestMode and sizeAllocate with enum `GtkSizeRequestMode`; `GtkButton::new` and `GtkToggleButton::new` (new sites `gtk-initialized-button`, `-toggle-button`: SIGSEGV before `gtk_init()`, probed in `tests/Probes/InitializedTest.php`); `GtkEditable` and `GtkLabel` width-chars and max-width-chars. `GtkLinkButton::new` takes a PHP default its parent forces. Every test file passes on the Mac (GTK 4.24.1, NTS and ZTS) and, with the probes, on x86_64 Ubuntu 24.04 (GTK 4.14.5, ZTS). [layout](architecture/layout.md), [callouts](architecture/callouts.md), [surface](api/surface.md)
+
 ## 2026-12-20
 
 * GTK 0.12.0 preserves the full unsigned 32-bit range across [methods](api/surface.md) and [GValues](architecture/callouts.md). The [Pest 5 suite](runbooks/build.md) checks dispatch and widget state independently of machine speed. Linux CI installs the APT test dependencies, including the media backend.

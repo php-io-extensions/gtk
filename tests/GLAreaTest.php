@@ -4,15 +4,10 @@ declare(strict_types=1);
 
 /*
  * GtkGLArea and GdkGLContext: the GL view a canvas lends. The area is realized
- * in a window, its context read, made current and checked through ext-opengl.
+ * in a window, its context read, made current and checked through GDK itself.
  */
 
-beforeEach(function (): void {
-    testApplication();
-    if (! extension_loaded('opengl')) {
-        $this->markTestSkipped('needs ext-opengl to read the current context');
-    }
-});
+beforeEach(fn () => testApplication());
 
 it('has no context before it is realized, and one after', function (): void {
     $window = GtkWindow::new();
@@ -62,17 +57,17 @@ it('makes its context current and clears it', function (): void {
     $window->present();
     iterateUntil(fn (): bool => $area->getRealized(), 3000);
 
+    GdkGLContext::clearCurrent();
+    $before = GdkGLContext::getCurrent();
     $area->makeCurrent();
-    $current = PHP_OS_FAMILY === 'Darwin' ? CGLGetCurrentContext() : eglGetCurrentContext();
     $gdk = GdkGLContext::getCurrent();
 
-    expect($current)->not->toBeNull()
-        ->and($gdk?->pointer())->toBe($area->getContext()->pointer())
-        ->and(glGetString(GL_VERSION))->toBeString();
+    expect($before)->toBeNull()
+        ->and($gdk?->pointer())->toBe($area->getContext()->pointer());
 
     $area->attachBuffers();
-    glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, $bound);
-    expect($bound[0])->toBeGreaterThan(0);
+    expect($area->getError())->toBeNull()
+        ->and(GdkGLContext::getCurrent()?->pointer())->toBe($area->getContext()->pointer());
 
     GdkGLContext::clearCurrent();
     expect(GdkGLContext::getCurrent())->toBeNull();
@@ -85,10 +80,7 @@ it('emits render with the area and its context, and takes the handler\'s answer'
     $window->setChild($area);
     $seen = [];
     g_signal_connect($area, 'render', function (GtkGLArea $rendered, GdkGLContext $context) use (&$seen, $area): bool {
-        glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, $bound);
-        $seen[] = [$rendered->pointer() === $area->pointer(), $context->pointer(), $bound[0]];
-        glClearColor(1.0, 0.0, 0.0, 1.0);
-        glClear(GL_COLOR_BUFFER_BIT);
+        $seen[] = [$rendered->pointer() === $area->pointer(), $context->pointer(), GdkGLContext::getCurrent()?->pointer()];
 
         return true;
     });
@@ -101,6 +93,6 @@ it('emits render with the area and its context, and takes the handler\'s answer'
     expect(count($seen))->toBeGreaterThan($count)
         ->and($seen[0][0])->toBeTrue()
         ->and($seen[0][1])->toBe($area->getContext()->pointer())
-        ->and($seen[0][2])->toBeGreaterThan(0);
+        ->and($seen[0][2])->toBe($area->getContext()->pointer());
     $window->destroy();
 });

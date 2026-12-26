@@ -1,5 +1,14 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 6449f7695ce91602d9b9f250d69f6c44b485a564 */
+ * Stub hash: d30fd5c3bd07ea0aa544f1b33a9356e0a882faac */
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkLayoutManager_layoutChanged, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkCustomLayout_new, 0, 3, GtkCustomLayout, 0)
+	ZEND_ARG_TYPE_INFO(0, requestMode, IS_CALLABLE, 1)
+	ZEND_ARG_TYPE_INFO(0, measure, IS_CALLABLE, 0)
+	ZEND_ARG_TYPE_INFO(0, allocate, IS_CALLABLE, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkConstraintLayout_new, 0, 0, GtkConstraintLayout, 0)
 ZEND_END_ARG_INFO()
@@ -33,6 +42,8 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_GtkConstraintGuide_setMaxSize arginfo_class_GtkConstraintGuide_setNatSize
 
+ZEND_METHOD(GtkLayoutManager, layoutChanged);
+ZEND_METHOD(GtkCustomLayout, new);
 ZEND_METHOD(GtkConstraintLayout, new);
 ZEND_METHOD(GtkConstraintLayout, addConstraint);
 ZEND_METHOD(GtkConstraintLayout, addGuide);
@@ -40,6 +51,16 @@ ZEND_METHOD(GtkConstraint, new);
 ZEND_METHOD(GtkConstraintGuide, new);
 ZEND_METHOD(GtkConstraintGuide, setNatSize);
 ZEND_METHOD(GtkConstraintGuide, setMaxSize);
+
+static const zend_function_entry class_GtkLayoutManager_methods[] = {
+	ZEND_ME(GtkLayoutManager, layoutChanged, arginfo_class_GtkLayoutManager_layoutChanged, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_GtkCustomLayout_methods[] = {
+	ZEND_ME(GtkCustomLayout, new, arginfo_class_GtkCustomLayout_new, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_FE_END
+};
 
 static const zend_function_entry class_GtkConstraintLayout_methods[] = {
 	ZEND_ME(GtkConstraintLayout, new, arginfo_class_GtkConstraintLayout_new, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
@@ -161,8 +182,18 @@ static zend_class_entry *register_class_GtkLayoutManager(zend_class_entry *class
 {
 	zend_class_entry ce, *class_entry;
 
-	INIT_CLASS_ENTRY(ce, "GtkLayoutManager", NULL);
+	INIT_CLASS_ENTRY(ce, "GtkLayoutManager", class_GtkLayoutManager_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_GObject, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_GtkCustomLayout(zend_class_entry *class_entry_GtkLayoutManager)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "GtkCustomLayout", class_GtkCustomLayout_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_GtkLayoutManager, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

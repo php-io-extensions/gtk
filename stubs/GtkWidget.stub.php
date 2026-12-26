@@ -42,6 +42,13 @@ enum GtkOverflow: int
     case HIDDEN = 1;
 }
 
+enum GtkSizeRequestMode: int
+{
+    case HEIGHT_FOR_WIDTH = 0;
+    case WIDTH_FOR_HEIGHT = 1;
+    case CONSTANT_SIZE = 2;
+}
+
 enum GtkSelectionMode: int
 {
     case NONE = 0;
@@ -219,6 +226,11 @@ class GtkWidget extends GObject implements GtkConstraintTarget
 
     /** @return array{minimum: int, natural: int, minimumBaseline: int, naturalBaseline: int} */
     public function measure(GtkOrientation $orientation, int $forSize): array {}
+
+    public function getRequestMode(): GtkSizeRequestMode {}
+
+    /** gtk_widget_size_allocate(): places a child in its parent's coordinates, for a parent's own layout to call; $baseline -1 = none. */
+    public function sizeAllocate(GdkRectangle $allocation, int $baseline): void {}
 
     /** gtk_widget_get_native(): the GtkNative ancestor (a window or popover), boxed as its widget class */
     public function getNative(): ?GtkNative {}

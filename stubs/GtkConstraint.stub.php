@@ -40,6 +40,25 @@ enum GtkConstraintStrength: int
  */
 class GtkLayoutManager extends GObject
 {
+    /** gtk_layout_manager_layout_changed(): queues a resize of the widget using the layout manager. */
+    public function layoutChanged(): void {}
+}
+
+/**
+ * GtkCustomLayout: a layout manager whose three functions are the caller's.
+ *
+ * @not-serializable
+ */
+class GtkCustomLayout extends GtkLayoutManager
+{
+    /**
+     * gtk_custom_layout_new()
+     *
+     * @param callable|null $requestMode called as $requestMode(GtkWidget $widget): GtkSizeRequestMode; null leaves the choice to GTK
+     * @param callable $measure called as $measure(GtkWidget $widget, GtkOrientation $orientation, int $forSize, int &$minimum, int &$natural, int &$minimumBaseline, int &$naturalBaseline): void
+     * @param callable $allocate called as $allocate(GtkWidget $widget, int $width, int $height, int $baseline): void; it allocates the widget's children
+     */
+    public static function new(?callable $requestMode, callable $measure, callable $allocate): GtkCustomLayout {}
 }
 
 /**

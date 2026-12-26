@@ -56,6 +56,16 @@ class GtkLabel extends GtkWidget
 
     public function setLines(int $lines): void {}
 
+    public function getWidthChars(): int {}
+
+    /** gtk_label_set_width_chars(): the least width in characters; -1 = unset */
+    public function setWidthChars(int $nChars): void {}
+
+    public function getMaxWidthChars(): int {}
+
+    /** gtk_label_set_max_width_chars(): the most width asked for in characters; -1 = unset */
+    public function setMaxWidthChars(int $nChars): void {}
+
     public function getXalign(): float {}
 
     public function setXalign(float $xalign): void {}
@@ -78,6 +88,8 @@ class GtkLabel extends GtkWidget
  */
 class GtkButton extends GtkWidget
 {
+    public static function new(): GtkButton {}
+
     /** gtk_button_new_with_label() */
     public static function newWithLabel(string $label): GtkButton {}
 
@@ -146,8 +158,8 @@ class GtkScrollbar extends GtkWidget
  */
 class GtkLinkButton extends GtkButton
 {
-    /** gtk_link_button_new(): the URI is the label too. */
-    public static function new(string $uri): GtkLinkButton {}
+    /** gtk_link_button_new(): the URI is the label too. The empty default is PHP's: GtkButton::new() takes no argument, so one must be optional here. */
+    public static function new(string $uri = ''): GtkLinkButton {}
 
     /** gtk_link_button_new_with_label(). The null default is PHP's: GtkButton::newWithLabel() takes one argument, so a second must be optional here. */
     public static function newWithLabel(string $uri, ?string $label = null): GtkLinkButton {}
@@ -219,6 +231,8 @@ class GtkSwitch extends GtkWidget
  */
 class GtkToggleButton extends GtkButton
 {
+    public static function new(): GtkToggleButton {}
+
     /** gtk_toggle_button_new_with_label() */
     public static function newWithLabel(string $label): GtkToggleButton {}
 
@@ -274,6 +288,16 @@ interface GtkEditable
     public function getEditable(): bool;
 
     public function setEditable(bool $isEditable): void;
+
+    public function getWidthChars(): int;
+
+    /** gtk_editable_set_width_chars(): the least width in characters; -1 = unset */
+    public function setWidthChars(int $nChars): void;
+
+    public function getMaxWidthChars(): int;
+
+    /** gtk_editable_set_max_width_chars(): the most width asked for in characters; -1 = unset */
+    public function setMaxWidthChars(int $nChars): void;
 }
 
 /**

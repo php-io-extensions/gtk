@@ -92,33 +92,6 @@ it('shows a texture in a picture, lets it shrink, and clears it', function (): v
         ->and($picture->getScaleFactor())->toBeGreaterThanOrEqual(1);
 });
 
-it('builds a memory texture from an address', function () {
-    $buffer = new FbBuffer(new FbFormat(FB_LAYOUT_RGBA8888, channelOrder: FB_CHANNELS_RGBA), 4, 2);
-
-    $texture = GdkMemoryTexture::new(4, 2, GdkMemoryFormat::R8G8B8X8, GBytes::new($buffer->pointer(), $buffer->size()), 16);
-
-    expect([$texture->getWidth(), $texture->getHeight()])->toBe([4, 2]);
-})->skip(! class_exists(FbBuffer::class), 'needs ext-fb for a native address');
-
-it('builds an updated texture from an address and a damage region', function () {
-    $buffer = new FbBuffer(new FbFormat(FB_LAYOUT_RGBA8888, channelOrder: FB_CHANNELS_RGBA), 4, 2);
-    $first = GdkMemoryTexture::new(4, 2, GdkMemoryFormat::R8G8B8X8, GBytes::new($buffer->pointer(), $buffer->size()), 16);
-    $buffer->set(1, 1, 0xFF0000FF);
-
-    $builder = GdkMemoryTextureBuilder::new();
-    $builder->setBytes(GBytes::new($buffer->pointer(), $buffer->size()));
-    $builder->setWidth(4);
-    $builder->setHeight(2);
-    $builder->setFormat(GdkMemoryFormat::R8G8B8X8);
-    $builder->setStride(16);
-    $builder->setUpdateTexture($first);
-    $builder->setUpdateRegion(CairoRegion::createRectangle(new GdkRectangle(1, 1, 1, 1)));
-    $next = $builder->build();
-
-    expect($next)->toBeInstanceOf(GdkTexture::class)
-        ->and([$next->getWidth(), $next->getHeight()])->toBe([4, 2]);
-})->skip(! class_exists(FbBuffer::class) || gtk_get_minor_version() < 16, 'needs ext-fb and GTK 4.16');
-
 it('builds an updated texture from a damage region, its setters returning nothing as natively', function () {
     gtk_init();
     $first = GdkMemoryTexture::new(4, 2, GdkMemoryFormat::R8G8B8X8, gbytes(str_repeat("\x00", 32)), 16);

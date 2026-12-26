@@ -5,7 +5,7 @@ description: Sources, signal handlers, async callbacks and destroy notifies that
 resource: src/runtime.c
 tags: [gtk, glib, callbacks, lifetime, glue]
 status: draft
-generated: { by: Codex, at: 2026-12-20T20:35:00Z }
+generated: { by: claude-opus/5.6, at: 2026-12-24T15:00:00Z }
 sources:
   - id: runtime
     resource: src/runtime.c
@@ -19,7 +19,7 @@ sources:
 
 `phpgtk_callout` = persistent record: PHP callable, refcount, owner thread, and what to detach (source id, or instance + handler id).[^runtime] GLib holds the one base reference: a source's `GDestroyNotify`, a closure's finalize notifier, an async call's completion, or a texture's destroy notify releases it. So a source or handler keeps working after PHP drops every handle, until GLib removes it.
 
-Trampolines forward only. Sources (`g_timeout_add`, `g_idle_add`, `g_unix_fd_add`): the callable's truthiness is the gboolean return (`G_SOURCE_CONTINUE` keeps the source). Signals: `g_closure_new_simple` + a marshaller that boxes each param GValue, calls PHP, and writes the result into the return GValue. `GtkUriLauncher::launch`: `(source, result)` boxed; a null callable is GIO's fire and forget, with no record. `GdkDmabufTextureBuilder::build`: the destroy callable runs once when GTK finalizes the texture, never when the build failed. `GtkTreeListModel::new`: the create func gets the item boxed; a returned GListModel goes to GTK with a new reference, anything else (null, another value, a throw) is NULL; `user_destroy` releases the record when the model is finalized.[^module]
+Trampolines forward only. Sources (`g_timeout_add`, `g_idle_add`, `g_unix_fd_add`): the callable's truthiness is the gboolean return (`G_SOURCE_CONTINUE` keeps the source). Signals: `g_closure_new_simple` + a marshaller that boxes each param GValue, calls PHP, and writes the result into the return GValue. `GtkUriLauncher::launch`: `(source, result)` boxed; a null callable is GIO's fire and forget, with no record. `GdkDmabufTextureBuilder::build`: the destroy callable runs once when GTK finalizes the texture, never when the build failed. `GtkTreeListModel::new`: the create func gets the item boxed; a returned GListModel goes to GTK with a new reference, anything else (null, another value, a throw) is NULL; `user_destroy` releases the record when the model is finalized. `GtkCustomLayout::new`: its three functions get no user data, so the layout manager holds each record as object data and the trampoline finds it through the widget; the measure function's four int out-parameters are PHP references, written back unless it threw; the records are released when the layout manager is finalized.[^module]
 
 Off-thread: every trampoline asks `phpgtk_callout_foreign` first. A dispatch or release on a thread other than the record's owner is dropped (site `callout-owner-thread`: it would run PHP on another thread's engine).
 

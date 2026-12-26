@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: d4ce08aa2bba916a2c633e12ce91b863fb5e2c56 */
+ * Stub hash: 12544ca536e645d037b716c99125d94d30b70107 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkLabel_new, 0, 1, GtkLabel, 0)
 	ZEND_ARG_TYPE_INFO(0, str, IS_STRING, 1)
@@ -30,6 +30,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkLabel_setLines, 0, 1, I
 	ZEND_ARG_TYPE_INFO(0, lines, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+#define arginfo_class_GtkLabel_getWidthChars arginfo_class_GtkLabel_getLines
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkLabel_setWidthChars, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, nChars, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_GtkLabel_getMaxWidthChars arginfo_class_GtkLabel_getLines
+
+#define arginfo_class_GtkLabel_setMaxWidthChars arginfo_class_GtkLabel_setWidthChars
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkLabel_getXalign, 0, 0, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
@@ -50,6 +60,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkLabel_setUseMarkup, 0, 
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkLabel_getCurrentUri, 0, 0, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkButton_new, 0, 0, GtkButton, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkButton_newWithLabel, 0, 1, GtkButton, 0)
@@ -113,8 +126,8 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkScrollbar_getAdjustment, 0, 0, GtkAdjustment, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkLinkButton_new, 0, 1, GtkLinkButton, 0)
-	ZEND_ARG_TYPE_INFO(0, uri, IS_STRING, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkLinkButton_new, 0, 0, GtkLinkButton, 0)
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, uri, IS_STRING, 0, "\'\'")
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkLinkButton_newWithLabel, 0, 1, GtkLinkButton, 0)
@@ -177,6 +190,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkSwitch_setActive, 0, 1,
 	ZEND_ARG_TYPE_INFO(0, isActive, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkToggleButton_new, 0, 0, GtkToggleButton, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkToggleButton_newWithLabel, 0, 1, GtkToggleButton, 0)
 	ZEND_ARG_TYPE_INFO(0, label, IS_STRING, 0)
 ZEND_END_ARG_INFO()
@@ -220,6 +236,14 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkEditable_setEditable, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, isEditable, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_class_GtkEditable_getWidthChars arginfo_class_GtkLabel_getLines
+
+#define arginfo_class_GtkEditable_setWidthChars arginfo_class_GtkLabel_setWidthChars
+
+#define arginfo_class_GtkEditable_getMaxWidthChars arginfo_class_GtkLabel_getLines
+
+#define arginfo_class_GtkEditable_setMaxWidthChars arginfo_class_GtkLabel_setWidthChars
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkEntry_new, 0, 0, GtkEntry, 0)
 ZEND_END_ARG_INFO()
@@ -635,6 +659,10 @@ ZEND_METHOD(GtkLabel, setWrap);
 ZEND_METHOD(GtkLabel, setEllipsize);
 ZEND_METHOD(GtkLabel, getLines);
 ZEND_METHOD(GtkLabel, setLines);
+ZEND_METHOD(GtkLabel, getWidthChars);
+ZEND_METHOD(GtkLabel, setWidthChars);
+ZEND_METHOD(GtkLabel, getMaxWidthChars);
+ZEND_METHOD(GtkLabel, setMaxWidthChars);
 ZEND_METHOD(GtkLabel, getXalign);
 ZEND_METHOD(GtkLabel, setXalign);
 ZEND_METHOD(GtkLabel, setJustify);
@@ -642,6 +670,7 @@ ZEND_METHOD(GtkLabel, setMarkup);
 ZEND_METHOD(GtkLabel, getUseMarkup);
 ZEND_METHOD(GtkLabel, setUseMarkup);
 ZEND_METHOD(GtkLabel, getCurrentUri);
+ZEND_METHOD(GtkButton, new);
 ZEND_METHOD(GtkButton, newWithLabel);
 ZEND_METHOD(GtkButton, getLabel);
 ZEND_METHOD(GtkButton, setLabel);
@@ -682,6 +711,7 @@ ZEND_METHOD(GtkCheckButton, setLabel);
 ZEND_METHOD(GtkSwitch, new);
 ZEND_METHOD(GtkSwitch, getActive);
 ZEND_METHOD(GtkSwitch, setActive);
+ZEND_METHOD(GtkToggleButton, new);
 ZEND_METHOD(GtkToggleButton, newWithLabel);
 ZEND_METHOD(GtkToggleButton, getActive);
 ZEND_METHOD(GtkToggleButton, setActive);
@@ -831,6 +861,10 @@ static const zend_function_entry class_GtkLabel_methods[] = {
 	ZEND_ME(GtkLabel, setEllipsize, arginfo_class_GtkLabel_setEllipsize, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkLabel, getLines, arginfo_class_GtkLabel_getLines, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkLabel, setLines, arginfo_class_GtkLabel_setLines, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkLabel, getWidthChars, arginfo_class_GtkLabel_getWidthChars, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkLabel, setWidthChars, arginfo_class_GtkLabel_setWidthChars, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkLabel, getMaxWidthChars, arginfo_class_GtkLabel_getMaxWidthChars, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkLabel, setMaxWidthChars, arginfo_class_GtkLabel_setMaxWidthChars, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkLabel, getXalign, arginfo_class_GtkLabel_getXalign, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkLabel, setXalign, arginfo_class_GtkLabel_setXalign, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkLabel, setJustify, arginfo_class_GtkLabel_setJustify, ZEND_ACC_PUBLIC)
@@ -842,6 +876,7 @@ static const zend_function_entry class_GtkLabel_methods[] = {
 };
 
 static const zend_function_entry class_GtkButton_methods[] = {
+	ZEND_ME(GtkButton, new, arginfo_class_GtkButton_new, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GtkButton, newWithLabel, arginfo_class_GtkButton_newWithLabel, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GtkButton, getLabel, arginfo_class_GtkButton_getLabel, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkButton, setLabel, arginfo_class_GtkButton_setLabel, ZEND_ACC_PUBLIC)
@@ -910,6 +945,7 @@ static const zend_function_entry class_GtkSwitch_methods[] = {
 };
 
 static const zend_function_entry class_GtkToggleButton_methods[] = {
+	ZEND_ME(GtkToggleButton, new, arginfo_class_GtkToggleButton_new, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GtkToggleButton, newWithLabel, arginfo_class_GtkToggleButton_newWithLabel, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GtkToggleButton, getActive, arginfo_class_GtkToggleButton_getActive, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkToggleButton, setActive, arginfo_class_GtkToggleButton_setActive, ZEND_ACC_PUBLIC)
@@ -937,6 +973,10 @@ static const zend_function_entry class_GtkEntryBuffer_methods[] = {
 static const zend_function_entry class_GtkEditable_methods[] = {
 	ZEND_RAW_FENTRY("getEditable", NULL, arginfo_class_GtkEditable_getEditable, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
 	ZEND_RAW_FENTRY("setEditable", NULL, arginfo_class_GtkEditable_setEditable, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("getWidthChars", NULL, arginfo_class_GtkEditable_getWidthChars, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("setWidthChars", NULL, arginfo_class_GtkEditable_setWidthChars, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("getMaxWidthChars", NULL, arginfo_class_GtkEditable_getMaxWidthChars, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("setMaxWidthChars", NULL, arginfo_class_GtkEditable_setMaxWidthChars, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
 	ZEND_FE_END
 };
 

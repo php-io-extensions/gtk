@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: f45f8879aa28e1af43d2b5acdee05094c1635160 */
+ * Stub hash: bd17dad42b04be189c0e97e71af7371e9db64985 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_GraphenePoint___construct, 0, 0, 2)
 	ZEND_ARG_TYPE_INFO(0, x, IS_DOUBLE, 0)
@@ -180,6 +180,14 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkWidget_measure, 0, 2, IS_ARRAY, 0)
 	ZEND_ARG_OBJ_INFO(0, orientation, GtkOrientation, 0)
 	ZEND_ARG_TYPE_INFO(0, forSize, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkWidget_getRequestMode, 0, 0, GtkSizeRequestMode, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkWidget_sizeAllocate, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, allocation, GdkRectangle, 0)
+	ZEND_ARG_TYPE_INFO(0, baseline, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkWidget_getNative, 0, 0, GtkNative, 1)
@@ -510,6 +518,8 @@ ZEND_METHOD(GtkWidget, computePoint);
 ZEND_METHOD(GtkWidget, pick);
 ZEND_METHOD(GtkWidget, hasCssClass);
 ZEND_METHOD(GtkWidget, measure);
+ZEND_METHOD(GtkWidget, getRequestMode);
+ZEND_METHOD(GtkWidget, sizeAllocate);
 ZEND_METHOD(GtkWidget, getNative);
 ZEND_METHOD(GtkWidget, computeBounds);
 ZEND_METHOD(GtkWidget, getFirstChild);
@@ -662,6 +672,8 @@ static const zend_function_entry class_GtkWidget_methods[] = {
 	ZEND_ME(GtkWidget, pick, arginfo_class_GtkWidget_pick, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkWidget, hasCssClass, arginfo_class_GtkWidget_hasCssClass, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkWidget, measure, arginfo_class_GtkWidget_measure, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkWidget, getRequestMode, arginfo_class_GtkWidget_getRequestMode, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkWidget, sizeAllocate, arginfo_class_GtkWidget_sizeAllocate, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkWidget, getNative, arginfo_class_GtkWidget_getNative, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkWidget, computeBounds, arginfo_class_GtkWidget_computeBounds, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkWidget, getFirstChild, arginfo_class_GtkWidget_getFirstChild, ZEND_ACC_PUBLIC)
@@ -910,6 +922,25 @@ static zend_class_entry *register_class_GtkOverflow(void)
 	zval enum_case_HIDDEN_value;
 	ZVAL_LONG(&enum_case_HIDDEN_value, 1);
 	zend_enum_add_case_cstr(class_entry, "HIDDEN", &enum_case_HIDDEN_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_GtkSizeRequestMode(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("GtkSizeRequestMode", IS_LONG, NULL);
+
+	zval enum_case_HEIGHT_FOR_WIDTH_value;
+	ZVAL_LONG(&enum_case_HEIGHT_FOR_WIDTH_value, 0);
+	zend_enum_add_case_cstr(class_entry, "HEIGHT_FOR_WIDTH", &enum_case_HEIGHT_FOR_WIDTH_value);
+
+	zval enum_case_WIDTH_FOR_HEIGHT_value;
+	ZVAL_LONG(&enum_case_WIDTH_FOR_HEIGHT_value, 1);
+	zend_enum_add_case_cstr(class_entry, "WIDTH_FOR_HEIGHT", &enum_case_WIDTH_FOR_HEIGHT_value);
+
+	zval enum_case_CONSTANT_SIZE_value;
+	ZVAL_LONG(&enum_case_CONSTANT_SIZE_value, 2);
+	zend_enum_add_case_cstr(class_entry, "CONSTANT_SIZE", &enum_case_CONSTANT_SIZE_value);
 
 	return class_entry;
 }

@@ -25,6 +25,7 @@ zend_class_entry *phpgtk_ce_GtkApplication;
 zend_class_entry *phpgtk_ce_GMainContext;
 zend_class_entry *phpgtk_ce_GtkOrientation;
 zend_class_entry *phpgtk_ce_GtkAlign;
+zend_class_entry *phpgtk_ce_GtkSizeRequestMode;
 zend_class_entry *phpgtk_ce_GtkWidget;
 zend_class_entry *phpgtk_ce_GtkEventController;
 zend_class_entry *phpgtk_ce_GtkEventControllerKey;

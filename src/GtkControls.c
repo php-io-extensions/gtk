@@ -3,10 +3,18 @@
 
 ZEND_METHOD(GtkEditable, getEditable);
 ZEND_METHOD(GtkEditable, setEditable);
+ZEND_METHOD(GtkEditable, getWidthChars);
+ZEND_METHOD(GtkEditable, setWidthChars);
+ZEND_METHOD(GtkEditable, getMaxWidthChars);
+ZEND_METHOD(GtkEditable, setMaxWidthChars);
 
 static const phpgtk_interface_method phpgtk_GtkEditable_bodies[] = {
 	{"getEditable", zim_GtkEditable_getEditable},
 	{"setEditable", zim_GtkEditable_setEditable},
+	{"getWidthChars", zim_GtkEditable_getWidthChars},
+	{"setWidthChars", zim_GtkEditable_setWidthChars},
+	{"getMaxWidthChars", zim_GtkEditable_getMaxWidthChars},
+	{"setMaxWidthChars", zim_GtkEditable_setMaxWidthChars},
 	{NULL, NULL},
 };
 
@@ -111,6 +119,22 @@ ZEND_METHOD(klass, name) \
 	call(THIS(cast), value); \
 }
 
+#define PHPGTK_GET_INT(klass, name, cast, call) \
+ZEND_METHOD(klass, name) { ZEND_PARSE_PARAMETERS_NONE(); RETURN_LONG((zend_long) call(THIS(cast))); }
+
+#define PHPGTK_SET_INT(klass, name, cast, call) \
+ZEND_METHOD(klass, name) \
+{ \
+	zend_long value; \
+	ZEND_PARSE_PARAMETERS_START(1, 1) \
+		Z_PARAM_LONG(value) \
+	ZEND_PARSE_PARAMETERS_END(); \
+	if (!phpgtk_long_in_range(value, G_MININT, G_MAXINT, 1)) { \
+		RETURN_THROWS(); \
+	} \
+	call(THIS(cast), (int) value); \
+}
+
 #define PHPGTK_SET_ENUM(klass, name, cast, call, enum_ce, native) \
 ZEND_METHOD(klass, name) \
 { \
@@ -189,6 +213,10 @@ ZEND_METHOD(GtkLabel, setLines)
 
 	gtk_label_set_lines(THIS(GTK_LABEL), (int) lines);
 }
+PHPGTK_GET_INT(GtkLabel, getWidthChars, GTK_LABEL, gtk_label_get_width_chars)
+PHPGTK_SET_INT(GtkLabel, setWidthChars, GTK_LABEL, gtk_label_set_width_chars)
+PHPGTK_GET_INT(GtkLabel, getMaxWidthChars, GTK_LABEL, gtk_label_get_max_width_chars)
+PHPGTK_SET_INT(GtkLabel, setMaxWidthChars, GTK_LABEL, gtk_label_set_max_width_chars)
 PHPGTK_GET_DOUBLE(GtkLabel, getXalign, GTK_LABEL, gtk_label_get_xalign)
 PHPGTK_SET_DOUBLE(GtkLabel, setXalign, GTK_LABEL, gtk_label_set_xalign)
 PHPGTK_SET_ENUM(GtkLabel, setJustify, GTK_LABEL, gtk_label_set_justify, phpgtk_ce_GtkJustification, GtkJustification)
@@ -209,6 +237,7 @@ PHPGTK_GET_STRING(GtkLabel, getCurrentUri, GTK_LABEL, gtk_label_get_current_uri)
 
 /* ---- GtkButton --------------------------------------------------------- */
 
+PHPGTK_NEW_PLAIN(GtkButton, gtk_button_new) /* binding:gtk-initialized-button */
 PHPGTK_NEW_WITH_LABEL(GtkButton, gtk_button_new_with_label)
 PHPGTK_GET_STRING(GtkButton, getLabel, GTK_BUTTON, gtk_button_get_label)
 PHPGTK_SET_STRING(GtkButton, setLabel, GTK_BUTTON, gtk_button_set_label)
@@ -381,15 +410,16 @@ ZEND_METHOD(GtkScrollbar, getAdjustment)
 
 ZEND_METHOD(GtkLinkButton, new)
 {
-	zend_string *uri;
+	zend_string *uri = NULL;
 
-	ZEND_PARSE_PARAMETERS_START(1, 1)
+	ZEND_PARSE_PARAMETERS_START(0, 1)
+		Z_PARAM_OPTIONAL
 		Z_PARAM_STR(uri)
 	ZEND_PARSE_PARAMETERS_END();
 	PHPGTK_REQUIRE_MAIN_THREAD();
 	PHPGTK_REQUIRE_INITIALIZED();
 
-	phpgtk_box_gobject(return_value, gtk_link_button_new(ZSTR_VAL(uri)));
+	phpgtk_box_gobject(return_value, gtk_link_button_new(uri != NULL ? ZSTR_VAL(uri) : ""));
 }
 
 ZEND_METHOD(GtkLinkButton, newWithLabel)
@@ -429,6 +459,7 @@ PHPGTK_SET_BOOL(GtkSwitch, setActive, GTK_SWITCH, gtk_switch_set_active)
 
 /* ---- GtkToggleButton --------------------------------------------------- */
 
+PHPGTK_NEW_PLAIN(GtkToggleButton, gtk_toggle_button_new) /* binding:gtk-initialized-toggle-button */
 PHPGTK_NEW_WITH_LABEL(GtkToggleButton, gtk_toggle_button_new_with_label)
 PHPGTK_GET_BOOL(GtkToggleButton, getActive, GTK_TOGGLE_BUTTON, gtk_toggle_button_get_active)
 PHPGTK_SET_BOOL(GtkToggleButton, setActive, GTK_TOGGLE_BUTTON, gtk_toggle_button_set_active)
@@ -587,6 +618,10 @@ ZEND_METHOD(GtkEntry, setIconFromIconName)
 /* Registered with the interface: GtkEntry inherits it. */
 PHPGTK_GET_BOOL(GtkEditable, getEditable, GTK_EDITABLE, gtk_editable_get_editable)
 PHPGTK_SET_BOOL(GtkEditable, setEditable, GTK_EDITABLE, gtk_editable_set_editable)
+PHPGTK_GET_INT(GtkEditable, getWidthChars, GTK_EDITABLE, gtk_editable_get_width_chars)
+PHPGTK_SET_INT(GtkEditable, setWidthChars, GTK_EDITABLE, gtk_editable_set_width_chars)
+PHPGTK_GET_INT(GtkEditable, getMaxWidthChars, GTK_EDITABLE, gtk_editable_get_max_width_chars)
+PHPGTK_SET_INT(GtkEditable, setMaxWidthChars, GTK_EDITABLE, gtk_editable_set_max_width_chars)
 
 /* ---- GtkTextBuffer ----------------------------------------------------- */
 

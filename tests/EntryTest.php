@@ -40,6 +40,31 @@ it('draws an entry with or without its frame', function (): void {
     expect($entry->getHasFrame())->toBeTrue();
 });
 
+it('sizes an entry and a label by a count of characters', function (): void {
+    foreach ([GtkEntry::new(), GtkLabel::new('text')] as $widget) {
+        expect($widget->getWidthChars())->toBe(-1)
+            ->and($widget->getMaxWidthChars())->toBe(-1);
+
+        $widget->setWidthChars(4);
+        $widget->setMaxWidthChars(12);
+        $narrow = $widget->measure(GtkOrientation::HORIZONTAL, -1)['minimum'];
+
+        $widget->setWidthChars(40);
+        $widget->setMaxWidthChars(40);
+        expect($widget->getWidthChars())->toBe(40)
+            ->and($widget->getMaxWidthChars())->toBe(40)
+            ->and($widget->measure(GtkOrientation::HORIZONTAL, -1)['minimum'])->toBeGreaterThan($narrow)
+            ->and(fn () => $widget->setWidthChars(2 ** 31))->toThrow(SIGNED_INT_OVERFLOW);
+    }
+});
+
+it('makes each kind of button with nothing in it', function (): void {
+    expect(GtkButton::new()->getChild())->toBeNull()
+        ->and(GtkToggleButton::new())->toBeInstanceOf(GtkToggleButton::class)
+        ->and(GtkToggleButton::new()->getChild())->toBeNull()
+        ->and(GtkLinkButton::new('https://php.net')->getUri())->toBe('https://php.net');
+});
+
 it('limits an entry to its max length, truncating longer text, and clamps the limit as GTK does', function (): void {
     $entry = GtkEntry::new();
     $entry->getBuffer()->setText('abcdef', -1);

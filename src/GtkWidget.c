@@ -38,6 +38,7 @@ void phpgtk_register_GtkWidget(void)
 	phpgtk_ce_GtkAlign = register_class_GtkAlign();
 	phpgtk_ce_GtkDirectionType = register_class_GtkDirectionType();
 	phpgtk_ce_GtkOverflow = register_class_GtkOverflow();
+	phpgtk_ce_GtkSizeRequestMode = register_class_GtkSizeRequestMode();
 	phpgtk_ce_GtkSelectionMode = register_class_GtkSelectionMode();
 	phpgtk_ce_GraphenePoint = register_class_GraphenePoint();
 	phpgtk_ce_GrapheneSize = register_class_GrapheneSize();
@@ -629,6 +630,33 @@ ZEND_METHOD(GtkWidget, measure)
 	add_assoc_long(return_value, "natural", natural);
 	add_assoc_long(return_value, "minimumBaseline", minimum_baseline);
 	add_assoc_long(return_value, "naturalBaseline", natural_baseline);
+}
+
+ZEND_METHOD(GtkWidget, getRequestMode)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPGTK_REQUIRE_MAIN_THREAD();
+
+	phpgtk_return_enum(return_value, phpgtk_ce_GtkSizeRequestMode, (zend_long) gtk_widget_get_request_mode(THIS_WIDGET));
+}
+
+ZEND_METHOD(GtkWidget, sizeAllocate)
+{
+	zend_object *allocation;
+	zend_long baseline;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(allocation, phpgtk_ce_GdkRectangle)
+		Z_PARAM_LONG(baseline)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPGTK_REQUIRE_MAIN_THREAD();
+
+	if (!phpgtk_long_in_range(baseline, G_MININT, G_MAXINT, 2)) {
+		RETURN_THROWS();
+	}
+
+	GtkAllocation rectangle = phpgtk_rectangle_from(allocation);
+	gtk_widget_size_allocate(THIS_WIDGET, &rectangle, (int) baseline);
 }
 
 ZEND_METHOD(GtkWidget, getNative)

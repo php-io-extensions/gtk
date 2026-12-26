@@ -43,6 +43,8 @@
         "gtk-initialized-flow-box": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/InitializedTest.php"},
         "gtk-initialized-flow-box-child": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/InitializedTest.php"},
         "gtk-initialized-image": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/InitializedTest.php"},
+        "gtk-initialized-button": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/InitializedTest.php"},
+        "gtk-initialized-toggle-button": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/InitializedTest.php"},
         "gtk-version-4-14": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/VersionGateTest.php"},
         "gtk-version-4-14-dmabuf-builder": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/VersionGateTest.php"},
         "gtk-version-4-16": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/VersionGateTest.php"},
@@ -65,6 +67,7 @@
         "gsettings-key-in-schema-string": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/GSettingsKeyInSchemaTest.php"}
     },
     "typemap": {
+        "GtkAllocation": ["GdkRectangle"],
         "GType": ["string"],
         "gint64": ["float"],
         "guint64": ["string"],

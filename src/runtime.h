@@ -103,6 +103,7 @@ extern zend_class_entry *phpgtk_ce_GtkTextTagTable;
 extern zend_class_entry *phpgtk_ce_GtkAdjustment;
 extern zend_class_entry *phpgtk_ce_GtkOrientation;
 extern zend_class_entry *phpgtk_ce_GtkAlign;
+extern zend_class_entry *phpgtk_ce_GtkSizeRequestMode;
 extern zend_class_entry *phpgtk_ce_GtkWidget;
 extern zend_class_entry *phpgtk_ce_GtkEventController;
 extern zend_class_entry *phpgtk_ce_GtkEventControllerKey;

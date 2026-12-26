@@ -123,7 +123,7 @@ it('makes a popover with a child, no autohide and a position, shown under an ent
     $entry = GtkEntry::new();
     $window->setChild($entry);
     $popover = GtkPopover::new();
-    $label = GtkLabel::new('/Users/angel');
+    $label = GtkLabel::new('/usr/bin');
 
     $popover->setChild($label);
     $popover->setAutohide(false);

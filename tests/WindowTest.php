@@ -151,14 +151,16 @@ it('grabs focus into an entry, whose GtkText the window then names as its focus'
             $ctx->iteration(false);
             usleep(1000);
         }
-        $seen = [$grabbed, $focus->typeName(), $window->isActive(), $focus->hasFocus(), $entry->hasFocus()];
+        // Whether the window system made this window the active one is not GTK's to decide: the
+        // window's focus widget is the entry's GtkText either way, and has-focus follows is-active.
+        $seen = [$grabbed, $focus->typeName(), $focus->hasFocus() === $window->isActive(), $entry->hasFocus()];
         $window->destroy();
 
         return $seen;
     PHP);
 
     expect($run['survived'])->toBeTrue()
-        ->and($run['result'])->toBe([true, 'GtkText', true, true, false]);
+        ->and($run['result'])->toBe([true, 'GtkText', true, false]);
 });
 
 it('moves focus forward and back through a window\'s children', function (): void {

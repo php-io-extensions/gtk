@@ -61,7 +61,7 @@ it('gives a button a child in place of its label, and no frame', function (): vo
 });
 
 it('lists a string list through a list view with single-click activation', function (): void {
-    $strings = GtkStringList::new(['/Users/angel', '/Users/Shared', '/Users/Guest']);
+    $strings = GtkStringList::new(['/usr/bin', '/usr/lib', '/usr/share']);
     $factory = GtkSignalListItemFactory::new();
     $view = GtkListView::new(GtkSingleSelection::new($strings), $factory);
 
