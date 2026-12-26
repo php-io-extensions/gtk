@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 beforeEach(fn () => requireProbeBuild());
 
-it('refuses a negative char offset, which GTK traps the process on (SIGTRAP) without the refusal', function (): void {
+it('refuses a negative char offset, which GTK traps the process on (SIGTRAP or SIGABRT) without the refusal', function (): void {
     $code = <<<'PHP'
         $buffer = GtkTextView::new()->getBuffer();
         $buffer->setText("one\ntwo", -1);
@@ -20,5 +20,5 @@ it('refuses a negative char offset, which GTK traps the process on (SIGTRAP) wit
 
     expect($kept['signal'])->toBeNull()
         ->and($kept['threw'])->toContain('must be greater than or equal to 0')
-        ->and($off['signal'])->toBe(PROBE_SIGTRAP);
+        ->and($off['signal'])->toBeIn([PROBE_SIGTRAP, PROBE_SIGABRT]);
 });

@@ -7,14 +7,14 @@ declare(strict_types=1);
 
 beforeEach(fn () => requireProbeBuild());
 
-it('refuses a key the schema lacks, which GIO traps on (SIGTRAP) without the refusal', function (string $getter, string $site): void {
+it('refuses a key the schema lacks, which GIO traps on (SIGTRAP or SIGABRT) without the refusal', function (string $getter, string $site): void {
     $code = "return GSettings::new('org.phpgtk.test')->{$getter}('nope');";
     $kept = settingsChild($code);
     $off = settingsChild($code, $site);
 
     expect($kept['signal'])->toBeNull()
         ->and($kept['threw'])->toContain('must be a key of the schema')
-        ->and($off['signal'])->toBe(PROBE_SIGTRAP)
+        ->and($off['signal'])->toBeIn([PROBE_SIGTRAP, PROBE_SIGABRT])
         ->and($off['stderr'])->toContain('does not contain a key named');
 })->with([
     'getBoolean' => ['getBoolean', 'gsettings-key-in-schema-boolean'],

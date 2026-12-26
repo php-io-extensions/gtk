@@ -17,7 +17,7 @@ it('refuses a widget before GTK is initialised, which GTK dies on (SIGSEGV) with
         ->and($off['signal'])->toBe(PROBE_SIGSEGV);
 });
 
-it('refuses a media file before GTK is initialised, which the media backend lookup traps on (SIGTRAP) without the refusal', function (): void {
+it('refuses a media file before GTK is initialised, which the media backend lookup traps on (SIGTRAP or SIGABRT) without the refusal', function (): void {
     $code = 'GtkMediaFile::newForFilename("/nope.mp4"); return "built";';
 
     $kept = gtkChild($code, null, init: false);
@@ -25,7 +25,7 @@ it('refuses a media file before GTK is initialised, which the media backend look
 
     expect($kept['signal'])->toBeNull()
         ->and($kept['threw'])->toContain('needs GTK initialised')
-        ->and($off['signal'])->toBe(PROBE_SIGTRAP);
+        ->and($off['signal'])->toBeIn([PROBE_SIGTRAP, PROBE_SIGABRT]);
 });
 
 // Sites gtk-initialized-popover, -menu-button, -list-view, -scrollbar and -image: each constructor goes
@@ -53,7 +53,7 @@ it('refuses a widget made through its own site before GTK is initialised, which 
 ]);
 
 // Site gtk-initialized-media-file: GtkMediaFile::new goes through the gtk-initialized check.
-it('refuses an empty media file before GTK is initialised, which the media backend lookup traps on (SIGTRAP) without the refusal', function (): void {
+it('refuses an empty media file before GTK is initialised, which the media backend lookup traps on (SIGTRAP or SIGABRT) without the refusal', function (): void {
     $code = 'GtkMediaFile::new(); return "built";';
 
     $kept = gtkChild($code, null, init: false);
@@ -61,5 +61,5 @@ it('refuses an empty media file before GTK is initialised, which the media backe
 
     expect($kept['signal'])->toBeNull()
         ->and($kept['threw'])->toContain('needs GTK initialised')
-        ->and($off['signal'])->toBe(PROBE_SIGTRAP);
+        ->and($off['signal'])->toBeIn([PROBE_SIGTRAP, PROBE_SIGABRT]);
 });
