@@ -12,6 +12,7 @@ static zend_class_entry *phpgtk_ce_GtkShortcut;
 static zend_class_entry *phpgtk_ce_GtkShortcutTrigger;
 static zend_class_entry *phpgtk_ce_GtkShortcutAction;
 static zend_class_entry *phpgtk_ce_GtkCallbackAction;
+static zend_class_entry *phpgtk_ce_GtkDropTarget;
 #if GTK_CHECK_VERSION(4, 20, 0)
 static zend_class_entry *phpgtk_ce_GdkScrollRelativeDirection;
 #endif
@@ -53,6 +54,9 @@ void phpgtk_register_GtkEventController(void)
 	PHPGTK_CONTROLLER_CLASS(GtkGestureSingle, phpgtk_ce_GtkGesture);
 	PHPGTK_CONTROLLER_CLASS(GtkGestureClick, phpgtk_ce_GtkGestureSingle);
 	PHPGTK_CONTROLLER_CLASS(GtkGestureLongPress, phpgtk_ce_GtkGestureSingle);
+	PHPGTK_CONTROLLER_CLASS(GtkDropTarget, phpgtk_ce_GtkEventController);
+	/* GDK registers a GType on first use; GtkDropTarget::new() finds this one by name. */
+	g_type_ensure(GDK_TYPE_FILE_LIST);
 
 	phpgtk_ce_GtkShortcutScope = register_class_GtkShortcutScope();
 	phpgtk_ce_GtkShortcutActionFlags = register_class_GtkShortcutActionFlags();
@@ -281,6 +285,40 @@ ZEND_METHOD(GtkEventControllerScroll, getUnit)
 	ZEND_PARSE_PARAMETERS_NONE();
 
 	phpgtk_return_enum(return_value, phpgtk_ce_GdkScrollUnit, gtk_event_controller_scroll_get_unit(THIS(GTK_EVENT_CONTROLLER_SCROLL)));
+}
+
+/* ---- GtkDropTarget ------------------------------------------------------ */
+
+ZEND_METHOD(GtkDropTarget, new)
+{
+	zend_string *type;
+	zend_long actions;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_STR(type)
+		Z_PARAM_LONG(actions)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPGTK_REQUIRE_MAIN_THREAD();
+
+	phpgtk_box_gobject_full(return_value, gtk_drop_target_new(g_type_from_name(ZSTR_VAL(type)), (GdkDragAction) actions));
+}
+
+ZEND_METHOD(GtkDropTarget, getActions)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	RETURN_LONG((zend_long) gtk_drop_target_get_actions(THIS(GTK_DROP_TARGET)));
+}
+
+ZEND_METHOD(GtkDropTarget, setActions)
+{
+	zend_long actions;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(actions)
+	ZEND_PARSE_PARAMETERS_END();
+
+	gtk_drop_target_set_actions(THIS(GTK_DROP_TARGET), (GdkDragAction) actions);
 }
 
 /* ---- GtkGesture --------------------------------------------------------- */

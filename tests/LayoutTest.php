@@ -182,6 +182,8 @@ it('appends notebook pages with tab labels and switches between them', function 
         ->and($notebook->appendPage($two, null))->toBe(1);
     $notebook->setTabLabelText($two, 'Two');
     $notebook->setScrollable(true);
+    $notebook->setTabReorderable($two, true);
+    expect($notebook->getTabReorderable($two))->toBeTrue()->and($notebook->getTabReorderable($one))->toBeFalse();
     $switched = [];
     g_signal_connect($notebook, 'switch-page', function (GtkNotebook $nb, GtkWidget $page, int $num) use (&$switched, $two): void { $switched[] = [$num, $page === $two]; });
     $notebook->setCurrentPage(1);

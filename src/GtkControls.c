@@ -1519,7 +1519,31 @@ ZEND_METHOD(GtkNotebook, getTabLabelText)
 	phpgtk_return_string(return_value, gtk_notebook_get_tab_label_text(THIS(GTK_NOTEBOOK), GTK_WIDGET(PHPGTK_PTR(child))));
 }
 
-PHPGTK_GET_BOOL(GtkNotebook, getShowTabs, GTK_NOTEBOOK, gtk_notebook_get_show_tabs)
+ZEND_METHOD(GtkNotebook, setTabReorderable)
+{
+	zend_object *child;
+	bool reorderable;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(child, phpgtk_ce_GtkWidget)
+		Z_PARAM_BOOL(reorderable)
+	ZEND_PARSE_PARAMETERS_END();
+
+	gtk_notebook_set_tab_reorderable(THIS(GTK_NOTEBOOK), GTK_WIDGET(PHPGTK_PTR(child)), reorderable);
+}
+
+ZEND_METHOD(GtkNotebook, getTabReorderable)
+{
+	zend_object *child;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(child, phpgtk_ce_GtkWidget)
+	ZEND_PARSE_PARAMETERS_END();
+
+	RETURN_BOOL(gtk_notebook_get_tab_reorderable(THIS(GTK_NOTEBOOK), GTK_WIDGET(PHPGTK_PTR(child))));
+}
+
+PHPGTK_GET_BOOL(GtkNotebook, getShowTabs,GTK_NOTEBOOK, gtk_notebook_get_show_tabs)
 PHPGTK_SET_BOOL(GtkNotebook, setShowTabs, GTK_NOTEBOOK, gtk_notebook_set_show_tabs)
 PHPGTK_GET_BOOL(GtkNotebook, getScrollable, GTK_NOTEBOOK, gtk_notebook_get_scrollable)
 PHPGTK_SET_BOOL(GtkNotebook, setScrollable, GTK_NOTEBOOK, gtk_notebook_set_scrollable)

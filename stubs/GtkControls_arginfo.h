@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 12544ca536e645d037b716c99125d94d30b70107 */
+ * Stub hash: cc05d6c751a8aa6887b9db2d3f1a56dfe6b9485b */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkLabel_new, 0, 1, GtkLabel, 0)
 	ZEND_ARG_TYPE_INFO(0, str, IS_STRING, 1)
@@ -618,6 +618,15 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkNotebook_getTabLabelTex
 	ZEND_ARG_OBJ_INFO(0, child, GtkWidget, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkNotebook_setTabReorderable, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, child, GtkWidget, 0)
+	ZEND_ARG_TYPE_INFO(0, reorderable, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkNotebook_getTabReorderable, 0, 1, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_INFO(0, child, GtkWidget, 0)
+ZEND_END_ARG_INFO()
+
 #define arginfo_class_GtkNotebook_getShowTabs arginfo_class_GtkLabel_getWrap
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkNotebook_setShowTabs, 0, 1, IS_VOID, 0)
@@ -840,6 +849,8 @@ ZEND_METHOD(GtkNotebook, setCurrentPage);
 ZEND_METHOD(GtkNotebook, getNthPage);
 ZEND_METHOD(GtkNotebook, setTabLabelText);
 ZEND_METHOD(GtkNotebook, getTabLabelText);
+ZEND_METHOD(GtkNotebook, setTabReorderable);
+ZEND_METHOD(GtkNotebook, getTabReorderable);
 ZEND_METHOD(GtkNotebook, getShowTabs);
 ZEND_METHOD(GtkNotebook, setShowTabs);
 ZEND_METHOD(GtkNotebook, getScrollable);
@@ -1152,6 +1163,8 @@ static const zend_function_entry class_GtkNotebook_methods[] = {
 	ZEND_ME(GtkNotebook, getNthPage, arginfo_class_GtkNotebook_getNthPage, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkNotebook, setTabLabelText, arginfo_class_GtkNotebook_setTabLabelText, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkNotebook, getTabLabelText, arginfo_class_GtkNotebook_getTabLabelText, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkNotebook, setTabReorderable, arginfo_class_GtkNotebook_setTabReorderable, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkNotebook, getTabReorderable, arginfo_class_GtkNotebook_getTabReorderable, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkNotebook, getShowTabs, arginfo_class_GtkNotebook_getShowTabs, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkNotebook, setShowTabs, arginfo_class_GtkNotebook_setShowTabs, ZEND_ACC_PUBLIC)
 	ZEND_ME(GtkNotebook, getScrollable, arginfo_class_GtkNotebook_getScrollable, ZEND_ACC_PUBLIC)

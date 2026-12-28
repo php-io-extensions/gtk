@@ -64,7 +64,7 @@ it('exposes every function, class, enum and method the stubs declare', function 
 });
 
 it('reports its version', function (): void {
-    expect(phpversion('gtk'))->toBe('0.12.1');
+    expect(phpversion('gtk'))->toBe('0.12.2');
 });
 
 it('keeps the native class hierarchy', function (): void {

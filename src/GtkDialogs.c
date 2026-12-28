@@ -10,6 +10,9 @@ void phpgtk_register_GtkDialogs(void)
 	phpgtk_map_gtype("GDaemonFile", phpgtk_ce_GFile);
 	phpgtk_map_gtype("GDummyFile", phpgtk_ce_GFile);
 
+	phpgtk_ce_GdkFileList = register_class_GdkFileList();
+	phpgtk_object_setup(phpgtk_ce_GdkFileList);
+
 	phpgtk_ce_GListStore = register_class_GListStore(phpgtk_ce_GObject, phpgtk_ce_GListModel);
 	phpgtk_object_setup(phpgtk_ce_GListStore);
 	phpgtk_map_gtype("GListStore", phpgtk_ce_GListStore);
@@ -118,6 +121,48 @@ ZEND_METHOD(GFile, getPath)
 	char *path = g_file_get_path(G_FILE(THIS_PTR));
 	phpgtk_return_string(return_value, path);
 	g_free(path);
+}
+
+ZEND_METHOD(GFile, trash)
+{
+	zend_object *cancellable = NULL;
+	GError *error = NULL;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(cancellable, phpgtk_ce_GCancellable)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!g_file_trash(G_FILE(THIS_PTR), cancellable != NULL ? G_CANCELLABLE(PHPGTK_PTR(cancellable)) : NULL, &error)) {
+		phpgtk_throw_gerror(error);
+		g_clear_error(&error);
+		RETURN_THROWS();
+	}
+
+	RETURN_TRUE;
+}
+
+/* ---- GdkFileList ------------------------------------------------------- */
+
+ZEND_METHOD(GdkFileList, __construct)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+}
+
+ZEND_METHOD(GdkFileList, getFiles)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	/* (transfer container): the list is PHP's to free, its files are not. */
+	GSList *files = gdk_file_list_get_files((GdkFileList *) THIS_PTR);
+
+	array_init(return_value);
+	for (GSList *entry = files; entry != NULL; entry = entry->next) {
+		zval file;
+
+		phpgtk_box_gobject(&file, entry->data);
+		add_next_index_zval(return_value, &file);
+	}
+	g_slist_free(files);
 }
 
 /* ---- GListStore -------------------------------------------------------- */

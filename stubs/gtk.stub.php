@@ -202,6 +202,30 @@ const GTK_EVENT_CONTROLLER_SCROLL_BOTH_AXES = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue GDK_ACTION_COPY
+ */
+const GDK_ACTION_COPY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GDK_ACTION_MOVE
+ */
+const GDK_ACTION_MOVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GDK_ACTION_LINK
+ */
+const GDK_ACTION_LINK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GDK_ACTION_ASK
+ */
+const GDK_ACTION_ASK = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue GTK_PICK_DEFAULT
  */
 const GTK_PICK_DEFAULT = UNKNOWN;

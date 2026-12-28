@@ -81,6 +81,7 @@ zend_class_entry *phpgtk_ce_GCancellable;
 zend_class_entry *phpgtk_ce_GAsyncResult;
 zend_class_entry *phpgtk_ce_GtkUriLauncher;
 zend_class_entry *phpgtk_ce_GFile;
+zend_class_entry *phpgtk_ce_GdkFileList;
 zend_class_entry *phpgtk_ce_GListStore;
 zend_class_entry *phpgtk_ce_GdkClipboard;
 zend_class_entry *phpgtk_ce_GtkAlertDialog;

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-28
+
+* **0.12.2**: `GtkDropTarget` (new, get/setActions), `GdkFileList::getFiles()`, `GFile::trash()`, `GtkNotebook::setTabReorderable()` and `getTabReorderable()`, `GDK_ACTION_*`. A GValue inside a GValue reaches a handler as what it holds, so a `drop` handler gets a `GdkFileList` or a string where it got an address. No refusal. `tests/DropTargetTest.php` makes the dropped value through ext-ffi.
+
 ## 2026-12-26
 
 * The suite loads ext-gtk and nothing else. `GLAreaTest` reads the current context through `GdkGLContext::getCurrent()` where it called ext-opengl; the two `TextureTest` tests that took an address from ext-fb and the `GObjectTest` test that took an object from ext-gstreamer are gone, their calls covered by the tests beside them. On macOS GTK 4.24.2: 413 passed with only ext-gtk loaded.

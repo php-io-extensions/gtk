@@ -250,6 +250,24 @@ class GtkGestureClick extends GtkGestureSingle
     public static function new(): GtkGestureClick {}
 }
 
+/**
+ * Its "drop" handler is called with (GtkDropTarget, the dropped value, x, y) and returns whether it took the drop.
+ *
+ * @not-serializable
+ */
+class GtkDropTarget extends GtkEventController
+{
+    /**
+     * @param string $type a GType name GLib has registered, such as 'GdkFileList' or 'gchararray'
+     * @param int $actions GDK_ACTION_* flags
+     */
+    public static function new(string $type, int $actions): GtkDropTarget {}
+
+    public function getActions(): int {}
+
+    public function setActions(int $actions): void {}
+}
+
 enum GtkShortcutScope: int
 {
     case LOCAL = 0;

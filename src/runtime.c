@@ -83,6 +83,9 @@ static void phpgtk_free_object(zend_object *object)
 			case PHPGTK_CONTENT_FORMATS:
 				gdk_content_formats_unref((GdkContentFormats *) intern->ptr);
 				break;
+			case PHPGTK_FILE_LIST:
+				g_boxed_free(GDK_TYPE_FILE_LIST, intern->ptr);
+				break;
 			case PHPGTK_SETTINGS_SCHEMA_SOURCE:
 				g_settings_schema_source_unref((GSettingsSchemaSource *) intern->ptr);
 				break;
@@ -429,6 +432,12 @@ void phpgtk_box_bytes_full(zval *rv, GBytes *bytes)
 	phpgtk_box_new(rv, phpgtk_ce_GBytes, bytes, PHPGTK_BYTES);
 }
 
+/* Takes ownership of the copy handed in: a GdkFileList has no reference count. */
+void phpgtk_box_file_list_full(zval *rv, GdkFileList *files)
+{
+	phpgtk_box_new(rv, phpgtk_ce_GdkFileList, files, PHPGTK_FILE_LIST);
+}
+
 /* Takes ownership of the reference handed in (cairo_region_create() returns a new one). */
 void phpgtk_box_cairo_region_full(zval *rv, cairo_region_t *region)
 {
@@ -718,7 +727,7 @@ bool phpgtk_fd_from_zval(zval *zfd, uint32_t arg_num, int *fd)
 	return false;
 }
 
-/* A signal parameter as PHP sees it: objects, GdkEvents, GParamSpecs, GtkTextIters and GBytes boxed, enums and flags as ints, pointers and other boxed types as addresses. */
+/* A signal parameter as PHP sees it: a GValue in a GValue as what it holds, objects, GdkEvents, GParamSpecs, GtkTextIters, GBytes and GdkFileLists boxed, enums and flags as ints, pointers and other boxed types as addresses. */
 void phpgtk_gvalue_to_zval(zval *rv, const GValue *value)
 {
 	if (G_VALUE_HOLDS(value, GDK_TYPE_EVENT)) {
@@ -747,6 +756,10 @@ void phpgtk_gvalue_to_zval(zval *rv, const GValue *value)
 				phpgtk_box_text_iter(rv, g_value_get_boxed(value));
 			} else if (G_VALUE_TYPE(value) == G_TYPE_BYTES && g_value_get_boxed(value) != NULL) {
 				phpgtk_box_bytes_full(rv, g_bytes_ref(g_value_get_boxed(value)));
+			} else if (G_VALUE_TYPE(value) == GDK_TYPE_FILE_LIST && g_value_get_boxed(value) != NULL) {
+				phpgtk_box_file_list_full(rv, g_value_dup_boxed(value));
+			} else if (G_VALUE_TYPE(value) == G_TYPE_VALUE && g_value_get_boxed(value) != NULL) {
+				phpgtk_gvalue_to_zval(rv, g_value_get_boxed(value));
 			} else {
 				ZVAL_LONG(rv, (zend_long) (uintptr_t) g_value_get_boxed(value));
 			}

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: dccca4d78c52d0570af122d939e65577f87293f9 */
+ * Stub hash: a18b9b17a6cc81f4fd272c99fa3b2f5a2203b75e */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GFile_newForPath, 0, 1, GFile, 0)
 	ZEND_ARG_TYPE_INFO(0, path, IS_STRING, 0)
@@ -10,6 +10,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GFile_newForUri, 0, 1, GFil
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GFile_getPath, 0, 0, IS_STRING, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GFile_trash, 0, 1, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_INFO(0, cancellable, GCancellable, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_GdkFileList___construct, 0, 0, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkFileList_getFiles, 0, 0, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GListStore_new, 0, 1, GListStore, 1)
@@ -36,8 +46,7 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GdkClipboard_getFormats, 0, 0, GdkContentFormats, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_INFO_EX(arginfo_class_GdkContentFormats___construct, 0, 0, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_GdkContentFormats___construct arginfo_class_GdkFileList___construct
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GdkContentFormats_containMimeType, 0, 1, _IS_BOOL, 0)
 	ZEND_ARG_TYPE_INFO(0, mimeType, IS_STRING, 0)
@@ -143,6 +152,9 @@ ZEND_END_ARG_INFO()
 ZEND_METHOD(GFile, newForPath);
 ZEND_METHOD(GFile, newForUri);
 ZEND_METHOD(GFile, getPath);
+ZEND_METHOD(GFile, trash);
+ZEND_METHOD(GdkFileList, __construct);
+ZEND_METHOD(GdkFileList, getFiles);
 ZEND_METHOD(GListStore, new);
 ZEND_METHOD(GListStore, append);
 ZEND_METHOD(GdkClipboard, setText);
@@ -186,6 +198,13 @@ static const zend_function_entry class_GFile_methods[] = {
 	ZEND_ME(GFile, newForPath, arginfo_class_GFile_newForPath, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GFile, newForUri, arginfo_class_GFile_newForUri, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(GFile, getPath, arginfo_class_GFile_getPath, ZEND_ACC_PUBLIC)
+	ZEND_ME(GFile, trash, arginfo_class_GFile_trash, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_GdkFileList_methods[] = {
+	ZEND_ME(GdkFileList, __construct, arginfo_class_GdkFileList___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(GdkFileList, getFiles, arginfo_class_GdkFileList_getFiles, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -261,6 +280,16 @@ static zend_class_entry *register_class_GFile(zend_class_entry *class_entry_GObj
 
 	INIT_CLASS_ENTRY(ce, "GFile", class_GFile_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_GObject, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_GdkFileList(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "GdkFileList", class_GdkFileList_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: bf84f02f93981857348aad0e8d34a4c37ff588f4 */
+ * Stub hash: b2af6c4704761bc1441cd9d33d7f39d2248a705a */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GdkEvent_getEventType, 0, 0, GdkEventType, 0)
 ZEND_END_ARG_INFO()
@@ -108,6 +108,17 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkGestureClick_new, 0, 0, GtkGestureClick, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkDropTarget_new, 0, 2, GtkDropTarget, 0)
+	ZEND_ARG_TYPE_INFO(0, type, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, actions, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_GtkDropTarget_getActions arginfo_class_GdkEvent_getModifierState
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_GtkDropTarget_setActions, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, actions, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_GtkShortcutController_new, 0, 0, GtkShortcutController, 0)
 ZEND_END_ARG_INFO()
 
@@ -179,6 +190,9 @@ ZEND_METHOD(GtkGestureSingle, setTouchOnly);
 ZEND_METHOD(GtkGestureSingle, getTouchOnly);
 ZEND_METHOD(GtkGestureLongPress, new);
 ZEND_METHOD(GtkGestureClick, new);
+ZEND_METHOD(GtkDropTarget, new);
+ZEND_METHOD(GtkDropTarget, getActions);
+ZEND_METHOD(GtkDropTarget, setActions);
 ZEND_METHOD(GtkShortcutController, new);
 ZEND_METHOD(GtkShortcutController, addShortcut);
 ZEND_METHOD(GtkShortcutController, removeShortcut);
@@ -290,6 +304,13 @@ static const zend_function_entry class_GtkGestureLongPress_methods[] = {
 
 static const zend_function_entry class_GtkGestureClick_methods[] = {
 	ZEND_ME(GtkGestureClick, new, arginfo_class_GtkGestureClick_new, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_GtkDropTarget_methods[] = {
+	ZEND_ME(GtkDropTarget, new, arginfo_class_GtkDropTarget_new, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(GtkDropTarget, getActions, arginfo_class_GtkDropTarget_getActions, ZEND_ACC_PUBLIC)
+	ZEND_ME(GtkDropTarget, setActions, arginfo_class_GtkDropTarget_setActions, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -694,6 +715,16 @@ static zend_class_entry *register_class_GtkGestureClick(zend_class_entry *class_
 
 	INIT_CLASS_ENTRY(ce, "GtkGestureClick", class_GtkGestureClick_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_GtkGestureSingle, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_GtkDropTarget(zend_class_entry *class_entry_GtkEventController)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "GtkDropTarget", class_GtkDropTarget_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_GtkEventController, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

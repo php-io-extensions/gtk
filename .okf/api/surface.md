@@ -5,7 +5,7 @@ description: Functions, classes, interfaces, enums and constants ext-gtk binds, 
 resource: stubs/
 tags: [gtk, glib, gio, api]
 status: draft
-generated: { by: claude-opus/5.6, at: 2026-12-24T15:00:00Z }
+generated: { by: claude-opus/5.6, at: 2026-12-28T00:00:00Z }
 sources:
   - id: stubs
     resource: stubs/
@@ -69,7 +69,7 @@ Naming, all fixed:
 | `GtkCustomLayout` | `new(?callable requestMode, callable measure, callable allocate)`; [layout](../architecture/layout.md) |
 | `GtkOverlay` | new, child, add_overlay, remove_overlay, `getMeasureOverlay(GtkWidget): bool` / `setMeasureOverlay(GtkWidget, bool)` (a measured overlay child counts in the overlay's size; unmeasured by default), `getClipOverlay(GtkWidget): bool` / `setClipOverlay(GtkWidget, bool)` |
 | `GtkFlowBox`, `GtkFlowBoxChild` | new (a widget given to insert/append/prepend is wrapped in a `GtkFlowBoxChild`; a `GtkFlowBoxChild` is taken as is), insert(child, position), append, prepend, remove (the widget or its `GtkFlowBoxChild`), removeAll, `getChildAtIndex(int): ?GtkFlowBoxChild`, homogeneous, row/column spacing and min/max children per line (guints: an int outside C `guint` is a `ValueError`), selection mode (`GtkSelectionMode`: NONE, SINGLE, BROWSE, MULTIPLE); `GtkFlowBoxChild` new, child, isSelected, changed. `gtk_flow_box_child_get_index` is not bound: after the child left its box GTK reads a freed iter (SIGSEGV, probed) |
-| `GtkPaned`, `GtkNotebook` | start/end child, position, resize/shrink, wide handle; append_page, remove_page, current page, nth_page, page_num, n_pages, tab label text, show_tabs, scrollable; `switch-page` |
+| `GtkPaned`, `GtkNotebook` | start/end child, position, resize/shrink, wide handle; append_page, remove_page, current page, nth_page, page_num, n_pages, tab label text, tab reorderable, show_tabs, scrollable; `switch-page` |
 | `GtkPopover`, `GtkPopoverMenu` | `setPointingTo(?GdkRectangle)`, `getPointingTo(?GdkRectangle &$rect): bool`, has_arrow, popup, popdown, `setParent`/`unparent` (bound on popovers only: GtkWidget keeps no unparent, which leaves container child pointers dangling), signal `closed`; newFromModel, getMenuModel |
 | `GtkCssProvider`, `GdkDisplay` | new, `load_from_string`; get_default, sync; `gtk_style_context_add/remove_provider_for_display(display, GtkStyleProvider, …)`; `GTK_STYLE_PROVIDER_PRIORITY_APPLICATION` |
 | `GdkSurface` | width, height; signal `layout(int width, int height)` |
@@ -101,6 +101,8 @@ Naming, all fixed:
 | `GSettingsSchemaSource`, `GSettingsSchema`, `GSettings` | source: `getDefault(): ?GSettingsSchemaSource` (reference counted, one PHP object), `lookup(string, bool $recursive): ?GSettingsSchema`. Schema: `hasKey`. Settings (a `GObject`): `new(string $schemaId)`, `getBoolean`, `getInt`, `getUint`, `getDouble`, `getString(): ?string`. GIO only: no `gtk_init`. Refusals (`ValueError`): a schema that is not installed (`gsettings-schema-installed`), a schema without a path (`gsettings-schema-path`), a key the schema lacks (`gsettings-key-in-schema-boolean`, `-int`, `-uint`, `-double`, `-string`). A key of another type is GLib's critical, then 0 or null |
 | `GtkProgressBar`, `GtkSpinner`, `GtkSeparator`, `GtkScrolledWindow`, `GtkAdjustment` | fraction, pulse, pulse_step; spinning; new(orientation); child, policy, h/v adjustment; value, lower, upper, page_size, `value-changed` |
 | `GtkEventController` + Key/Motion/Scroll/Focus/Legacy, `GtkGesture`, `GtkGestureSingle`, `GtkGestureClick`, `GtkGestureLongPress` | new, propagation_phase, widget, current_event, scroll unit, set_state, button, current_button, touch_only |
+| `GtkDropTarget`, `GdkFileList` | `new(string $type, int $actions)` (the GType by name: `GdkFileList`, `gchararray`), actions (`GDK_ACTION_COPY`, `MOVE`, `LINK`, `ASK`); signal `drop(GtkDropTarget, mixed $value, float $x, float $y): bool`, the GValue GTK passes arriving as what it holds. The file list is a copy PHP owns, valid after the drop: `getFiles(): list<GFile>` |
+| `GFile::trash(?GCancellable): bool` | `g_file_trash`; GError thrown |
 | `GdkEvent` + `GdkButtonEvent`/`GdkTouchEvent`/`GdkScrollEvent` | event_type, `getPosition(?float &$x, ?float &$y): bool` (surface coords), pointer_emulated, modifier_state; button; emulating_pointer; relative_direction (4.20+). Signal GdkEvent arguments are boxed by type |
 | `GtkIMContext`, `GtkIMMulticontext` | new; client_widget, filter_keypress, focus_in/out, reset; `commit` |
 | `GtkSettings` | get_default (read with g_object_get_property) |

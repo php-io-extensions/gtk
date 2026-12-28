@@ -16,6 +16,23 @@ class GFile extends GObject
 
     /** The local path, or null when the file has none (a remote URI). */
     public function getPath(): ?string {}
+
+    /** Moves the file to the system's trash. A file that is not moved throws the GError GIO reported. */
+    public function trash(?GCancellable $cancellable): bool {}
+}
+
+/**
+ * The files of a drop, as a GtkDropTarget made for 'GdkFileList' hands them to its handlers.
+ *
+ * @not-serializable
+ */
+final class GdkFileList
+{
+    /** Comes from a GValue only. */
+    private function __construct() {}
+
+    /** @return list<GFile> */
+    public function getFiles(): array {}
 }
 
 /**

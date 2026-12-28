@@ -6,7 +6,7 @@
 
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/gtk/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/gtk/actions/workflows/ci.yml)
-[![GTK API](https://img.shields.io/badge/GTK_API-18.0%25_%28684%2F3798%29-blue?style=flat-square)](SUPPORT.md)
+[![GTK API](https://img.shields.io/badge/GTK_API-18.2%25_%28690%2F3798%29-blue?style=flat-square)](SUPPORT.md)
 [![Packagist](https://img.shields.io/packagist/v/php-io-extensions/gtk?style=flat-square)](https://packagist.org/packages/php-io-extensions/gtk)
 [![PHP](https://img.shields.io/packagist/dependency-v/php-io-extensions/gtk/php?style=flat-square&label=PHP)](https://packagist.org/packages/php-io-extensions/gtk)
 [![License](https://img.shields.io/github/license/php-io-extensions/gtk?style=flat-square)](LICENSE)
@@ -102,7 +102,7 @@ $ php --ri gtk
 gtk
 
 gtk support => enabled
-Version => 0.12.1
+Version => 0.12.2
 GTK => 4.24.1 (built 4.24.1)
 GLib => 2.90.1 (built 2.90.1)
 ```
@@ -137,7 +137,8 @@ and close windows, and build menu bars from menu models and actions:
 | `GtkLinkButton` | `new`, `new_with_label`, `get/set_uri`, `get/set_visited` |
 | `GCancellable`, `GAsyncResult`, `GtkUriLauncher` | `new`, `cancel`, `is_cancelled`; —; `new`, `get/set_uri`, `launch`, `launch_finish` |
 | `GtkAlertDialog`, `GtkFileDialog`, `GtkFileLauncher` (GTK 4.10) | made with `g_object_new_with_properties` (the printf constructor is not bound), `set_message`, `set_detail`, `set_buttons`, `set_default_button`, `set_cancel_button`, `set_modal`, `choose`, `choose_finish`; `new`, `set_title`, `set_initial_folder`, `set_initial_name`, `set_modal`, `open`, `open_multiple`, `select_folder`, `save` and their `_finish` (a dismissed or cancelled dialog throws `GError`); `new`, `launch`, `launch_finish` |
-| `GFile`, `GListStore`, `GdkClipboard` | `new_for_path`, `new_for_uri`, `get_path` (GLocalFile, GDaemonFile and GDummyFile box as `GFile`); a `GListModel`; `set_text` |
+| `GFile`, `GdkFileList`, `GListStore`, `GdkClipboard` | `new_for_path`, `new_for_uri`, `get_path`, `trash` (GLocalFile, GDaemonFile and GDummyFile box as `GFile`); `get_files`; a `GListModel`; `set_text` |
+| `GtkDropTarget` | `new` (a GType by name and `GDK_ACTION_*` flags), `get/set_actions`; its `drop` signal hands over the dropped value: a `GdkFileList`, a string |
 | `GtkEntry`, `GtkEditable`, `GtkEntryBuffer` | `new`, `get_buffer`, `get/set_placeholder_text`, `get/set_visibility`, `get/set_has_frame`, `get/set_max_length`, `get/set_activates_default`, `set_icon_from_icon_name` (`GtkEntryIconPosition`); `gtk_editable_get/set_editable`, `get/set_width_chars`, `get/set_max_width_chars` (an interface GtkEntry implements); `get/set_text` |
 | `GtkTextView`, `GtkTextBuffer` | `new`, `get_buffer`, `get/set_editable`, `set_wrap_mode`, `get/set_monospace`, `get/set_cursor_visible`, `get_line_yrange`; `set_text`, `get_text` (between two iters), `begin/end_user_action`, `get_tag_table`, `get_iter_at_line`, `get_iter_at_line_offset`, `get_start/end_iter`, `apply/remove_tag`, `get_selection_bounds`, `select_range`, `get_insert`, `get_iter_at_mark`, `get_line_count` |
 | `GtkTextIter`, `GtkTextMark`, `GtkTextTag`, `GtkTextTagTable`, `GtkAdjustment` | iter (a copy that keeps its buffer alive; stale once the text changes: `GtkException`) `get_line`, `get_line_offset`, `get_offset`, `has_tag`, `get_tags`; —; `new`; `add`, `remove`, `lookup`; `get/set_value`, `get_lower`, `get_upper`, `get_page_size` (signal `value-changed`) |
@@ -155,7 +156,7 @@ and close windows, and build menu bars from menu models and actions:
 | Keyvals | `gdk_keyval_to_unicode`, `gdk_keyval_to_lower`; `GDK_*_MASK` constants, enums `GtkPropagationPhase`, `GdkScrollUnit`, `GdkScrollRelativeDirection` (4.20+) |
 | `GtkImage` | `new_from_icon_name`, `get_icon_name`, `set_from_icon_name`, `set_from_file`, `get/set_pixel_size` |
 | `GtkPicture`, `GtkSeparator`, `GtkScrolledWindow` | `new`, `new_for_filename`, `set_filename`, `get/set_content_fit`, `get/set_paintable`, `get/set_can_shrink`; `new`; `new`, `get/set_child`, `set_policy`, `get_hadjustment`, `get_vadjustment` |
-| `GtkPaned`, `GtkNotebook` | `new(GtkOrientation)`, `get/set_start_child`, `get/set_end_child` (a child parented elsewhere → `ValueError`), `get/set_position` (negative unsets it), `get/set_resize_start_child`, `get/set_resize_end_child`, `get/set_shrink_start_child`, `get/set_shrink_end_child`, `get/set_wide_handle`; `new`, `append_page`, `remove_page`, `page_num`, `get_n_pages`, `get/set_current_page`, `get_nth_page`, `set/get_tab_label_text`, `get/set_show_tabs`, `get/set_scrollable` (GTK's own indexes: -1 the last page, past the end nothing; a tab label set on a child that is not a page, which GTK asserts on, → `ValueError`); signals `notify::position`, `switch-page` |
+| `GtkPaned`, `GtkNotebook` | `new(GtkOrientation)`, `get/set_start_child`, `get/set_end_child` (a child parented elsewhere → `ValueError`), `get/set_position` (negative unsets it), `get/set_resize_start_child`, `get/set_resize_end_child`, `get/set_shrink_start_child`, `get/set_shrink_end_child`, `get/set_wide_handle`; `new`, `append_page`, `remove_page`, `page_num`, `get_n_pages`, `get/set_current_page`, `get_nth_page`, `set/get_tab_label_text`, `set/get_tab_reorderable`, `get/set_show_tabs`, `get/set_scrollable` (GTK's own indexes: -1 the last page, past the end nothing; a tab label set on a child that is not a page, which GTK asserts on, → `ValueError`); signals `notify::position`, `switch-page` |
 | `GBytes`, `GdkTexture`, `GdkMemoryTexture`, `GdkMemoryTextureBuilder` | `new` (a string's bytes, or an address and a size), `get_size`, `get_data`; `get_width`, `get_height`; `new` from a `GBytes` in a `GdkMemoryFormat` (null when the bytes cannot hold the image); GTK 4.16+ builder: setters returning nothing, `set_bytes(GBytes)`, an update texture and an update region (`CairoRegion`), `build` (null when unset) |
 | `GdkDmabufTextureBuilder` | Linux, GTK 4.14+: `setDisplay`, `setWidth`, `setHeight`, `setFourcc`, `setModifier`, `setPremultiplied`, `setNPlanes`, per plane `setFd` (borrowed: keep it open while the textures live), `setStride`, `setOffset`, `setUpdateTexture`, `setUpdateRegion`, `build(?callable $destroy)` (`$destroy` runs once GTK has finalized the texture and is done with the fds; a failed import throws its `GError`) |
 | `GdkDmabufFormats` | GTK 4.14+, from `GdkDisplay::getDmabufFormats()`: `getNFormats`, `getFormat` (`[fourcc, modifier]`), `contains(fourcc, modifier)`; empty off Linux |

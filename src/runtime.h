@@ -53,6 +53,7 @@ typedef enum {
 	PHPGTK_PARAM_SPEC = 9,         /* g_param_spec_ref_sink / g_param_spec_unref */
 	PHPGTK_SCROLL_INFO = 10,       /* gtk_scroll_info_ref / gtk_scroll_info_unref (GTK 4.12+) */
 	PHPGTK_CONTENT_FORMATS = 11,   /* gdk_content_formats_ref / gdk_content_formats_unref */
+	PHPGTK_FILE_LIST = 12,         /* g_boxed_copy / g_boxed_free of GDK_TYPE_FILE_LIST */
 	PHPGTK_SETTINGS_SCHEMA_SOURCE = 16, /* g_settings_schema_source_ref / g_settings_schema_source_unref */
 	PHPGTK_SETTINGS_SCHEMA = 17,   /* g_settings_schema_ref / g_settings_schema_unref */
 } phpgtk_kind;
@@ -154,6 +155,7 @@ extern zend_class_entry *phpgtk_ce_GCancellable;
 extern zend_class_entry *phpgtk_ce_GAsyncResult;
 extern zend_class_entry *phpgtk_ce_GtkUriLauncher;
 extern zend_class_entry *phpgtk_ce_GFile;
+extern zend_class_entry *phpgtk_ce_GdkFileList;
 extern zend_class_entry *phpgtk_ce_GListStore;
 extern zend_class_entry *phpgtk_ce_GdkClipboard;
 extern zend_class_entry *phpgtk_ce_GtkAlertDialog;
@@ -286,6 +288,7 @@ void phpgtk_box_bytes_full(zval *rv, GBytes *bytes);
 void phpgtk_box_cairo_region_full(zval *rv, cairo_region_t *region);
 void phpgtk_box_scroll_info_full(zval *rv, GtkScrollInfo *info);
 void phpgtk_box_content_formats(zval *rv, GdkContentFormats *formats);
+void phpgtk_box_file_list_full(zval *rv, GdkFileList *files);
 /* Each takes the caller's ownership (a new or copied value, transfer full); NULL boxes as null. */
 /* The default schema source is transfer none: the box takes its own reference. A looked-up schema is transfer full. */
 void phpgtk_box_settings_schema_source(zval *rv, GSettingsSchemaSource *source);

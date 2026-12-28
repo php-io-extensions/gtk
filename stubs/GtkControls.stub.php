@@ -671,6 +671,11 @@ class GtkNotebook extends GtkWidget
     /** null when the tab label is not a GtkLabel, or $child is not a page here */
     public function getTabLabelText(GtkWidget $child): ?string {}
 
+    /** Lets a person drag the tab of $child along the bar; the "page-reordered" signal says where it went. */
+    public function setTabReorderable(GtkWidget $child, bool $reorderable): void {}
+
+    public function getTabReorderable(GtkWidget $child): bool {}
+
     public function getShowTabs(): bool {}
 
     public function setShowTabs(bool $showTabs): void {}
